@@ -396,6 +396,64 @@ select{-webkit-appearance:none;appearance:none}
   opacity:0;transition:.25s;pointer-events:none;max-width:80vw;text-align:center
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 모드 전환 · 궁합 입력 ───────────────── */
+.mode-switch{display:flex;justify-content:center;padding:0 24px 20px}
+.mode-switch .seg{padding:3px;gap:3px}
+.mode-switch .seg button{padding:8px 17px;font-size:12.5px}
+.pcard{
+  margin:0 16px 12px;padding:2px 20px 16px;background:var(--paper);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -34px rgba(28,27,24,.5)
+}
+.pcard-head{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.pcard-head b{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.04em}
+.pcard-head span{font-family:var(--serif);font-size:10.5px;color:var(--muted-2);letter-spacing:.14em}
+.pcard .pname{
+  border:0;background:none;text-align:right;font-size:15px;padding:6px 0;width:62%;
+  outline:none;color:var(--ink);font-family:var(--sans)
+}
+.pcard .pname::placeholder{color:var(--muted-2);font-size:13px}
+.pcard .ptime{padding:14px 0 2px;border-bottom:1px solid var(--line)}
+.pcard .ptime.off{display:none}
+.compat-actions{margin:6px 16px 0}
+.compat-actions .btn-ghost{padding-top:13px}
+
+/* ── 신살 ───────────────────────────────── */
+.ss-list{display:flex;flex-direction:column}
+.ss-item{padding:15px 0;border-top:1px dashed var(--line)}
+.ss-item:first-child{border-top:0;padding-top:2px}
+.ss-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.ss-name{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.02em}
+.ss-name i{font-style:normal;font-family:var(--serif);font-size:10px;color:var(--muted-2);letter-spacing:.12em;margin-left:6px}
+.ss-state{font-size:9.5px;letter-spacing:.03em;border:.5px solid var(--line-2);color:var(--muted-2);border-radius:999px;padding:2.5px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ss-state.on{border-color:rgba(181,132,63,.6);color:#8A5E1E;background:rgba(181,132,63,.08)}
+.ss-read{margin:0;font-size:13px;line-height:1.9;color:var(--ink-2)}
+
+/* ── 궁합 결과 ───────────────────────────── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo-card{border:1px solid var(--line);border-radius:14px;padding:14px 11px 13px;text-align:center;background:linear-gradient(180deg,rgba(181,132,63,.05),rgba(181,132,63,.01))}
+.duo-card .dn{font-size:10.5px;color:var(--muted);letter-spacing:.02em;min-height:15px;line-height:1.4}
+.duo-card .dh{font-family:var(--serif);font-size:30px;line-height:1.2;margin:7px 0 1px;letter-spacing:-.01em}
+.duo-card .dk{font-size:10px;color:var(--muted-2);letter-spacing:.1em}
+.duo-card .dm{font-family:var(--serif);font-size:11px;color:var(--ink-2);margin-top:9px;line-height:1.65;min-height:36px}
+.duo-card .dbars{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.duo-card .dbar{display:grid;grid-template-columns:13px 1fr 11px;gap:6px;align-items:center}
+.duo-card .dbar span{font-family:var(--serif);font-size:9.5px;color:var(--muted)}
+.duo-card .dbar .tk{height:4px;border-radius:3px;background:#EDE7DA;overflow:hidden}
+.duo-card .dbar .tk i{display:block;height:100%;border-radius:3px}
+.duo-card .dbar em{font-style:normal;font-size:9px;color:var(--muted-2);text-align:right;font-variant-numeric:tabular-nums}
+.duo-card .dss{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:11px;min-height:17px}
+.duo-card .dss b{font-weight:400;font-size:9px;letter-spacing:.02em;color:var(--ink-2);border:.5px solid var(--line-2);border-radius:999px;padding:2px 6px}
+.duo-card .dss span{font-size:9px;color:var(--muted-2)}
+.score-wrap{display:flex;align-items:center;gap:16px}
+.score-num{font-family:var(--serif);font-size:50px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.score-num small{font-size:12px;color:var(--muted-2);letter-spacing:0;margin-left:3px;font-weight:400}
+.score-meta{display:flex;flex-direction:column;gap:5px;min-width:0}
+.score-meta b{font-family:var(--serif);font-size:14px;font-weight:500;line-height:1.4}
+.score-meta span{font-size:10.5px;color:var(--muted-2);line-height:1.6}
+.score-bar{height:4px;border-radius:3px;background:#EDE7DA;margin:15px 0 0;overflow:hidden}
+.score-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--earth),var(--ink));transition:width .8s cubic-bezier(.2,.8,.2,1)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -420,8 +478,8 @@ select{-webkit-appearance:none;appearance:none}
   <section class="screen" id="screenIntro">
     <div class="hero">
       <p class="eyebrow">입춘 기준 · 정통 만세력</p>
-      <h1>여덟 글자,<br><em>하나의 결.</em></h1>
-      <p class="hero-sub">태어난 해와 달, 그리고 그날의 시간.<br>절기로 세운 사주 위에 오행과 십신의 문법으로<br>당신의 결을 읽어 드립니다.</p>
+      <h1 id="heroTitle">여덟 글자,<br><em>하나의 결.</em></h1>
+      <p class="hero-sub" id="heroSub">태어난 해와 달, 그리고 그날의 시간.<br>절기로 세운 사주 위에 오행과 십신의 문법으로<br>당신의 결을 읽어 드립니다.</p>
       <div class="five-dots">
         <span style="background:var(--wood)"></span>
         <span style="background:var(--fire)"></span>
@@ -429,6 +487,13 @@ select{-webkit-appearance:none;appearance:none}
         <span style="background:var(--metal)"></span>
         <span style="background:var(--water)"></span>
         <hr><small>五行</small>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <div class="seg" id="segMode">
+        <button type="button" data-mode="single" class="on">개인 명식</button>
+        <button type="button" data-mode="compat">궁합 · 속궁합</button>
       </div>
     </div>
 
@@ -489,7 +554,15 @@ select{-webkit-appearance:none;appearance:none}
       <button type="button" class="btn-ghost" id="btnExample">예시 명식으로 먼저 둘러보기</button>
     </form>
 
-    <p class="fine">1920 – 2050년 출생 · 한국 표준시(KST) 기준</p>
+    <form id="formCompat" autocomplete="off" hidden>
+      <div id="compatPeople"></div>
+      <div class="compat-actions">
+        <button type="submit" class="btn-primary">궁합 풀어보기 <span class="arr">→</span></button>
+        <button type="button" class="btn-ghost" id="btnCompatExample">예시 궁합으로 먼저 둘러보기</button>
+      </div>
+    </form>
+
+    <p class="fine" id="fineNote">1920 – 2050년 출생 · 한국 표준시(KST) 기준</p>
     <div class="page-end"></div>
   </section>
 
@@ -514,6 +587,12 @@ select{-webkit-appearance:none;appearance:none}
       <div class="block-head"><h3>오행의 균형</h3><span class="block-no">五行</span></div>
       <div class="elem-list" id="elemBars"></div>
       <p class="elem-note" id="elemNote"></p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>매력 · 기질 신살</h3><span class="block-no">桃花 · 紅艶 · 華蓋</span></div>
+      <div class="ss-list" id="sinsalList"></div>
+      <p class="elem-note" style="font-size:11px;color:var(--muted-2);line-height:1.85;margin-top:16px">신살은 매력의 결을 읽는 참고 틀입니다. 있다고 반드시 그렇게 살아가는 것도, 없다고 매력이 없는 것도 아닙니다.</p>
     </section>
 
     <section class="block">
@@ -550,6 +629,58 @@ select{-webkit-appearance:none;appearance:none}
       <span class="seal sm">結</span>
       <p><b>GYEOL</b> · 정통 명리 아카이브</p>
       <small>입줄을 기준으로 세운 만세력 · 오행과 십신으로 읽는 참고 콘텐츠</small>
+    </footer>
+    <div class="page-end"></div>
+  </section>
+
+  <!-- ── 궁합 · 속궁합 결과 ───────────────── -->
+  <section class="screen" id="screenCompat" hidden>
+    <div class="res-head">
+      <p class="eyebrow">合 · 궁합 리포트</p>
+      <h2 id="cmTitle">두 사람의 결</h2>
+      <p class="res-meta" id="cmMeta"></p>
+      <div class="res-tags" id="cmTags"></div>
+    </div>
+
+    <section class="block">
+      <div class="block-head"><h3>궁합 지수</h3><span class="block-no">結</span></div>
+      <div class="score-wrap">
+        <div class="score-num" id="cmScore">—</div>
+        <div class="score-meta"><b id="cmBand"></b><span id="cmBandSub"></span></div>
+      </div>
+      <div class="score-bar"><i id="cmBar" style="width:0%"></i></div>
+      <p class="elem-note" id="cmScoreText" style="font-size:12.5px"></p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>두 사람의 명식</h3><span class="block-no">四柱</span></div>
+      <div class="duo" id="cmDuo"></div>
+      <p class="elem-note" id="cmDuoNote" style="font-size:11.5px;color:var(--muted);line-height:1.85"></p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>결 — 어떻게 맞물리는가</h3><span class="block-no">合 · 沖</span></div>
+      <div id="cmBond"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>속궁합 · 친밀감</h3><span class="block-no">親密</span></div>
+      <div id="cmIntimacy"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>이 리포트의 기준</h3><span class="block-no">Note</span></div>
+      <div class="notice" id="cmNotice"></div>
+    </section>
+
+    <div class="again">
+      <button class="btn-line wide" id="btnCompatAgain" type="button">다시 보기 · 다른 궁합 보기</button>
+    </div>
+
+    <footer class="foot">
+      <span class="seal sm">結</span>
+      <p><b>GYEOL</b> · 정통 명리 아카이브</p>
+      <small>일간과 배우자궁, 오행의 온도로 읽는 궁합 참고 콘텐츠</small>
     </footer>
     <div class="page-end"></div>
   </section>
@@ -1406,19 +1537,363 @@ function buildTopic(c, topic, dm, card, g1, g2, fillEl) {
 
 
 /* =====================================================================
+   결(GYEOL) — 매력·기질 신살 (도화 · 홍염 · 화개)
+   ===================================================================== */
+const DOHWA_OF  = { 2:3, 6:3, 10:3, 8:9, 0:9, 4:9, 5:6, 9:6, 1:6, 11:0, 3:0, 7:0 };
+const HWAGAE_OF = { 2:10, 6:10, 10:10, 8:4, 0:4, 4:4, 5:1, 9:1, 1:1, 11:7, 3:7, 7:7 };
+const HONGYEOM_OF = [6, 6, 2, 7, 4, 4, 10, 9, 0, 8];
+
+const SS_SCOPE = {
+  year:  "년지에 앉으면 바깥에서 먼저 눈에 띄는 자리입니다. 처음 만나는 사람, 모르는 사람들 앞에서 그 결이 자연스럽게 드러납니다.",
+  month: "월지에 앉으면 자란 환경과 한 집단 안에서 분위기를 만드는 자리입니다. 가까운 사람들 사이에서 그 결이 먼저 보입니다.",
+  day:   "일지에 앉으면 배우자궁이자 나 자신의 자리입니다. 가까운 사이에서 가장 선명하게 드러나고, 인연의 끌림도 여기서 시작됩니다.",
+  hour:  "시지에 앉으면 안쪽과 먼 뒷날의 자리입니다. 나이 들수록 무르익고, 은근하게 오래 남습니다."
+};
+
+function computeSinsal(c) {
+  const ps = c.pillars.filter(p => p.branch != null);
+  const pick = t => ps.filter(p => t.indexOf(p.branch) >= 0)
+    .map(p => ({ key: p.key, label: p.label, branch: p.branch }));
+  const dohwaT = Array.from(new Set([DOHWA_OF[c.yearBranch], DOHWA_OF[c.dayBranch]]));
+  const hwagaeT = Array.from(new Set([HWAGAE_OF[c.yearBranch], HWAGAE_OF[c.dayBranch]]));
+  const hongT = [HONGYEOM_OF[c.dayStem]];
+  return {
+    dohwa:    { key: "dohwa",    han: "桃花", kr: "도화살", targets: dohwaT,  hits: pick(dohwaT) },
+    hongyeom: { key: "hongyeom", han: "紅艶", kr: "홍염살", targets: hongT,   hits: pick(hongT) },
+    hwagae:   { key: "hwagae",   han: "華蓋", kr: "화개살", targets: hwagaeT, hits: pick(hwagaeT) }
+  };
+}
+
+function sinsalReading(s) {
+  const n = s.hits.length;
+  const where = s.hits.map(h => h.label).join("·");
+  if (s.key === "dohwa") {
+    if (!n) return "도화가 없습니다. 이 사주는 첫눈에 드러나는 화려함보다, 몇 번을 마주해야 알아지는 쪽입니다. 낯가림이 오히려 매력의 값이 되어, 가까워질수록 인상이 좋아집니다.";
+    return `${where}에 도화가 앉았습니다. 도화는 사람의 시선이 먼저 닿는 별입니다. 꾸미지 않아도 분위기가 남고, 처음 만난 사람이 이 사람의 말투와 표정을 오래 기억합니다. ${s.hits.map(h => SS_SCOPE[h.key]).join(" ")}`;
+  }
+  if (s.key === "hongyeom") {
+    if (!n) return "홍염은 없습니다. 감정의 온도를 쉽게 드러내지 않는 결입니다. 그래서 신뢰가 쌓인 뒤에야 매력이 보이고, 한 번 자리 잡은 애정은 잘 흔들리지 않습니다.";
+    const inner = s.hits.some(h => h.key === "day" || h.key === "hour")
+      ? "특히 일지·시지의 홍염은 친밀한 사이에서 그 온도가 선명해진다고 읽습니다."
+      : "홍염이 바깥 기둥에 앉아, 사람들 앞에서의 온기가 먼저 느껴지는 자리입니다.";
+    return `${where}에 홍염이 앉았습니다. 홍염은 도화보다 안쪽의 온도입니다. 겉으로 드러나는 화려함이 아니라 가까워질수록 진해지는 매력 — 목소리, 손끝, 말의 속도 같은 작은 것들이 사람에게 오래 남습니다. ${inner}`;
+  }
+  if (!n) return "화개는 없습니다. 혼자 파고드는 시간보다 사람과 부딪히며 배우는 결입니다. 정서가 밖으로 열려 있어 곁에 있는 사람을 편하게 만듭니다.";
+  const multi = n > 1 ? "다만 화개가 겹치면 스스로 문을 닫아 고립을 만들기 쉬우니, 닫는 시간과 여는 시간을 나눠 두세요." : "";
+  return `${where}에 화개가 앉았습니다. 화개는 화려함보다 깊이의 별입니다. 혼자 있는 시간이 충전이 되고, 예술·공부·철학처럼 안쪽으로 들어가는 일에서 힘을 얻습니다. 사람들 사이에서는 조용한데, 그 조용함이 신비로 읽히는 자리입니다.` + (multi ? " " + multi : "");
+}
+
+const SINSAL_ORDER = ["dohwa", "hongyeom", "hwagae"];
+
+function renderSinsal(c) {
+  const S = computeSinsal(c);
+  c.sinsal = S;
+  const items = SINSAL_ORDER.map(k => {
+    const s = S[k];
+    const on = s.hits.length > 0;
+    const state = on ? s.hits.map(h => `${h.label} ${BRANCHES[h.branch]}`).join(" · ") : "없음";
+    return `<div class="ss-item">
+      <div class="ss-top">
+        <span class="ss-name">${s.han} ${s.kr}<i>${on ? "在中" : "不在"}</i></span>
+        <span class="ss-state${on ? " on" : ""}">${state}</span>
+      </div>
+      <p class="ss-read">${sinsalReading(s)}</p>
+    </div>`;
+  }).join("");
+  const noneAll = SINSAL_ORDER.every(k => !S[k].hits.length);
+  const closing = noneAll
+    ? `<div class="ss-item"><p class="ss-read">세 별이 모두 비어 있는 사주입니다. 이것은 매력이 없다는 뜻이 아니라, 매력이 별의 이름에 기대지 않는다는 뜻입니다. 이 사주는 꾸밈없이 담백한 쪽 — 처음에는 평범해 보이다가 대화가 길어질수록 사람이 남는 결입니다. 신뢰가 곧 매력이 되고, 그 신뢰는 쉽게 무너지지 않습니다.</p></div>`
+    : "";
+  $("#sinsalList").innerHTML = items + closing;
+  return S;
+}
+
+/* =====================================================================
+   결(GYEOL) — 두 사람 궁합 · 속궁합 엔진
+   ===================================================================== */
+const WONJIN = { 0:7, 7:0, 1:6, 6:1, 2:9, 9:2, 3:8, 8:3, 4:11, 11:4, 5:10, 10:5 };
+const BANHAP = [[2,6],[6,10],[2,10],[8,0],[0,4],[8,4],[5,9],[9,1],[5,1],[11,3],[3,7],[11,7]];
+const STEM_HAP_EL = { 0:2, 5:2, 1:3, 6:3, 2:4, 7:4, 3:0, 8:0, 4:1, 9:1 }; /* 甲己土 乙庚金 丙辛水 丁壬木 戊癸火 */
+
+const ELEM_TEMP = {
+  0: "서늘하고 싱그러운 생기",
+  1: "뜨겁고 환한 온도",
+  2: "포근하고 변하지 않는 중심",
+  3: "서늘하고 정돈된 결",
+  4: "차분하고 젖어 있는 깊이"
+};
+
+const TEMP_PAIR = {
+  "0-0": "두 사람 모두 목(木). 자라는 속도가 비슷해 함께 있으면 서로를 키웁니다. 다만 같은 방향으로만 뻗으려 해서, 꺾어야 할 때를 함께 배워야 합니다.",
+  "0-1": "나무와 불 — 한쪽이 다른 쪽을 밝히는 사이입니다. 뜨거운 쪽이 먼저 달아오르고 서늘한 쪽은 늦게 데워지니, 기다림이 곧 애정이 됩니다.",
+  "0-2": "나무와 흙 — 뿌리와 땅입니다. 땅이 나무를 붙들어 주고 나무가 땅을 헤집니다. 편안하지만 한쪽만 계속 참으면 땅이 상합니다.",
+  "0-3": "나무와 쇠 — 자라려는 것과 베어 내려는 것. 서로의 방식이 정반대라 처음엔 당황스럽습니다. 다만 그 차이가 서로를 다듬습니다.",
+  "0-4": "나무와 물 — 물이 나무를 키웁니다. 한쪽이 조용히 다른 쪽을 살리는 사이라, 표현이 적어도 정이 깊습니다.",
+  "1-1": "두 사람 모두 화(火). 뜨거움이 겹칩니다. 타오르는 속도도, 식는 속도도 비슷해서 관계의 온도차가 큽니다. 식은 뒤의 잔잔함을 견디는 것이 오래 가는 비결입니다.",
+  "1-2": "불과 흙 — 불이 흙을 데웁니다. 화의 열기가 토의 중심을 따뜻하게 만들고, 흙은 불의 재를 받아 줍니다. 안정과 열정이 함께 있는 조합입니다.",
+  "1-3": "불과 쇠 — 불이 쇠를 녹입니다. 강한 끌림과 긴장이 동시에 있습니다. 서로를 다루는 법을 배우면 단단해지고, 서두르면 상처가 남습니다.",
+  "1-4": "물과 불 — 가장 큰 온도차입니다. 한쪽이 데우면 다른 쪽이 식히는 식으로 균형이 잡히고, 그 차이가 지루함을 막습니다.",
+  "2-2": "두 사람 모두 토(土). 든든함이 두 배입니다. 변화는 느리지만 한 번 자리 잡으면 잘 흔들리지 않습니다.",
+  "2-3": "흙과 쇠 — 쇠는 흙에서 나옵니다. 한쪽이 다른 쪽의 재능을 알아보고 다듬어 주는 관계입니다.",
+  "2-4": "흙과 물 — 흙은 물을 막고 물은 흙을 적십니다. 서로의 경계를 조금씩 조정해야 편안해집니다.",
+  "3-3": "두 사람 모두 금(金). 정돈된 결끼리 만나 깔끔합니다. 다만 서로에게 엄격해지기 쉬우니 기준을 조금 풀어 주는 연습이 필요합니다.",
+  "3-4": "쇠와 물 — 쇠가 물을 낳습니다. 서늘한 결끼리 만나 감정이 과하지 않고, 대신 깊이가 있습니다.",
+  "4-4": "두 사람 모두 수(水). 깊고 조용합니다. 감정이 안쪽으로 흐르니 말보다 분위기로 통합니다. 다만 침몰이 길어지면 서운함이 됩니다."
+};
+
+const PAIR_TEXT = {
+  육합: "육합은 서로를 은근히 끌어당기는 자리입니다. 특히 일지의 육합은 배우자궁끼리 맞물린다는 뜻이라 가까운 사이의 편안함이 큽니다. 말하지 않아도 통하는 부분이 생깁니다.",
+  반합: "반합은 삼합의 절반이 맞물린 자리입니다. 끌림이 분명하고 함께 있을 때 힘이 나지만, 완전히 맞물리지 않은 만큼 서로 다른 부분이 남아 있습니다. 그 틈이 관계를 지루하지 않게 합니다.",
+  충: "충은 정면으로 마주 보는 자리입니다. 끌림과 긴장이 같은 크기로 오갑니다. 부딪히는 일이 잦지만, 그만큼 서로를 외면할 수 없습니다.",
+  형: "형은 서로의 방식을 견제하는 자리입니다. 가까울수록 예의가 필요하고, 편해진 뒤의 말투가 상처가 되기 쉽습니다.",
+  원진: "원진은 이유를 대기 어려운 서운함이 쌓이는 자리입니다. 상대의 잘못이 아니라 두 기운의 각도에서 오는 감정이니, 그 감정을 상대의 성격으로 단정하지 마세요.",
+  파: "파는 틈이 벌어지는 자리입니다. 계획이나 약속을 한 번 더 확인하는 습관이 이 틈을 메웁니다.",
+  해: "해는 은근히 소모되는 자리입니다. 정을 주는 만큼 어딘가로 새어 나가니, 서로에게 쓰는 에너지를 의식적으로 관리하세요."
+};
+
+const INTIMATE_TEXT = {
+  육합: "육합은 서로를 은근히 끌어당기는 자리입니다. 가까워지는 속도가 비슷해 스킨십의 간격을 맞추는 데 오래 걸리지 않습니다. 말없이 곁에 있는 시간이 곧 애정으로 읽히는 사이입니다.",
+  반합: "반합은 삼합의 절반이 맞물린 자리입니다. 끌림은 분명한데 리듬이 어긋나는 날이 있습니다. 그 어긋남을 서운함으로 쌓지 않고 말로 넘기면 오히려 관계가 깊어집니다.",
+  충: "충은 정면으로 마주 보는 자리입니다. 끌림과 긴장이 같은 크기로 오갑니다. 서로의 템포가 다르다는 것을 미리 알아 두면, 그 차이가 권태 대신 긴장으로 남습니다.",
+  형: "형은 서로의 방식을 견제하는 자리입니다. 가까울수록 예의가 필요하고, 편해진 뒤의 무심한 말투가 오래 남는 상처가 됩니다.",
+  원진: "원진은 이유를 대기 어려운 서운함이 쌓이는 자리입니다. 그 감정은 상대의 잘못이 아니라 두 기운의 각도에서 오는 경우가 많으니, 확실하지 않은 것을 성격으로 단정하지 마세요.",
+  파: "파는 틈이 벌어지는 자리입니다. 약속과 계획을 한 번 더 확인하는 습관이 그 틈을 메웁니다.",
+  해: "해는 은근히 소모되는 자리입니다. 정을 주는 만큼 어딘가로 새어 나가니, 서로에게 쓰는 에너지를 의식적으로 관리하세요."
+};
+
+function isStemHap(x, y) { return (x + 5) % 10 === y; }
+
+function elemRelation(x, y) {
+  if (x === y) return { key: "same" };
+  if ((x + 1) % 5 === y) return { key: "gen", from: x, to: y };
+  if ((y + 1) % 5 === x) return { key: "gen", from: y, to: x };
+  if ((x + 2) % 5 === y) return { key: "keuk", from: x, to: y };
+  return { key: "keuk", from: y, to: x };
+}
+
+function pairRelations(x, y) {
+  const out = [];
+  if (YUKHAP[x] === y) out.push("육합");
+  if (BANHAP.some(p => (p[0] === x && p[1] === y) || (p[0] === y && p[1] === x))) out.push("반합");
+  if (CHUNG[x] === y) out.push("충");
+  if (HYEONG.some(set => set.indexOf(x) >= 0 && set.indexOf(y) >= 0)) out.push("형");
+  if (WONJIN[x] === y) out.push("원진");
+  if (PA[x] === y) out.push("파");
+  if (HAE[x] === y) out.push("해");
+  return out;
+}
+
+function scoreBand(score) {
+  if (score >= 88) return { t: "결이 깊이 맞는 인연", s: "서로의 빈 곳을 정확히 채우는 조합입니다" };
+  if (score >= 78) return { t: "편안하게 맞는 결", s: "설명이 필요 없는 편안함이 있는 조합입니다" };
+  if (score >= 68) return { t: "서로 배우는 결", s: "다른 점이 마찰이 아니라 배움이 되는 조합입니다" };
+  if (score >= 58) return { t: "노력이 필요한 결", s: "맞춰 가는 과정 자체가 관계를 깊게 만듭니다" };
+  return { t: "다른 결을 이해하는 인연", s: "같은 언어를 만들기까지 시간이 걸리는 조합입니다" };
+}
+
+function compatEngine(a, b) {
+  a.sinsal = computeSinsal(a);
+  b.sinsal = computeSinsal(b);
+  const nameA = a.input.name || "첫 번째 분";
+  const nameB = b.input.name || "두 번째 분";
+  const ea = STEM_EL[a.dayStem], eb = STEM_EL[b.dayStem];
+  const erel = elemRelation(ea, eb);
+  const stemHap = isStemHap(a.dayStem, b.dayStem);
+  const dayRel = pairRelations(a.dayBranch, b.dayBranch);
+  const allBranches = a.pillars.concat(b.pillars)
+    .filter(p => p.branch != null).map(p => p.branch);
+  const formations = SAMHAP.filter(s => s.set.every(x => allBranches.indexOf(x) >= 0));
+  const needsOf = ch => ch.lacking.length ? ch.lacking.slice() : [ch.weakest];
+  const fillA = needsOf(a).filter(e => b.counts[e] >= 2);
+  const fillB = needsOf(b).filter(e => a.counts[e] >= 2);
+
+  let score = 58;
+  if (stemHap) score += 16;
+  else if (erel.key === "gen") score += 9;
+  else if (erel.key === "same") score += 5;
+  else score -= 5;
+
+  if (dayRel.indexOf("육합") >= 0) score += 14;
+  if (dayRel.indexOf("반합") >= 0) score += 8;
+  if (dayRel.indexOf("충") >= 0) score -= 9;
+  if (dayRel.indexOf("형") >= 0) score -= 6;
+  if (dayRel.indexOf("원진") >= 0) score -= 7;
+  if (dayRel.indexOf("파") >= 0) score -= 4;
+  if (dayRel.indexOf("해") >= 0) score -= 3;
+  if (!dayRel.length) score += 2;
+
+  score += Math.min(12, (fillA.length + fillB.length) * 4);
+
+  const charmA = a.sinsal.dohwa.hits.length + a.sinsal.hongyeom.hits.length;
+  const charmB = b.sinsal.dohwa.hits.length + b.sinsal.hongyeom.hits.length;
+  if (charmA && charmB) score += 4; else if (charmA || charmB) score += 2;
+  if (a.sinsal.hwagae.hits.length && b.sinsal.hwagae.hits.length) score += 2;
+  if ((a.strength === "신강" && b.strength === "신약") || (a.strength === "신약" && b.strength === "신강")) score += 3;
+  if (formations.length) score += 3;
+  score = Math.max(42, Math.min(96, score));
+
+  const bits = [];
+  if (stemHap) bits.push("일간 천간합");
+  else if (erel.key === "gen") bits.push(`일간 상생(${ELEMENTS[erel.from]}→${ELEMENTS[erel.to]})`);
+  else if (erel.key === "same") bits.push("일간 같은 오행");
+  else bits.push(`일간 상극(${ELEMENTS[erel.from]}→${ELEMENTS[erel.to]})`);
+  bits.push(dayRel.length ? `일지 ${dayRel.join("·")}` : "일지 관계 없음");
+  if (fillA.length + fillB.length) bits.push("오행 상보");
+  if (formations.length) bits.push("삼합 완성");
+
+  return {
+    a, b, nameA, nameB, ea, eb, erel, stemHap, dayRel, formations, fillA, fillB,
+    score, band: scoreBand(score), basis: bits
+  };
+}
+
+function bondSections(R) {
+  const { a, b, nameA, nameB, ea, eb, erel, stemHap, dayRel, formations, fillA, fillB } = R;
+  const da = DAY_MASTER[a.dayStem], db = DAY_MASTER[b.dayStem];
+  const secs = [];
+
+  /* 01 일간 */
+  const p = [];
+  p.push(`${nameA}의 일간은 ${STEMS[a.dayStem]}(${STEMS_KR[a.dayStem]}) ${da.title} — ${da.line}. ${nameB}의 일간은 ${STEMS[b.dayStem]}(${STEMS_KR[b.dayStem]}) ${db.title} — ${db.line}. 두 사람이 가까워지는 방식도 이 두 결의 차이에서 옵니다.`);
+  if (stemHap) {
+    const he = STEM_HAP_EL[a.dayStem];
+    p.push(`두 일간은 천간합을 이룹니다. ${STEMS[a.dayStem]}${STEMS[b.dayStem]}이 ${ELEMENTS[he]}(${ELEMENTS_HAN[he]})의 기운으로 묶이는 자리 — 명리에서 천간합은 서로의 빈 곳을 정확히 채우는 관계로 읽습니다. 처음 만났을 때의 그 익숙함이 여기서 옵니다.`);
+  } else if (erel.key === "gen") {
+    const fromName = erel.from === ea ? nameA : nameB;
+    const toName = erel.from === ea ? nameB : nameA;
+    p.push(`${ELEMENTS[erel.from]}이 ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 낳는 상생의 사이입니다. ${fromName}의 기운이 ${toName}의 흐름을 밀어 주는 구조 — 밀어 주는 쪽이 지치지 않도록 받는 쪽도 제 몫을 내야 오래 갑니다.`);
+  } else if (erel.key === "same") {
+    p.push(`두 일간이 같은 ${ELEMENTS[ea]}(${ELEMENTS_HAN[ea]})입니다. 닮은 결끼리 만나 이해가 빠르고 설명이 필요 없습니다. 다만 같은 곳이 강하고 같은 곳이 비어 있어, 둘 다 서툰 영역은 삶의 다른 자리에서 채워야 합니다.`);
+  } else {
+    const fromName = erel.from === ea ? nameA : nameB;
+    const toName = erel.from === ea ? nameB : nameA;
+    p.push(`${ELEMENTS[erel.from]}이 ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 극하는 사이입니다. 극은 나쁜 것이 아니라 방향이 다른 힘입니다. ${fromName}${josaI(fromName)} 늘 이끌고 ${toName}${josaI(toName)} 늘 맞추는 흐름이 굳으면 맞추는 쪽은 조용히 지칩니다. 주도권을 번갈아 쥐어 보세요.`);
+  }
+  secs.push({ kicker: "DAY MASTER · 일간", title: `${da.title}${josaWa(da.title)} ${db.title}`, paras: p });
+
+  /* 02 일지 */
+  const brA = `${BRANCHES_KR[a.dayBranch]}(${BRANCHES[a.dayBranch]})`;
+  const brB = `${BRANCHES_KR[b.dayBranch]}(${BRANCHES[b.dayBranch]})`;
+  const q = [];
+  if (dayRel.length) {
+    q.push(`두 사람의 일지는 ${brA}${josaWa(brA)} ${brB}입니다. 두 글자가 ${dayRel.join("·")}${josaEul(dayRel[0])} 이룹니다.`);
+    dayRel.forEach(r => q.push(PAIR_TEXT[r]));
+  } else {
+    q.push(`두 사람의 일지는 ${brA}${josaWa(brA)} ${brB}입니다. 두 글자가 특별한 합도 충도 만들지 않습니다. 리듬을 스스로 만드는 결이라, 관계의 온도는 두 사람이 정하기 나름입니다.`);
+  }
+  if (formations.length) {
+    q.push(`두 사람의 여덟 글자를 합치면 ${formations.map(f => f.set.map(x => BRANCHES[x]).join("") + " " + ELEMENTS[f.el] + "국").join(", ")}이 완성됩니다. 각자에게는 흩어져 있던 기운이 둘이 함께 있을 때 한 방향으로 모이는 조합 — 함께할 때 판이 커집니다.`);
+  }
+  secs.push({ kicker: "SPOUSE PALACE · 일지", title: dayRel.length ? `${dayRel.join(" · ")}의 자리` : "스스로 만드는 리듬", paras: q });
+
+  /* 03 오행 */
+  const r = [];
+  const comb = [0,1,2,3,4].map(i => a.counts[i] + b.counts[i]);
+  r.push(`두 사람을 합친 오행은 ${comb.map((c, i) => `${ELEMENTS[i]} ${c}`).join(" · ")}입니다.`);
+  if (fillA.length || fillB.length) {
+    if (fillA.length) r.push(`${nameA}에게 얇은 ${elemNames(fillA)}${josaEul(elemNames(fillA))} ${nameB}의 사주가 채워 줍니다. ${nameA}${josaI(nameA)} 유독 목마른 자리에서 ${nameB}${josaI(nameB)} 자연스럽게 힘을 보태는 구조입니다.`);
+    if (fillB.length) r.push(`반대로 ${nameB}에게 얇은 ${elemNames(fillB)}${josaEul(elemNames(fillB))} ${nameA}${josaI(nameA)} 채워 줍니다. 서로에게 없는 것을 가진 사이라, 함께 있을 때 각자의 빈 곳이 덜 눈에 띕니다.`);
+  } else {
+    r.push("서로에게 아주 얇은 기운을 채워 주는 관계는 아닙니다. 대신 겹치는 기운이 많아 취향과 생활 리듬이 비슷합니다. 익숙함이 편안함이 되는 대신, 새로운 자극은 두 사람이 의식적으로 만들어야 합니다.");
+  }
+  secs.push({ kicker: "FIVE ELEMENTS · 오행", title: "서로의 빈 곳을 채우는가", paras: r });
+
+  /* 04 강약 */
+  const sa = a.strength, sb = b.strength;
+  const t = [];
+  t.push(`${nameA}${josaEun(nameA)} ${sa}(${Math.round(a.strengthScore * 100)}%), ${nameB}${josaEun(nameB)} ${sb}(${Math.round(b.strengthScore * 100)}%)입니다.`);
+  if ((sa === "신강" && sb === "신약") || (sa === "신약" && sb === "신강")) {
+    const strongName = sa === "신강" ? nameA : nameB;
+    const softName = sa === "신강" ? nameB : nameA;
+    t.push(`${strongName}${josaI(strongName)} 밀고 ${softName}${josaI(softName)} 받쳐 주는 구조라 힘의 균형이 자연스럽습니다. 다만 미는 쪽이 그 힘을 당연하게 여기면 받치는 쪽이 조용히 물러납니다.`);
+  } else if (sa === "신강" && sb === "신강") {
+    t.push("둘 다 자기 속도가 분명한 사주입니다. 물러서지 않으면 작은 일이 크게 번지니, 양보의 순서를 미리 정해 두면 좋습니다.");
+  } else if (sa === "신약" && sb === "신약") {
+    t.push("둘 다 상대의 기운을 먼저 살피는 쪽입니다. 배려가 넘쳐 서로의 속마음을 미루다 보면 정작 하고 싶은 말이 사라집니다. 먼저 말하는 연습이 필요합니다.");
+  } else {
+    t.push("한쪽이 중화로 중심을 잡아 주는 조합입니다. 기울어진 날에도 한 사람이 제자리에 서 있으면 관계 전체가 흔들리지 않습니다.");
+  }
+  t.push("강약은 우열이 아니라 역할입니다. 강한 쪽은 속도를, 부드러운 쪽은 방향을 맡으면 오래 갑니다.");
+  secs.push({ kicker: "TEMPO · 강약", title: "주도하는 쪽과 맞추는 쪽", paras: t });
+
+  return secs;
+}
+
+function intimacySections(R) {
+  const { a, b, nameA, nameB, ea, eb, dayRel } = R;
+  const brA = `${BRANCHES_KR[a.dayBranch]}(${BRANCHES[a.dayBranch]})`;
+  const brB = `${BRANCHES_KR[b.dayBranch]}(${BRANCHES[b.dayBranch]})`;
+  const secs = [];
+
+  /* 01 일지 · 리듬 */
+  const p1 = [];
+  p1.push("속궁합은 기술보다 리듬의 문제입니다. 언제 가까워지고 언제 물러서는지, 그 간격이 서로의 몸과 마음에 어떻게 남는지 — 명리에서는 배우자궁인 일지의 관계와 일간의 온도로 그 결을 읽습니다.");
+  if (dayRel.length) {
+    p1.push(`두 사람의 일지 ${brA}${josaWa(brA)} ${brB}${josaEun(brB)} ${dayRel.join("·")}의 자리입니다. ${dayRel.map(r => INTIMATE_TEXT[r]).join(" ")}`);
+  } else {
+    p1.push(`두 사람의 일지 ${brA}${josaWa(brA)} ${brB}${josaEun(brB)} 특별한 합도 충도 만들지 않습니다. 리듬을 스스로 만드는 결이라 처음의 어색함을 지나면 아주 편안해집니다. 다만 익숙해지기 쉬우니 가끔은 낯선 것을 함께해 보세요.`);
+  }
+  secs.push({ kicker: "親密 · 속궁합", title: "몸과 마음의 리듬", lead: `배우자궁 — ${nameA} ${brA} · ${nameB} ${brB}`, paras: p1 });
+
+  /* 02 온도 · 신살 */
+  const p2 = [];
+  const tkey = [ea, eb].sort((x, y) => x - y).join("-");
+  p2.push(`${nameA}의 일간은 ${ELEMENTS[ea]}(${ELEMENTS_HAN[ea]}), ${nameB}의 일간은 ${ELEMENTS[eb]}(${ELEMENTS_HAN[eb]}). ${TEMP_PAIR[tkey]}`);
+  p2.push(`명리에서 오행의 온도는 애정의 표현 방식으로 읽힙니다. ${nameA}의 ${ELEMENTS[ea]}${josaEun(ELEMENTS[ea])} ${ELEM_TEMP[ea]}, ${nameB}의 ${ELEMENTS[eb]}${josaEun(ELEMENTS[eb])} ${ELEM_TEMP[eb]}. 서로의 온도가 같기를 기대하기보다, 다른 온도를 견디는 법을 배우는 쪽이 오래 편안합니다.`);
+
+  const charmOf = ch => ["dohwa", "hongyeom"]
+    .filter(k => ch.sinsal[k].hits.length)
+    .map(k => ch.sinsal[k].kr.replace("살", ""));
+  const charmA = charmOf(a), charmB = charmOf(b);
+  const hugaeA = a.sinsal.hwagae.hits.length, hugaeB = b.sinsal.hwagae.hits.length;
+  if (charmA.length && charmB.length) {
+    p2.push(`두 사람 모두 ${Array.from(new Set(charmA.concat(charmB))).join("·")}의 기운을 지녔습니다. 서로에게 매력이 먼저 보이는 조합 — 처음의 끌림이 오래 남습니다. 다만 그 끌림이 익숙해지는 순간, 서로를 다시 바라보는 시간을 만들어야 온도가 유지됩니다.`);
+  } else if (charmA.length || charmB.length) {
+    const who = charmA.length ? nameA : nameB;
+    const what = (charmA.length ? charmA : charmB).join("·");
+    p2.push(`한쪽 — ${who}에게 ${what}의 기운이 있습니다. 그쪽이 먼저 상대의 온도를 올리고, 다른 쪽은 천천히 반응합니다. 속도를 맞추는 것이 이 조합의 숙제입니다.`);
+  } else {
+    p2.push("두 사람 모두 도화·홍염이 비어 있습니다. 화려한 끌림보다 담백한 신뢰로 가까워지는 사이라, 스킨십의 온도도 천천히 올라갑니다. 그 느린 속도가 오히려 오래 갑니다.");
+  }
+  if (hugaeA || hugaeB) {
+    const who = hugaeA && hugaeB ? "두 사람 모두" : (hugaeA ? nameA : nameB);
+    p2.push(`${who}에게 화개의 기운이 있습니다. 혼자 있는 시간이 필요한 결이라, 그 침묵을 거절로 읽지 마세요. 조용히 곁에 앉아 있는 것만으로도 그 사람에게는 친밀입니다.`);
+  }
+  secs.push({ kicker: "TEMPERATURE · 온도", title: "서로의 온도를 맞추는 법", paras: p2 });
+
+  /* 03 실전 */
+  const t = [];
+  if (dayRel.indexOf("충") >= 0) t.push("부딪힌 뒤의 화해가 이 관계의 기술입니다. 온도가 올라간 날은 가까워지기 전에 말로 정리하는 편이 오래 남습니다.");
+  if (dayRel.indexOf("형") >= 0) t.push("가까울수록 예의를 지키세요. 편해진 뒤의 말투가 상처가 됩니다.");
+  if (dayRel.indexOf("원진") >= 0) t.push("이유 없이 서운한 날은 그 감정을 상대의 성격으로 단정하지 말고, 짧게 말해 확인하세요.");
+  if (dayRel.indexOf("육합") >= 0 || dayRel.indexOf("반합") >= 0) t.push("리듬이 잘 맞는 조합입니다. 다만 같은 방식만 반복하면 온도가 식으니, 가끔은 낯선 곳에서 낯선 것을 함께해 보세요.");
+  if (a.strength === b.strength) {
+    t.push(`둘 다 ${a.strength === "신강" ? "주도하는 편" : a.strength === "신약" ? "맞추는 편" : "균형을 잡는 편"}이라 가까워지는 순서도 비슷합니다. 한 사람이 늘 먼저 손을 내밀지 않도록 번갈아 시작해 보세요.`);
+  } else {
+    t.push("주도하는 쪽이 늘 같은 사람이면 흐름이 굳습니다. 가끔은 반대쪽이 먼저 손을 내밀어 보세요.");
+  }
+  t.push("오래 편안하게 맞추는 비결은 두 가지입니다. 잠들기 전의 짧은 대화 — 온도를 맞추는 일은 말에서 시작됩니다. 그리고 서로의 혼자 있는 시간을 지켜 주는 일입니다.");
+  secs.push({ kicker: "PRACTICE · 오래 편안하게", title: "리듬을 맞추는 몇 가지", paras: t });
+
+  return secs;
+}
+
+/* =====================================================================
    결(GYEOL) — 화면 · 카드 · AI 연결
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
 const state = {
+  mode: "single",
   gender: "F",
   cal: "solar",
   unknownTime: false,
   sijin: null,
   time: "",
   focus: "전체 총운",
-  chart: null
+  chart: null,
+  compat: null
 };
 
 const SIJIN = [
@@ -1572,6 +2047,265 @@ function submit() {
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
+function goHome() {
+  $("#screenResult").hidden = true;
+  $("#screenCompat").hidden = true;
+  $("#screenIntro").hidden = false;
+  $("#btnBack").hidden = true;
+  window.scrollTo({ top: 0 });
+}
+
+/* ── 궁합 입력 · 결과 ───────────────────── */
+function personFormHTML(id, title) {
+  let yOpts = "", mOpts = "";
+  for (let y = 1920; y <= 2026; y++) yOpts += `<option value="${y}">${y}년</option>`;
+  for (let m = 1; m <= 12; m++) mOpts += `<option value="${m}">${pad2(m)}월</option>`;
+  let sj = "";
+  SIJIN.forEach((s, i) => {
+    sj += `<button type="button" class="sijin" data-i="${i}"><span class="hz">${s.hz}</span><span class="kr">${s.kr}</span><span class="rg">${s.rg}</span></button>`;
+  });
+  return `<div class="pcard" data-p="${id}">
+    <div class="pcard-head"><b>${title}</b><span>${id}</span></div>
+    <div class="field"><label>이름</label><input class="pname" type="text" placeholder="선택 사항" maxlength="12"></div>
+    <div class="field"><label>성별</label>
+      <div class="seg" data-seg="gender"><button type="button" data-g="F" class="on">여성</button><button type="button" data-g="M">남성</button></div>
+    </div>
+    <div class="field col">
+      <div class="row-top"><label>생년월일</label>
+        <div class="seg mini" data-seg="cal"><button type="button" data-cal="solar" class="on">양력</button><button type="button" data-cal="lunar">음력</button></div>
+      </div>
+      <div class="date-row">
+        <select class="py" aria-label="년">${yOpts}</select><span class="sep">.</span>
+        <select class="pm" aria-label="월">${mOpts}</select><span class="sep">.</span>
+        <select class="pd" aria-label="일"></select>
+      </div>
+    </div>
+    <div class="leap-row"><label><input type="checkbox" class="pleap"> 윤달로 입력</label></div>
+    <div class="field"><label>태어난 시간</label><button type="button" class="toggle punknown">시간 모름</button></div>
+    <div class="ptime">
+      <div class="sijin-grid psijin">${sj}</div>
+      <div class="exact"><span>시진을 고르거나, 정확한 시각 입력</span><input type="time" class="ptimeinput" aria-label="정확한 시각"></div>
+    </div>
+  </div>`;
+}
+
+function refillPersonDays(card) {
+  const y = +card.querySelector(".py").value, m = +card.querySelector(".pm").value;
+  const dS = card.querySelector(".pd");
+  const prev = +dS.value || 1;
+  const cal = card.querySelector('[data-seg="cal"] button.on').dataset.cal;
+  const leap = card.querySelector(".pleap").checked;
+  let max = daysInMonth(y, m);
+  if (cal === "lunar" && y >= LUNAR_Y0 && y <= LUNAR_Y1) max = lunarMonthDays(y, m, leap);
+  dS.innerHTML = "";
+  for (let d = 1; d <= max; d++) {
+    const o = document.createElement("option");
+    o.value = d; o.textContent = pad2(d) + "일";
+    dS.appendChild(o);
+  }
+  dS.value = Math.min(prev, max);
+  const leapRow = card.querySelector(".leap-row");
+  if (cal === "lunar" && lunarLeapMonth(y) === m) leapRow.classList.add("show");
+  else { leapRow.classList.remove("show"); card.querySelector(".pleap").checked = false; }
+}
+
+function readPerson(card) {
+  const gender = card.querySelector('[data-seg="gender"] button.on').dataset.g;
+  const cal = card.querySelector('[data-seg="cal"] button.on').dataset.cal;
+  const year = +card.querySelector(".py").value;
+  const month = +card.querySelector(".pm").value;
+  const day = +card.querySelector(".pd").value;
+  const tIn = card.querySelector(".ptimeinput").value;
+  const sj = card.querySelector(".psijin .sijin.on");
+  const unknownTime = card.querySelector(".punknown").classList.contains("on") || (!tIn && !sj);
+  let hour = 12, minute = 0;
+  if (!unknownTime) {
+    if (tIn) { const parts = tIn.split(":").map(Number); hour = parts[0]; minute = parts[1]; }
+    else hour = SIJIN[+sj.dataset.i].h;
+  }
+  return {
+    name: card.querySelector(".pname").value.trim(),
+    gender, year, month, day,
+    isLunar: cal === "lunar",
+    isLeap: cal === "lunar" && card.querySelector(".pleap").checked,
+    unknownTime, hour, minute, topic: "궁합"
+  };
+}
+
+function fillPerson(card, o) {
+  card.querySelector(".pname").value = o.name || "";
+  card.querySelectorAll('[data-seg="gender"] button').forEach(b => b.classList.toggle("on", b.dataset.g === o.gender));
+  card.querySelectorAll('[data-seg="cal"] button').forEach(b => b.classList.toggle("on", b.dataset.cal === "solar"));
+  card.querySelector(".py").value = o.y;
+  card.querySelector(".pm").value = o.m;
+  refillPersonDays(card);
+  card.querySelector(".pd").value = o.d;
+  card.querySelector(".punknown").classList.remove("on");
+  card.querySelector(".ptime").classList.remove("off");
+  card.querySelectorAll(".sijin").forEach(x => x.classList.remove("on"));
+  if (o.time) {
+    card.querySelector(".ptimeinput").value = o.time;
+    const br = Math.floor(((Number(o.time.split(":")[0]) + 1) % 24) / 2);
+    card.querySelectorAll(".sijin").forEach((x, i) => x.classList.toggle("on", i === br));
+  } else {
+    card.querySelector(".ptimeinput").value = "";
+    card.querySelector(".punknown").classList.add("on");
+    card.querySelector(".ptime").classList.add("off");
+  }
+}
+
+function initCompat() {
+  $("#compatPeople").innerHTML = personFormHTML("A", "첫 번째 분") + personFormHTML("B", "두 번째 분");
+  $$("#compatPeople .pcard").forEach((card, i) => {
+    card.querySelector(".py").value = i === 0 ? 1990 : 1992;
+    card.querySelector(".pm").value = 1;
+    refillPersonDays(card);
+  });
+
+  $("#compatPeople").addEventListener("click", e => {
+    const card = e.target.closest(".pcard");
+    if (!card) return;
+    const segBtn = e.target.closest(".seg button");
+    if (segBtn) {
+      const seg = segBtn.closest(".seg");
+      seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === segBtn));
+      if (seg.dataset.seg === "cal") refillPersonDays(card);
+      return;
+    }
+    const sj = e.target.closest(".sijin");
+    if (sj) {
+      card.querySelectorAll(".sijin").forEach(x => x.classList.toggle("on", x === sj));
+      card.querySelector(".ptimeinput").value = "";
+      return;
+    }
+    const unk = e.target.closest(".punknown");
+    if (unk) {
+      const on = !unk.classList.contains("on");
+      unk.classList.toggle("on", on);
+      card.querySelector(".ptime").classList.toggle("off", on);
+    }
+  });
+  $("#compatPeople").addEventListener("change", e => {
+    const card = e.target.closest(".pcard");
+    if (card && e.target.matches(".py, .pm, .pleap")) refillPersonDays(card);
+  });
+  $("#compatPeople").addEventListener("input", e => {
+    const card = e.target.closest(".pcard");
+    if (!card || !e.target.matches(".ptimeinput") || !e.target.value) return;
+    const br = Math.floor(((Number(e.target.value.split(":")[0]) + 1) % 24) / 2);
+    card.querySelectorAll(".sijin").forEach((x, i) => x.classList.toggle("on", i === br));
+  });
+}
+
+function submitCompat() {
+  const cards = $$("#compatPeople .pcard");
+  const ia = readPerson(cards[0]), ib = readPerson(cards[1]);
+  for (const inp of [ia, ib]) {
+    if (inp.isLunar && (inp.year < LUNAR_Y0 || inp.year > LUNAR_Y1)) {
+      toast("음력 변환은 1900–2050년만 지원합니다. 양력으로 입력해 주세요.");
+      return;
+    }
+  }
+  let a, b;
+  try {
+    a = computeChart(ia);
+    b = computeChart(ib);
+  } catch (err) {
+    console.error(err);
+    toast("명식을 계산하지 못했습니다: " + err.message);
+    return;
+  }
+  renderCompat(a, b);
+  $("#screenIntro").hidden = true;
+  $("#screenResult").hidden = true;
+  $("#screenCompat").hidden = false;
+  $("#btnBack").hidden = false;
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function duoCard(ch, name) {
+  const card = ILJU[gapjaName(ch.dayIdx)];
+  const max = Math.max(2, ch.maxCount);
+  const bars = [0, 1, 2, 3, 4].map(i =>
+    `<div class="dbar"><span>${ELEMENTS_HAN[i]}</span><div class="tk"><i style="width:${ch.counts[i] ? Math.max(10, ch.counts[i] / max * 100) : 0}%;background:${EL_STYLE[i].hex}"></i></div><em>${ch.counts[i]}</em></div>`
+  ).join("");
+  const tags = SINSAL_ORDER.filter(k => ch.sinsal[k].hits.length)
+    .map(k => `<b>${ch.sinsal[k].kr.replace("살", "")}</b>`).join("");
+  return `<div class="duo-card">
+    <div class="dn">${name}</div>
+    <div class="dh">${STEMS[ch.dayStem]}${BRANCHES[ch.dayBranch]}</div>
+    <div class="dk">${STEMS_KR[ch.dayStem]}${BRANCHES_KR[ch.dayBranch]} 일주</div>
+    <div class="dm">${card.meta}</div>
+    <div class="dbars">${bars}</div>
+    <div class="dss">${tags || "<span>신살 없음</span>"}</div>
+  </div>`;
+}
+
+function renderCompat(a, b) {
+  const R = compatEngine(a, b);
+  state.compat = R;
+  $("#cmTitle").textContent = `${R.nameA} · ${R.nameB}`;
+  const line = ch => {
+    const s = ch.solar;
+    const t = ch.input.unknownTime ? "시간 모름" : `${pad2(ch.input.hour)}:${pad2(ch.input.minute)}`;
+    return `${s.year}. ${pad2(s.month)}. ${pad2(s.day)} ${t} · ${ch.input.gender === "F" ? "여성" : "남성"}`;
+  };
+  const nm = `<b style="font-weight:500;color:var(--ink-2)">`;
+  $("#cmMeta").innerHTML = `${nm}${R.nameA}</b> ${line(a)}<br>${nm}${R.nameB}</b> ${line(b)}`;
+  $("#cmTags").innerHTML = [
+    `${R.nameA} ${gapjaKR(a.dayIdx)}(${gapjaName(a.dayIdx)})`,
+    `${R.nameB} ${gapjaKR(b.dayIdx)}(${gapjaName(b.dayIdx)})`,
+    R.band.t
+  ].map(t => `<span class="tag">${t}</span>`).join("");
+
+  $("#cmScore").innerHTML = `${R.score}<small>/ 100</small>`;
+  $("#cmBand").textContent = R.band.t;
+  $("#cmBandSub").textContent = R.band.s;
+  $("#cmBar").style.width = R.score + "%";
+  $("#cmScoreText").innerHTML = `${R.basis.join(" · ")}. 지수는 두 명식의 관계를 수치로 옮긴 참고값이며, 높고 낮음이 인연의 가치를 정하지 않습니다.`;
+
+  $("#cmDuo").innerHTML = duoCard(a, R.nameA) + duoCard(b, R.nameB);
+  const comb = [0, 1, 2, 3, 4].map(i => a.counts[i] + b.counts[i]);
+  const combLack = comb.map((c, i) => ({ c, i })).filter(x => x.c === 0).map(x => x.i);
+  const combTxt = comb.map((c, i) => `${ELEMENTS[i]} ${c}`).join(" · ");
+  $("#cmDuoNote").innerHTML = `두 사람을 합친 오행 — ${combTxt}` +
+    (combLack.length
+      ? `. 합쳐도 ${elemNames(combLack)}${josaI(elemNames(combLack))} 비어 있습니다.`
+      : ". 다섯 기운이 모두 있습니다.");
+
+  const secHTML = secs => secs.map(sec => `
+    <section class="sec">
+      <div class="sec-kicker">${sec.kicker}</div>
+      <h4>${sec.title}</h4>
+      ${sec.lead ? `<p class="lead">${sec.lead}</p>` : ""}
+      ${sec.paras.map(p => `<p class="body">${p}</p>`).join("")}
+    </section>`).join("");
+  $("#cmBond").innerHTML = secHTML(bondSections(R));
+  $("#cmIntimacy").innerHTML = secHTML(intimacySections(R));
+
+  $("#cmNotice").innerHTML = `
+    <p><b>궁합 지수</b><span>일간·일지의 관계, 오행의 상보성, 신살의 조합, 강약의 짝을 가중 합산한 참고 지수입니다. 높고 낮음이 인연의 가치를 정하지 않습니다.</span></p>
+    <p><b>일지</b><span>배우자궁으로 읽는 자리입니다. 두 사람의 일지 관계(육합·반합·충·형·원진·파·해)와 두 명식의 지지를 합쳤을 때 완성되는 삼합을 함께 보았습니다.</span></p>
+    <p><b>속궁합</b><span>전통 명리에서 친밀감의 결은 일지와 오행의 온도로 읽습니다. 이 리포트는 그 틀을 따르는 참고 자료이며, 두 사람의 실제 관계를 단정하지 않습니다.</span></p>
+    <p><b>입력</b><span>두 사람 모두 입춘과 24절기 절입 시각, 한국 표준시(KST) 기준으로 계산했습니다.</span></p>
+    <div class="dt">이 리포트는 전통 명리학의 해석 틀을 따르는 참고 자료입니다. 관계의 문제는 두 사람의 대화로 풀어가세요.</div>`;
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  const single = mode === "single";
+  $$("#segMode button").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  $("#form").hidden = !single;
+  $("#formCompat").hidden = single;
+  $("#heroTitle").innerHTML = single ? "여덟 글자,<br><em>하나의 결.</em>" : "두 사람의<br><em>하나의 결.</em>";
+  $("#heroSub").innerHTML = single
+    ? "태어난 해와 달, 그리고 그날의 시간.<br>절기로 세운 사주 위에 오행과 십신의 문법으로<br>당신의 결을 읽어 드립니다."
+    : "두 사람의 해와 달, 그리고 태어난 시간.<br>일간과 배우자궁, 오행의 온도를 겹쳐<br>어떤 결로 맞물리는지 읽어 드립니다.";
+  $("#fineNote").textContent = single
+    ? "1920 – 2050년 출생 · 한국 표준시(KST) 기준"
+    : "두 사람 모두 1920 – 2050년 출생 · 한국 표준시(KST) 기준";
+}
+
 /* ── 결과 렌더 ───────────────────────────── */
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 function weekday(y, m, d) {
@@ -1619,12 +2353,15 @@ function renderResult(c) {
   const ilju = gapjaName(c.dayIdx), iljuKr = gapjaKR(c.dayIdx);
   const animal = BRANCHES_ANIMAL[c.yearBranch];
   void animal;
+  const ss = renderSinsal(c);
+  const ssTags = SINSAL_ORDER.filter(k => ss[k].hits.length).map(k => ss[k].kr);
   $("#resTags").innerHTML = [
     `일주 ${iljuKr}(${ilju})`,
     `일간 ${DAY_MASTER[c.dayStem].kr}(${DAY_MASTER[c.dayStem].han})`,
     `${animal}띠`,
     c.strength,
-    `납음 ${c.nayin.kr}`
+    `납음 ${c.nayin.kr}`,
+    ...ssTags
   ].map(t => `<span class="tag">${t}</span>`).join("");
 
   /* 사주 명식 표 (시 · 일 · 월 · 년) */
@@ -2144,13 +2881,24 @@ function bind() {
     submit();
   });
 
-  $("#btnBack").addEventListener("click", () => {
-    $("#screenResult").hidden = true;
-    $("#screenIntro").hidden = false;
-    $("#btnBack").hidden = true;
-    window.scrollTo({ top: 0 });
+  $("#btnBack").addEventListener("click", goHome);
+  $("#btnAgain").addEventListener("click", goHome);
+  $("#btnCompatAgain").addEventListener("click", goHome);
+
+  $("#segMode").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    setMode(b.dataset.mode);
   });
-  $("#btnAgain").addEventListener("click", () => $("#btnBack").click());
+
+  $("#formCompat").addEventListener("submit", e => { e.preventDefault(); submitCompat(); });
+
+  $("#btnCompatExample").addEventListener("click", () => {
+    const cards = $$("#compatPeople .pcard");
+    fillPerson(cards[0], { gender: "F", y: 1991, m: 4, d: 12, time: "07:30" });
+    fillPerson(cards[1], { gender: "M", y: 1989, m: 9, d: 21, time: "21:10" });
+    submitCompat();
+  });
 
   $("#btnDetail").addEventListener("click", () => {
     const box = $("#detailBox");
@@ -2192,11 +2940,15 @@ function bind() {
 buildDateSelects();
 buildSijin();
 buildChips();
+initCompat();
 bind();
+setMode("single");
 $("#btnUnknown").classList.toggle("on", state.unknownTime);
 $("#timeArea").classList.toggle("off", state.unknownTime);
 window.__GYEOL = { computeChart, ILJU, DAY_MASTER, state, drawCard, cardData,
-  lunarToJDN, solarToLunar, termsOfYear, ymdToJDN, tenGod, buildReport };
+  lunarToJDN, solarToLunar, termsOfYear, ymdToJDN, tenGod, buildReport,
+  computeSinsal, compatEngine, bondSections, intimacySections, pairRelations,
+  setMode, submitCompat, renderCompat };
 
 </script>
 </body>
