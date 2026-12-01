@@ -628,7 +628,7 @@ select{-webkit-appearance:none;appearance:none}
     <footer class="foot">
       <span class="seal sm">結</span>
       <p><b>GYEOL</b> · 정통 명리 아카이브</p>
-      <small>입줄을 기준으로 세운 만세력 · 오행과 십신으로 읽는 참고 콘텐츠</small>
+      <small>입춘을 기준으로 세운 만세력 · 오행과 십신으로 읽는 참고 콘텐츠</small>
     </footer>
     <div class="page-end"></div>
   </section>
@@ -1788,8 +1788,7 @@ function bondSections(R) {
 
   /* 03 오행 */
   const r = [];
-  const comb = [0,1,2,3,4].map(i => a.counts[i] + b.counts[i]);
-  r.push(`두 사람을 합친 오행은 ${comb.map((c, i) => `${ELEMENTS[i]} ${c}`).join(" · ")}입니다.`);
+  r.push("오행의 상보성은 두 사람이 서로의 빈 곳을 채워 주는가의 문제입니다.");
   if (fillA.length || fillB.length) {
     if (fillA.length) r.push(`${nameA}에게 얇은 ${elemNames(fillA)}${josaEul(elemNames(fillA))} ${nameB}의 사주가 채워 줍니다. ${nameA}${josaI(nameA)} 유독 목마른 자리에서 ${nameB}${josaI(nameB)} 자연스럽게 힘을 보태는 구조입니다.`);
     if (fillB.length) r.push(`반대로 ${nameB}에게 얇은 ${elemNames(fillB)}${josaEul(elemNames(fillB))} ${nameA}${josaI(nameA)} 채워 줍니다. 서로에게 없는 것을 가진 사이라, 함께 있을 때 각자의 빈 곳이 덜 눈에 띕니다.`);
