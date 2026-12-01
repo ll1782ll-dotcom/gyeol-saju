@@ -592,7 +592,7 @@ select{-webkit-appearance:none;appearance:none}
     <section class="block">
       <div class="block-head"><h3>매력 · 기질 신살</h3><span class="block-no">桃花 · 紅艶 · 華蓋</span></div>
       <div class="ss-list" id="sinsalList"></div>
-      <p class="elem-note" style="font-size:11px;color:var(--muted-2);line-height:1.85;margin-top:16px">신살은 매력의 결을 읽는 참고 틀입니다. 있다고 반드시 그렇게 살아가는 것도, 없다고 매력이 없는 것도 아닙니다.</p>
+      <p class="elem-note" style="font-size:11px;color:var(--muted-2);line-height:1.85;margin-top:16px">도화·화개는 연지와 일지의 삼합을 기준으로, 홍염은 일간을 기준으로 보았습니다. 신살은 매력의 결을 읽는 참고 틀입니다. 있다고 반드시 그렇게 살아가는 것도, 없다고 매력이 없는 것도 아닙니다.</p>
     </section>
 
     <section class="block">
@@ -1594,7 +1594,7 @@ function renderSinsal(c) {
     const state = on ? s.hits.map(h => `${h.label} ${BRANCHES[h.branch]}`).join(" · ") : "없음";
     return `<div class="ss-item">
       <div class="ss-top">
-        <span class="ss-name">${s.han} ${s.kr}<i>${on ? "在中" : "不在"}</i></span>
+        <span class="ss-name">${s.han} ${s.kr}${on ? "<i>在中</i>" : ""}</span>
         <span class="ss-state${on ? " on" : ""}">${state}</span>
       </div>
       <p class="ss-read">${sinsalReading(s)}</p>
@@ -1761,13 +1761,13 @@ function bondSections(R) {
   } else if (erel.key === "gen") {
     const fromName = erel.from === ea ? nameA : nameB;
     const toName = erel.from === ea ? nameB : nameA;
-    p.push(`${ELEMENTS[erel.from]}이 ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 낳는 상생의 사이입니다. ${fromName}의 기운이 ${toName}의 흐름을 밀어 주는 구조 — 밀어 주는 쪽이 지치지 않도록 받는 쪽도 제 몫을 내야 오래 갑니다.`);
+    p.push(`${ELEMENTS[erel.from]}${josaI(ELEMENTS[erel.from])} ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 낳는 상생의 사이입니다. ${fromName}의 기운이 ${toName}의 흐름을 밀어 주는 구조 — 밀어 주는 쪽이 지치지 않도록 받는 쪽도 제 몫을 내야 오래 갑니다.`);
   } else if (erel.key === "same") {
     p.push(`두 일간이 같은 ${ELEMENTS[ea]}(${ELEMENTS_HAN[ea]})입니다. 닮은 결끼리 만나 이해가 빠르고 설명이 필요 없습니다. 다만 같은 곳이 강하고 같은 곳이 비어 있어, 둘 다 서툰 영역은 삶의 다른 자리에서 채워야 합니다.`);
   } else {
     const fromName = erel.from === ea ? nameA : nameB;
     const toName = erel.from === ea ? nameB : nameA;
-    p.push(`${ELEMENTS[erel.from]}이 ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 극하는 사이입니다. 극은 나쁜 것이 아니라 방향이 다른 힘입니다. ${fromName}${josaI(fromName)} 늘 이끌고 ${toName}${josaI(toName)} 늘 맞추는 흐름이 굳으면 맞추는 쪽은 조용히 지칩니다. 주도권을 번갈아 쥐어 보세요.`);
+    p.push(`${ELEMENTS[erel.from]}${josaI(ELEMENTS[erel.from])} ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 극하는 사이입니다. 극은 나쁜 것이 아니라 방향이 다른 힘입니다. ${fromName}${josaI(fromName)} 늘 이끌고 ${toName}${josaI(toName)} 늘 맞추는 흐름이 굳으면 맞추는 쪽은 조용히 지칩니다. 주도권을 번갈아 쥐어 보세요.`);
   }
   secs.push({ kicker: "DAY MASTER · 일간", title: `${da.title}${josaWa(da.title)} ${db.title}`, paras: p });
 
@@ -1839,7 +1839,7 @@ function intimacySections(R) {
   const p2 = [];
   const tkey = [ea, eb].sort((x, y) => x - y).join("-");
   p2.push(`${nameA}의 일간은 ${ELEMENTS[ea]}(${ELEMENTS_HAN[ea]}), ${nameB}의 일간은 ${ELEMENTS[eb]}(${ELEMENTS_HAN[eb]}). ${TEMP_PAIR[tkey]}`);
-  p2.push(`명리에서 오행의 온도는 애정의 표현 방식으로 읽힙니다. ${nameA}의 ${ELEMENTS[ea]}${josaEun(ELEMENTS[ea])} ${ELEM_TEMP[ea]}, ${nameB}의 ${ELEMENTS[eb]}${josaEun(ELEMENTS[eb])} ${ELEM_TEMP[eb]}. 서로의 온도가 같기를 기대하기보다, 다른 온도를 견디는 법을 배우는 쪽이 오래 편안합니다.`);
+  p2.push(`명리에서 오행의 온도는 애정의 표현 방식으로 읽힙니다. ${nameA}의 ${ELEMENTS[ea]}${josaEun(ELEMENTS[ea])} ${ELEM_TEMP[ea]}, ${nameB}의 ${ELEMENTS[eb]}${josaEun(ELEMENTS[eb])} ${ELEM_TEMP[eb]}입니다. 서로의 온도가 같기를 기대하기보다, 다른 온도를 견디는 법을 배우는 쪽이 오래 편안합니다.`);
 
   const charmOf = ch => ["dohwa", "hongyeom"]
     .filter(k => ch.sinsal[k].hits.length)
@@ -1847,7 +1847,7 @@ function intimacySections(R) {
   const charmA = charmOf(a), charmB = charmOf(b);
   const hugaeA = a.sinsal.hwagae.hits.length, hugaeB = b.sinsal.hwagae.hits.length;
   if (charmA.length && charmB.length) {
-    p2.push(`두 사람 모두 ${Array.from(new Set(charmA.concat(charmB))).join("·")}의 기운을 지녔습니다. 서로에게 매력이 먼저 보이는 조합 — 처음의 끌림이 오래 남습니다. 다만 그 끌림이 익숙해지는 순간, 서로를 다시 바라보는 시간을 만들어야 온도가 유지됩니다.`);
+    p2.push(`두 사람 모두에게서 ${Array.from(new Set(charmA.concat(charmB))).join("·")}의 기운이 보입니다. 서로에게 매력이 먼저 보이는 조합 — 처음의 끌림이 오래 남습니다. 다만 그 끌림이 익숙해지는 순간, 서로를 다시 바라보는 시간을 만들어야 온도가 유지됩니다.`);
   } else if (charmA.length || charmB.length) {
     const who = charmA.length ? nameA : nameB;
     const what = (charmA.length ? charmA : charmB).join("·");
@@ -2258,7 +2258,7 @@ function renderCompat(a, b) {
     R.band.t
   ].map(t => `<span class="tag">${t}</span>`).join("");
 
-  $("#cmScore").innerHTML = `${R.score}<small>/ 100</small>`;
+  $("#cmScore").innerHTML = `${R.score}<small> / 100</small>`;
   $("#cmBand").textContent = R.band.t;
   $("#cmBandSub").textContent = R.band.s;
   $("#cmBar").style.width = R.score + "%";
