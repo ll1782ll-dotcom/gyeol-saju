@@ -1769,7 +1769,7 @@ function bondSections(R) {
     const toName = erel.from === ea ? nameB : nameA;
     p.push(`${ELEMENTS[erel.from]}${josaI(ELEMENTS[erel.from])} ${ELEMENTS[erel.to]}${josaEul(ELEMENTS[erel.to])} 극하는 사이입니다. 극은 나쁜 것이 아니라 방향이 다른 힘입니다. ${fromName}${josaI(fromName)} 늘 이끌고 ${toName}${josaI(toName)} 늘 맞추는 흐름이 굳으면 맞추는 쪽은 조용히 지칩니다. 주도권을 번갈아 쥐어 보세요.`);
   }
-  secs.push({ kicker: "DAY MASTER · 일간", title: `${da.title}${josaWa(da.title)} ${db.title}`, paras: p });
+  secs.push({ kicker: "DAY MASTER · 일간", title: /[과와]$/.test(da.title) ? `${da.title} · ${db.title}` : `${da.title}${josaWa(da.title)} ${db.title}`, paras: p });
 
   /* 02 일지 */
   const brA = `${BRANCHES_KR[a.dayBranch]}(${BRANCHES[a.dayBranch]})`;
@@ -1839,7 +1839,9 @@ function intimacySections(R) {
   const p2 = [];
   const tkey = [ea, eb].sort((x, y) => x - y).join("-");
   p2.push(`${nameA}의 일간은 ${ELEMENTS[ea]}(${ELEMENTS_HAN[ea]}), ${nameB}의 일간은 ${ELEMENTS[eb]}(${ELEMENTS_HAN[eb]}). ${TEMP_PAIR[tkey]}`);
-  p2.push(`명리에서 오행의 온도는 애정의 표현 방식으로 읽힙니다. ${nameA}의 ${ELEMENTS[ea]}${josaEun(ELEMENTS[ea])} ${ELEM_TEMP[ea]}, ${nameB}의 ${ELEMENTS[eb]}${josaEun(ELEMENTS[eb])} ${ELEM_TEMP[eb]}입니다. 서로의 온도가 같기를 기대하기보다, 다른 온도를 견디는 법을 배우는 쪽이 오래 편안합니다.`);
+  p2.push(`명리에서 오행의 온도는 애정의 표현 방식으로 읽힙니다. ` + (ea === eb
+    ? `두 사람 모두 ${ELEMENTS[ea]}(${ELEMENTS_HAN[ea]}) — ${ELEM_TEMP[ea]}${josaI(ELEM_TEMP[ea])} 겹칩니다. 같은 온도끼리 만나면 편안하지만, 온도가 식는 날에는 둘 다 알아차리기 어렵습니다. 한 사람이 먼저 온도를 올려야 합니다.`
+    : `${nameA}의 ${ELEMENTS[ea]}${josaEun(ELEMENTS[ea])} ${ELEM_TEMP[ea]}, ${nameB}의 ${ELEMENTS[eb]}${josaEun(ELEMENTS[eb])} ${ELEM_TEMP[eb]}입니다. 서로의 온도가 같기를 기대하기보다, 다른 온도를 견디는 법을 배우는 쪽이 오래 편안합니다.`));
 
   const charmOf = ch => ["dohwa", "hongyeom"]
     .filter(k => ch.sinsal[k].hits.length)
