@@ -454,6 +454,81 @@ select{-webkit-appearance:none;appearance:none}
 .score-meta span{font-size:10.5px;color:var(--muted-2);line-height:1.6}
 .score-bar{height:4px;border-radius:3px;background:#EDE7DA;margin:15px 0 0;overflow:hidden}
 .score-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--earth),var(--ink));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+/* ── 자미두수 ───────────────────────────── */
+.zw-hint{
+  display:flex;align-items:flex-start;gap:9px;margin:2px 0 12px;padding:11px 12px;
+  background:var(--paper-2);border-radius:12px
+}
+.zw-hint[hidden]{display:none}
+.zw-hint .zi{font-family:var(--serif);font-size:15px;color:#8A5E1E;line-height:1.55;flex:none}
+.zw-hint p{margin:0;font-size:10.8px;line-height:1.8;color:var(--muted);flex:1;letter-spacing:-.005em}
+.zw-hint p b{color:var(--ink-2);font-weight:500}
+.zw-hint .toggle{flex:none;margin-top:1px;font-size:10px;padding:5px 9px;white-space:nowrap}
+
+.zw-board{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line-2);border:1px solid var(--line-2);border-radius:12px;overflow:hidden
+}
+.zw-cell{
+  background:var(--paper);padding:5px 4px 6px;min-height:82px;
+  display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden
+}
+.zw-cell.is-ming{background:linear-gradient(180deg,rgba(181,132,63,.14),rgba(181,132,63,.04));box-shadow:inset 0 0 0 1.5px rgba(181,132,63,.6)}
+.zw-cell-top{display:flex;align-items:baseline;justify-content:space-between;gap:2px;min-height:13px}
+.zw-br{font-family:var(--serif);font-size:10.5px;color:var(--muted-2);line-height:1.2}
+.zw-pl{font-size:8.5px;color:var(--muted);letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+.zw-cell.is-ming .zw-pl{color:#8A5E1E;font-weight:600}
+.zw-shen{
+  font-style:normal;font-size:7.5px;color:#FCFAF5;background:var(--ink);
+  border-radius:2px;padding:0 2px;margin-left:2px;vertical-align:1px
+}
+.zw-stars{display:flex;flex-direction:column;gap:1px}
+.zw-star{
+  font-family:var(--serif);font-size:11.5px;line-height:1.3;color:var(--ink);
+  display:inline-flex;align-items:center;gap:2px;letter-spacing:-.03em
+}
+.zw-hua{
+  font-style:normal;font-family:var(--sans);font-size:7.5px;line-height:1;border-radius:2px;
+  padding:1.5px 2px;color:#FCFAF5;flex:none;letter-spacing:0
+}
+.zw-hua.lu{background:#2E5A44}
+.zw-hua.quan{background:#B84A39}
+.zw-hua.ke{background:#2B4C65}
+.zw-hua.ji{background:#1C1B18}
+.zw-none{font-family:var(--serif);font-size:10px;color:var(--line-2)}
+.zw-minor{
+  font-size:8px;line-height:1.45;color:var(--muted-2);margin-top:auto;padding-top:2px;
+  letter-spacing:-.03em
+}
+.zw-minor .zw-hua{font-size:7px;padding:1px 1.5px}
+.zw-center{
+  grid-area:2 / 2 / 4 / 4;background:var(--hanji);padding:11px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:3px;min-height:164px
+}
+.zw-c-name{font-family:var(--serif);font-size:13.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.zw-c-date{font-family:var(--serif);font-size:11px;color:var(--ink-2);line-height:1.55}
+.zw-c-sub{font-size:8.5px;color:var(--muted-2);letter-spacing:.02em}
+.zw-c-bureau{font-family:var(--serif);font-size:12px;color:#8A5E1E;margin-top:1px;letter-spacing:.01em}
+.zw-c-ming,.zw-c-masters{font-size:8.8px;color:var(--muted);line-height:1.5;letter-spacing:-.01em}
+.zw-c-hua{
+  margin-top:4px;padding-top:5px;border-top:1px solid var(--line);width:100%;
+  font-size:8.2px;line-height:1.6;color:var(--muted-2);letter-spacing:-.01em
+}
+.zw-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:12px 0 0;font-size:9.5px;color:var(--muted-2);letter-spacing:.01em}
+.zw-legend b{font-weight:500;color:var(--muted)}
+.zw-warn{
+  margin:0 0 12px;padding:11px 13px;border-radius:12px;
+  background:rgba(184,74,57,.06);border:1px solid rgba(184,74,57,.22);
+  font-size:11px;line-height:1.75;color:var(--ink-2)
+}
+.zw-warn[hidden]{display:none}
+.zw-warn b{display:block;margin-bottom:3px;font-size:11.5px;color:#8F3A2C;font-weight:600}
+.zw-warn button{
+  margin-top:8px;font-size:10.5px;border:1px solid var(--line-2);border-radius:999px;
+  padding:5px 11px;color:var(--ink-2);background:var(--paper)
+}
+
 [hidden]{display:none!important}
 </style>
 </head>
@@ -477,7 +552,7 @@ select{-webkit-appearance:none;appearance:none}
   <!-- ── 입력 ───────────────────────────── -->
   <section class="screen" id="screenIntro">
     <div class="hero">
-      <p class="eyebrow">입춘 기준 · 정통 만세력</p>
+      <p class="eyebrow" id="heroEyebrow">입춘 기준 · 정통 만세력</p>
       <h1 id="heroTitle">여덟 글자,<br><em>하나의 결.</em></h1>
       <p class="hero-sub" id="heroSub">태어난 해와 달, 그리고 그날의 시간.<br>절기로 세운 사주 위에 오행과 십신의 문법으로<br>당신의 결을 읽어 드립니다.</p>
       <div class="five-dots">
@@ -494,11 +569,12 @@ select{-webkit-appearance:none;appearance:none}
       <div class="seg" id="segMode">
         <button type="button" data-mode="single" class="on">개인 명식</button>
         <button type="button" data-mode="compat">궁합 · 속궁합</button>
+        <button type="button" data-mode="ziwei">자미두수</button>
       </div>
     </div>
 
     <form class="sheet" id="form" autocomplete="off">
-      <div class="sheet-head"><span>명식 입력</span><span class="sheet-no">01 / 02</span></div>
+      <div class="sheet-head"><span id="sheetTitle">명식 입력</span><span class="sheet-no" id="sheetNo">01 / 02</span></div>
 
       <div class="field">
         <label for="fName">이름</label>
@@ -539,6 +615,12 @@ select{-webkit-appearance:none;appearance:none}
         <button type="button" class="toggle" id="btnUnknown">시간 모름</button>
       </div>
 
+      <div class="zw-hint" id="zwHint" hidden>
+        <span class="zi">紫</span>
+        <p>자미두수는 <b>태어난 시진(時辰)</b>으로 명궁과 신궁을 세웁니다. 시간을 모르면 명반의 중심이 한 칸씩 밀릴 수 있어요. 모르실 때는 <b>오시(午時)</b>로 먼저 둘러볼 수 있습니다.</p>
+        <button type="button" class="toggle" id="btnNoon">오시로 보기</button>
+      </div>
+
       <div id="timeArea">
         <div class="sijin-grid" id="sijinGrid"></div>
         <div class="exact">
@@ -550,7 +632,7 @@ select{-webkit-appearance:none;appearance:none}
       <div class="focus-label"><span>궁금한 것</span><span>FOCUS</span></div>
       <div class="chips" id="focusChips"></div>
 
-      <button type="submit" class="btn-primary">명식 풀어보기 <span class="arr">→</span></button>
+      <button type="submit" class="btn-primary" id="btnSubmit">명식 풀어보기 <span class="arr">→</span></button>
       <button type="button" class="btn-ghost" id="btnExample">예시 명식으로 먼저 둘러보기</button>
     </form>
 
@@ -681,6 +763,54 @@ select{-webkit-appearance:none;appearance:none}
       <span class="seal sm">結</span>
       <p><b>GYEOL</b> · 정통 명리 아카이브</p>
       <small>일간과 배우자궁, 오행의 온도로 읽는 궁합 참고 콘텐츠</small>
+    </footer>
+    <div class="page-end"></div>
+  </section>
+
+  <!-- ── 자미두수 명반 ─────────────────── -->
+  <section class="screen" id="screenZiwei" hidden>
+    <div class="res-head">
+      <p class="eyebrow">紫微斗數 · 命盤</p>
+      <h2 id="zwName">명반</h2>
+      <p class="res-meta" id="zwMeta"></p>
+      <div class="res-tags" id="zwTags"></div>
+    </div>
+
+    <section class="block">
+      <div class="block-head"><h3>열두 궁 명반</h3><span class="block-no">十二宮</span></div>
+      <div class="zw-warn" id="zwWarn" hidden>
+        <b>시진을 몰라 오시(午時)로 가정했습니다</b>
+        명궁과 신궁, 열두 궁의 자리는 태어난 시진에 따라 달라집니다. 지금 명반은 시간을 모른 채 세운 것이니, 시진을 아시면 다시 세워 보세요.
+        <button type="button" id="btnZwPick">시진 고르기</button>
+      </div>
+      <div class="zw-board" id="zwBoard"></div>
+      <p class="zw-legend">
+        <span><b>금테</b> 명궁(命宮)</span>
+        <span><b>身</b> 신궁(身宮)</span>
+        <span><b>祿權科忌</b> 사화(四化)</span>
+      </p>
+    </section>
+
+    <section class="block">
+      <div class="report-head">
+        <h3>자미두수 에디토리얼</h3>
+      </div>
+      <div id="zwReport"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>이 명반의 기준</h3><span class="block-no">Note</span></div>
+      <div class="notice" id="zwNotice"></div>
+    </section>
+
+    <div class="again">
+      <button class="btn-line wide" id="btnZwAgain" type="button">다시 보기 · 다른 명반 보기</button>
+    </div>
+
+    <footer class="foot">
+      <span class="seal sm">結</span>
+      <p><b>GYEOL</b> · 정통 명리 아카이브</p>
+      <small>음력 생일과 시진으로 세운 자미두수 명반 · 참고 콘텐츠</small>
     </footer>
     <div class="page-end"></div>
   </section>
@@ -1880,6 +2010,528 @@ function intimacySections(R) {
 }
 
 /* =====================================================================
+   결(GYEOL) — 자미두수(紫微斗數) 명반
+   - 음력 생일과 시진으로 열두 궁을 세우고, 자미성을 축으로 14주성을 앉힌다
+   - 오행국(五行局) · 사화(四化) · 조성(文昌·文曲·左輔·右弼)
+   ===================================================================== */
+const ZW_PALACE_DEF = [
+  { kr: "명궁", han: "命宮", gov: "나 자신. 타고난 그릇과 삶의 중심" },
+  { kr: "형제", han: "兄弟", gov: "형제와 가까운 동료, 손위·손아래의 관계" },
+  { kr: "부처", han: "夫妻", gov: "배우자와 연인, 가장 가까운 인연" },
+  { kr: "자녀", han: "子女", gov: "자녀와 후배, 내가 낳고 키우는 것" },
+  { kr: "재백", han: "財帛", gov: "돈을 벌고 쓰는 방식" },
+  { kr: "질액", han: "疾厄", gov: "몸과 마음의 건강, 무리하는 지점" },
+  { kr: "천이", han: "遷移", gov: "집 밖에서의 나, 이동과 바깥 인연" },
+  { kr: "교우", han: "交友", gov: "친구와 동료, 나를 따르는 사람들" },
+  { kr: "관록", han: "官祿", gov: "일과 직업, 사회에서 맡는 역할" },
+  { kr: "전택", han: "田宅", gov: "집과 재산, 생활의 터전" },
+  { kr: "복덕", han: "福德", gov: "마음의 그릇, 취향과 정신세계" },
+  { kr: "부모", han: "父母", gov: "부모와 윗사람, 문서와 배움" }
+];
+
+const ZW_STAR = {
+  자미: { han: "紫微", el: "토", kw: "존엄과 중심",
+    core: "자미는 하늘의 제성(帝星)입니다. 스스로를 낮추기보다 중심을 잡으려 하고, 사람들 사이에서 기준이 되어 남이 기대는 자리를 맡습니다.",
+    way: "방향이 정해지지 않은 자리에서 먼저 축을 세우고, 그 책임을 오래 지고 갑니다.",
+    shadow: "체면이 상하면 마음이 크게 흔들리고, 도움을 청하는 일을 유난히 어려워합니다.",
+    blend: "품위와 기준이 더해지고, 대신 혼자 결정하려는 마음이 커지는 쪽으로",
+    wealth: "돈은 크게 벌기보다 오래 쌓는 쪽으로 모입니다. 씀씀이도 품위를 따릅니다.",
+    work: "맡은 자리를 끝까지 지키는 일에서 이름이 섭니다.",
+    love: "좋아하는 사람에게는 넉넉하되, 속마음을 먼저 열지는 않습니다.",
+    mind: "중심이 단단해 남의 말에 쉽게 흔들리지 않습니다. 다만 혼자 견디는 시간이 길어집니다." },
+
+  천기: { han: "天機", el: "목", kw: "지혜와 변화",
+    core: "천기는 하늘의 기계(機)라는 이름처럼 경우를 따지고 수를 읽는 별입니다. 머리가 빠르고, 일의 앞뒤를 미리 그려 봅니다.",
+    way: "새로운 판을 읽고 남보다 먼저 움직이는 자리에 섭니다.",
+    shadow: "생각이 많아 결정이 늦고, 재지 않아도 될 것까지 재다가 지칩니다.",
+    blend: "생각이 많아지고 결정이 한 박자 늦어지는 쪽으로",
+    wealth: "돈은 계산과 정보로 움직입니다. 벌이는 재주가 있어도 크게 걸지는 않습니다.",
+    work: "기획과 분석, 남이 놓친 것을 찾는 일에서 힘을 냅니다.",
+    love: "마음이 먼저 가도 말은 아끼는 편이라, 상대가 서운해하기 쉽습니다.",
+    mind: "머릿속이 늘 바쁩니다. 생각을 내려놓는 시간이 마음의 양식이 됩니다." },
+
+  태양: { han: "太陽", el: "화", kw: "공명과 베풂",
+    core: "태양은 어둠을 밝히는 별입니다. 앞에 나서서 사람을 모으고, 제 몫을 나눠 주는 데 익숙합니다.",
+    way: "무리의 앞자리에서 빛을 내고, 그 빛으로 사람을 살립니다.",
+    shadow: "베푸는 만큼 인정을 바라게 되고, 자기 몫을 비워 두기 쉽습니다.",
+    blend: "바깥으로 드러나는 자리와 사람을 향한 마음이 커지는 쪽으로",
+    wealth: "돈은 벌어서 쓰는 쪽입니다. 나누는 자리에 인연이 붙습니다.",
+    work: "사람을 상대하고 이름을 알리는 일에서 성과가 납니다.",
+    love: "표현이 분명하고 시원합니다. 다만 상대의 속도를 지나치기 쉽습니다.",
+    mind: "밝게 비추느라 제 그늘을 돌보지 않습니다. 쉬는 날을 미리 정해 두세요." },
+
+  무곡: { han: "武曲", el: "금", kw: "결단과 실행",
+    core: "무곡은 재물과 실행의 별입니다. 말보다 결과로 증명하고, 정한 일은 조용히 끝까지 해냅니다.",
+    way: "어려운 일을 현실로 바꾸는 자리에 섭니다.",
+    shadow: "융통성이 부족하고, 정서를 표현하는 데 서툽니다.",
+    blend: "실행이 빨라지고, 대신 말보다 일이 앞서는 쪽으로",
+    wealth: "돈을 벌고 남기는 힘이 좋습니다. 쓸 곳과 아낄 곳의 구분이 분명합니다.",
+    work: "기술·실무·재무처럼 결과가 숫자로 남는 일에 강합니다.",
+    love: "마음을 말로 하기보다 행동으로 보입니다. 그게 오해가 되기도 합니다.",
+    mind: "한번 정하면 끝을 봅니다. 그 결이 마음의 안정이자 피로입니다." },
+
+  천동: { han: "天同", el: "수", kw: "복과 온화",
+    core: "천동은 복을 타고난 별입니다. 사람을 편하게 하고, 어디서든 온기를 만들어 냅니다.",
+    way: "관계의 온도를 맞추는 쪽에 서고, 그 덕에 사람이 남습니다.",
+    shadow: "편안함에 머물러 결정을 미루고, 시작한 일을 늦게 마무리합니다.",
+    blend: "마음이 부드러워지고, 대신 추진의 속도가 느려지는 쪽으로",
+    wealth: "돈은 크게 몰리기보다 필요한 만큼 들어옵니다. 대신 새는 곳도 있습니다.",
+    work: "사람을 돌보고 분위기를 만드는 일에서 오래갑니다.",
+    love: "정이 많고 다정합니다. 다만 싫은 말을 미루다 오해가 쌓입니다.",
+    mind: "마음의 복이 있어 크게 상하지 않습니다. 다만 안주가 병이 됩니다." },
+
+  염정: { han: "廉貞", el: "화", kw: "절제와 열기",
+    core: "염정은 규범과 열정이 한 몸에 있는 별입니다. 예의를 중히 여기면서도 속에는 뜨거운 것이 흐릅니다.",
+    way: "선을 지키는 사람으로서, 사람과 일의 경계를 세우는 자리에 섭니다.",
+    shadow: "감정의 기복이 크고, 한번 상하면 오래 마음에 두고 삽니다.",
+    blend: "경계와 열정이 함께 세워지고, 대신 예민함이 늘어나는 쪽으로",
+    wealth: "돈은 원칙대로 다룹니다. 대신 관계와 얽히면 셈이 복잡해집니다.",
+    work: "규정과 품질을 지키는 일, 사람의 마음을 다루는 일에 강합니다.",
+    love: "끌림이 강하고 표현도 진합니다. 다만 독점하려는 마음이 앞서기 쉽습니다.",
+    mind: "뜨거운 만큼 식는 것도 빠릅니다. 마음을 식히는 절차를 하나 두세요." },
+
+  천부: { han: "天府", el: "토", kw: "창고와 포용",
+    core: "천부는 하늘의 창고입니다. 넉넉하게 모으고, 사람을 받아들이는 그릇이 큽니다.",
+    way: "모은 것을 지키고 사람을 품는 자리에서 오래 안정됩니다.",
+    shadow: "보수적이 되어 새로운 것을 늦게 받아들이고, 체면에 매입니다.",
+    blend: "안정과 품이 커지고, 대신 움직임이 신중해지는 쪽으로",
+    wealth: "모으고 지키는 힘이 좋습니다. 큰돈보다 오래 남는 돈에 강합니다.",
+    work: "관리와 조직, 살림을 꾸리는 일에서 신뢰를 얻습니다.",
+    love: "넉넉하고 안정된 인연을 원합니다. 대신 마음을 열기까지 시간이 걸립니다.",
+    mind: "마음의 곳간이 넓어 쉽게 흔들리지 않습니다." },
+
+  태음: { han: "太陰", el: "수", kw: "감수성과 축적",
+    core: "태음은 달의 별입니다. 드러내기보다 비추고, 보이지 않는 곳에서 쌓아 갑니다.",
+    way: "조용히 관찰하고 준비해 두었다가, 때가 되면 내놓는 자리에 섭니다.",
+    shadow: "속마음을 잘 드러내지 않아 오해를 사고, 우유부단해지기 쉽습니다.",
+    blend: "섬세함과 배려가 깊어지고, 대신 마음의 그늘이 짙어지는 쪽으로",
+    wealth: "돈은 아껴 모으는 쪽입니다. 작은 것이 오래 쌓여 큰 힘이 됩니다.",
+    work: "살피고 다듬는 일, 뒤에서 받치는 일에서 오래 빛납니다.",
+    love: "정이 깊고 섬세합니다. 다만 서운함을 말하지 않고 삼킵니다.",
+    mind: "감수성이 풍부해 좋은 것을 오래 간직합니다. 대신 지나간 일에 오래 머뭅니다." },
+
+  탐랑: { han: "貪狼", el: "목·수", kw: "욕망과 재능",
+    core: "탐랑은 하늘의 욕망이자 재능입니다. 많은 것을 알고 해 보고 싶어 하며, 사람을 끄는 힘이 있습니다.",
+    way: "여러 판을 동시에 읽으며 사람들 사이를 잇는 자리에 섭니다.",
+    shadow: "벌여 놓은 일이 많고, 쉬어야 할 때를 놓칩니다.",
+    blend: "재주와 사교가 넓어지고, 대신 마음이 자주 옮겨 가는 쪽으로",
+    wealth: "돈은 사람과 재주를 통해 들어옵니다. 버는 문이 여럿입니다.",
+    work: "영업·기획·문화처럼 사람과 기회를 다루는 일에 강합니다.",
+    love: "매력이 있고 표현이 화사합니다. 다만 새로운 끌림을 경계해야 합니다.",
+    mind: "하고 싶은 것이 많아 마음이 분주합니다. 하나를 고르는 것이 수행입니다." },
+
+  거문: { han: "巨門", el: "수", kw: "언변과 탐구",
+    core: "거문은 입과 깊이의 별입니다. 말로 따지고, 의심하며 파고들어 진실을 찾습니다.",
+    way: "설명하고 설득하는 자리, 남들이 지나친 것을 캐묻는 자리에 섭니다.",
+    shadow: "말이 날카로워지고, 의심이 앞서 사람을 멀어지게 합니다.",
+    blend: "말과 분석이 세지고, 대신 구설이 생기기 쉬운 쪽으로",
+    wealth: "돈은 말과 전문성으로 벌어들입니다. 입에 달린 재물이 있습니다.",
+    work: "강의·상담·법·연구처럼 말과 글로 승부하는 일에 강합니다.",
+    love: "속을 알아야 마음이 열립니다. 확인하려는 마음이 잦으면 상대가 지칩니다.",
+    mind: "생각이 깊어 의심이 많습니다. 믿는 연습이 마음의 숙제입니다." },
+
+  천상: { han: "天相", el: "수", kw: "보좌와 균형",
+    core: "천상은 임금을 받드는 재상의 별입니다. 중간에서 균형을 맞추고, 사람과 사람을 잇습니다.",
+    way: "앞에 서기보다 필요한 자리에 서서 판을 매끄럽게 만듭니다.",
+    shadow: "자기 주장이 약해지고, 눈치를 보다 제 몫을 놓칩니다.",
+    blend: "조율과 배려가 좋아지고, 대신 결단이 느려지는 쪽으로",
+    wealth: "돈은 안정적입니다. 큰 욕심보다 균형 잡힌 씀씀이를 택합니다.",
+    work: "보좌·중재·서비스처럼 사이를 잇는 일에서 인정받습니다.",
+    love: "단정하고 배려가 깊습니다. 다만 결정을 상대에게 미루기 쉽습니다.",
+    mind: "마음이 고르고 품위를 지킵니다. 대신 속앓이를 밖으로 내지 않습니다." },
+
+  천량: { han: "天梁", el: "토", kw: "보호와 원칙",
+    core: "천량은 어른의 별입니다. 남을 덮어 주고, 원칙과 도리를 지킵니다.",
+    way: "사람을 돌보고 기준을 세우는 자리에 서며, 나이 들수록 무게가 붙습니다.",
+    shadow: "훈계가 길어지고, 제 방식이 옳다고 믿습니다.",
+    blend: "보호와 원칙이 세지고, 대신 고집이 늘어나는 쪽으로",
+    wealth: "돈은 급하게 모이지 않지만 새지 않습니다. 오래 보면 안정적입니다.",
+    work: "교육·의료·상담처럼 사람을 덮는 일에서 오래갑니다.",
+    love: "보호하려는 마음이 앞서, 상대가 아이처럼 느낄 수 있습니다.",
+    mind: "마음의 어른이 일찍 섭니다. 다만 스스로를 돌보는 일은 뒤로 미룹니다." },
+
+  칠살: { han: "七殺", el: "금·화", kw: "돌파와 결단",
+    core: "칠살은 전장의 장수입니다. 막힌 것을 뚫고, 결정적인 순간에 앞으로 나갑니다.",
+    way: "판이 막혔을 때 길을 여는 자리에 섭니다.",
+    shadow: "급하고 강해, 사람을 밀어내고 혼자 서기 쉽습니다.",
+    blend: "결단이 빨라지고, 대신 부딪히는 일이 늘어나는 쪽으로",
+    wealth: "돈은 한 번에 크게 움직입니다. 벌 때와 잃을 때의 차가 큽니다.",
+    work: "개척·현장처럼 부딪혀 뚫는 일에서 성과가 납니다.",
+    love: "끌리면 직진합니다. 다만 속도를 맞추지 않으면 상대가 지칩니다.",
+    mind: "결단이 빠른 대신 되돌아보는 시간이 짧습니다." },
+
+  파군: { han: "破軍", el: "수", kw: "개혁과 재생",
+    core: "파군은 허물고 다시 세우는 별입니다. 낡은 것을 견디지 못하고, 판을 바꿔 새 길을 냅니다.",
+    way: "지금의 틀을 바꾸는 자리, 처음부터 다시 만드는 자리에 섭니다.",
+    shadow: "흔들고 나서 채우기 전에 지칩니다. 관계와 살림이 자주 바뀝니다.",
+    blend: "바꾸려는 힘이 세지고, 대신 안정이 늦어지는 쪽으로",
+    wealth: "돈은 들어왔다 나가는 폭이 큽니다. 지킬 곳을 따로 두어야 합니다.",
+    work: "개혁·재건·새 사업처럼 판을 새로 짜는 일에 강합니다.",
+    love: "강하게 끌리고 강하게 흔듭니다. 오래 가려면 속도를 늦추세요.",
+    mind: "지금에 머무는 것이 어렵습니다. 작은 변화를 꾸준히 두는 편이 낫습니다." },
+
+  문창: { han: "文昌", el: "금", kw: "글과 문서", short: true },
+  문곡: { han: "文曲", el: "수", kw: "재주와 언변", short: true },
+  좌보: { han: "左輔", el: "토", kw: "보좌와 인연", short: true },
+  우필: { han: "右弼", el: "수", kw: "도움과 인복", short: true }
+};
+
+/* 사화(四化) — 중주파·통용 표 기준. 년간 → [화록, 화권, 화과, 화기] */
+const ZW_HUA_TABLE = [
+  ["염정", "파군", "무곡", "태양"],  // 甲
+  ["천기", "천량", "자미", "태음"],  // 乙
+  ["천동", "천기", "문창", "염정"],  // 丙
+  ["태음", "천동", "천기", "거문"],  // 丁
+  ["탐랑", "태음", "우필", "천기"],  // 戊
+  ["무곡", "탐랑", "천량", "문곡"],  // 己
+  ["태양", "무곡", "태음", "천동"],  // 庚
+  ["거문", "태양", "문곡", "문창"],  // 辛
+  ["천량", "자미", "좌보", "무곡"],  // 壬
+  ["파군", "거문", "태음", "탐랑"]   // 癸
+];
+const ZW_HUA_KEYS = ["lu", "quan", "ke", "ji"];
+const ZW_HUA_KR = { lu: "화록", quan: "화권", ke: "화과", ji: "화기" };
+const ZW_HUA_HAN = { lu: "化祿", quan: "化權", ke: "化科", ji: "化忌" };
+const ZW_HUA_MARK = { lu: "祿", quan: "權", ke: "科", ji: "忌" };
+
+/* 궁 × 사화 해석 */
+const ZW_HUA_TEXT = {
+  명궁: { lu: "타고난 복이 넉넉해 삶의 바탕이 마르지 않습니다.", quan: "제자리를 스스로 만들어 가는 힘이 있습니다.", ke: "품위와 이름이 함께 따라붙습니다.", ji: "생각이 많고 스스로를 죄는 자리입니다. 기준을 조금 낮추세요." },
+  형제: { lu: "형제와 동료 사이에 도움이 되는 인연이 있습니다.", quan: "가까운 사이에서 주도권 다툼이 생기기 쉽습니다.", ke: "형제·동료 사이의 평판이 좋습니다.", ji: "가까운 사람과 서운함이 쌓이기 쉬우니 말을 아끼지 마세요." },
+  부처: { lu: "배우자와 연인에게서 덕을 봅니다.", quan: "관계에서 주도권을 쥐려는 마음이 강합니다.", ke: "인연이 단정하고 주변의 신뢰를 얻습니다.", ji: "가까운 인연에 마음이 오래 걸립니다. 기대를 말로 꺼내세요." },
+  자녀: { lu: "자녀와 후배가 복을 가져옵니다.", quan: "자녀·후배를 엄하게 이끄는 편입니다.", ke: "자녀·후배가 잘 자라 이름을 냅니다.", ji: "자녀·후배 걱정이 마음에 오래 남습니다." },
+  재백: { lu: "벌고 쓰는 흐름이 막히지 않습니다.", quan: "돈을 쥐고 굴리는 힘이 있습니다.", ke: "돈과 관련된 평판이 깨끗합니다.", ji: "돈 걱정이 잦습니다. 씀씀이의 기준을 정해 두세요." },
+  질액: { lu: "몸이 편안하고 회복이 빠릅니다.", quan: "몸을 혹사하기 쉽습니다. 무리한 일정을 줄이세요.", ke: "건강을 다스리는 데 이름이 있습니다.", ji: "몸과 마음의 피로가 쌓이기 쉽습니다. 쉬는 시간을 먼저 잡으세요." },
+  천이: { lu: "밖에 나가면 도움과 기회가 따라옵니다.", quan: "밖에서 주도권을 잡습니다.", ke: "나가서 이름을 얻습니다.", ji: "낯선 자리에서 긴장과 소모가 큽니다." },
+  교우: { lu: "사람이 모이고 사람에게서 이익을 얻습니다.", quan: "사람을 이끄는 자리에 섭니다.", ke: "사람들 사이의 평판이 좋습니다.", ji: "사람 때문에 마음 상하는 일이 생깁니다. 선을 긋는 연습이 필요합니다." },
+  관록: { lu: "일이 풀리고 성과가 따라옵니다.", quan: "일에서 주도권과 책임을 함께 맡습니다.", ke: "직업에서 이름과 전문성이 섭니다.", ji: "일이 막히고 매이는 느낌이 잦습니다. 완벽을 조금 내려놓으세요." },
+  전택: { lu: "집과 재산이 모입니다.", quan: "집안의 중심을 잡습니다.", ke: "살림이 단정하고 이름이 납니다.", ji: "집과 재산에 대한 걱정이 남습니다." },
+  복덕: { lu: "누리는 복이 넉넉하고 마음이 편합니다.", quan: "취향과 뜻이 강합니다.", ke: "정신적인 품위가 있습니다.", ji: "마음의 근심이 오래갑니다. 취미로 푸는 시간을 두세요." },
+  부모: { lu: "부모와 윗사람의 덕이 있습니다.", quan: "윗사람과 힘을 겨루기 쉽습니다.", ke: "배움과 문서의 운이 좋습니다.", ji: "부모·윗사람과의 사이에 서운함이 남습니다." }
+};
+
+const ZW_MING_ZHU = ["탐랑", "거문", "녹존", "문곡", "염정", "무곡", "파군", "무곡", "염정", "문곡", "녹존", "거문"];
+const ZW_SHEN_ZHU = ["화성", "천상", "천량", "천동", "문창", "천기", "화성", "천상", "천량", "천동", "문창", "천기"];
+const ZW_KUI = [1, 0, 11, 11, 1, 0, 1, 6, 3, 3];   // 천괴 (년간)
+const ZW_YUE = [7, 8, 9, 9, 7, 8, 7, 2, 5, 5];     // 천월 (년간)
+const ZW_LUCUN = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];  // 녹존 (년간)
+const ZW_TIANMA = [2, 11, 8, 5, 2, 11, 8, 5, 2, 11, 8, 5];  // 천마 (년지)
+const ZW_BUREAU = { 水: 2, 木: 3, 金: 4, 土: 5, 火: 6 };
+const ZW_BUREAU_HAN = { 2: "水二局", 3: "木三局", 4: "金四局", 5: "土五局", 6: "火六局" };
+const ZW_BUREAU_KR = { 2: "수이국", 3: "목삼국", 4: "금사국", 5: "토오국", 6: "화육국" };
+/* 4×4 명반 배치 — 지지 index → "행/열" */
+const ZW_CELL_POS = { 5: "1 / 1", 6: "1 / 2", 7: "1 / 3", 8: "1 / 4", 4: "2 / 1", 9: "2 / 4", 3: "3 / 1", 10: "3 / 4", 2: "4 / 1", 1: "4 / 2", 0: "4 / 3", 11: "4 / 4" };
+
+function zwGapjaIndex(stem, branch) {
+  for (let i = 0; i < 60; i++) if (i % 10 === stem && i % 12 === branch) return i;
+  return 0;
+}
+
+function zwdsChart(c) {
+  const L = c.lunar;
+  if (!L) return null;
+
+  /* 음력 월·일. 윤달은 1–15일은 그 달, 16–30일은 다음 달로 본다(통용) */
+  let month = L.month, day = L.day, leapNote = "";
+  if (L.isLeap) {
+    if (day > 15) { month = month === 12 ? 1 : month + 1; leapNote = "윤달 16일 이후라 다음 달로 보았습니다"; }
+    else leapNote = "윤달 1–15일이라 그 달로 보았습니다";
+  }
+
+  const assumed = !!c.input.unknownTime;
+  const hourIdx = assumed ? 6 : (c.hourBranch != null ? c.hourBranch : 6);
+
+  const yStem = ((L.year - 4) % 10 + 10) % 10;
+  const yBranch = ((L.year - 4) % 12 + 12) % 12;
+
+  const monthPalace = (1 + month) % 12;               // 寅(2)에서 정월 시작
+  const mingIdx = ((monthPalace - hourIdx) % 12 + 12) % 12;
+  const shenIdx = (monthPalace + hourIdx) % 12;
+
+  /* 오호둔(五虎遁): 년간 → 寅궁 천간 */
+  const yinStem = [2, 4, 6, 8, 0][yStem % 5];
+  const stemOf = b => (yinStem + ((b - 2 + 12) % 12)) % 10;
+
+  /* 오행국: 명궁 간지의 납음오행 */
+  const mingStem = stemOf(mingIdx);
+  const mingGz = zwGapjaIndex(mingStem, mingIdx);
+  const nayin = NAYIN_HAN[Math.floor(mingGz / 2)];
+  const bureau = ZW_BUREAU[nayin.slice(-1)];
+
+  /* 자미성: 일수와 국수 */
+  let k = 0;
+  while ((day + k) % bureau !== 0) k++;
+  let q = (day + k) / bureau;
+  q = (k % 2 === 0) ? q + k : q - k;
+  const ziweiIdx = ((q + 1) % 12 + 12) % 12;
+  const tianfuIdx = ((4 - ziweiIdx) % 12 + 12) % 12;
+
+  const pos = {};
+  const put = (name, idx) => { pos[name] = ((idx % 12) + 12) % 12; };
+  put("자미", ziweiIdx); put("천기", ziweiIdx - 1); put("태양", ziweiIdx - 3);
+  put("무곡", ziweiIdx - 4); put("천동", ziweiIdx - 5); put("염정", ziweiIdx - 8);
+  put("천부", tianfuIdx); put("태음", tianfuIdx + 1); put("탐랑", tianfuIdx + 2);
+  put("거문", tianfuIdx + 3); put("천상", tianfuIdx + 4); put("천량", tianfuIdx + 5);
+  put("칠살", tianfuIdx + 6); put("파군", tianfuIdx + 10);
+  put("문창", 10 - hourIdx); put("문곡", 4 + hourIdx);
+  put("좌보", 4 + (month - 1)); put("우필", 10 - (month - 1));
+
+  /* 사화 */
+  const hua = {};
+  const huaList = ZW_HUA_TABLE[yStem];
+  ZW_HUA_KEYS.forEach((key, i) => {
+    const name = huaList[i];
+    hua[key] = { key, name, kr: ZW_HUA_KR[key], han: ZW_HUA_HAN[key], mark: ZW_HUA_MARK[key], branch: pos[name] };
+  });
+
+  /* 열두 궁 */
+  const palaces = [];
+  for (let i = 0; i < 12; i++) {
+    const idx = ((mingIdx - i) % 12 + 12) % 12;
+    const def = ZW_PALACE_DEF[i];
+    const stars = Object.keys(pos).filter(n => pos[n] === idx);
+    palaces.push({
+      order: i, idx, label: def.kr, kr: def.kr, han: def.han, gov: def.gov,
+      stem: stemOf(idx), branch: idx,
+      major: stars.filter(n => !ZW_STAR[n].short),
+      minor: stars.filter(n => ZW_STAR[n].short),
+      isMing: idx === mingIdx, isShen: idx === shenIdx
+    });
+  }
+
+  /* 조성(助星) */
+  const minor = {};
+  const push = (name, idx, kind) => {
+    const b = ((idx % 12) + 12) % 12;
+    (minor[b] = minor[b] || []).push({ name, kind });
+  };
+  push("천괴", ZW_KUI[yStem], "g"); push("천월", ZW_YUE[yStem], "g");
+  push("녹존", ZW_LUCUN[yStem], "g");
+  push("경양", ZW_LUCUN[yStem] + 1, "s"); push("타라", ZW_LUCUN[yStem] - 1, "s");
+  push("천마", ZW_TIANMA[yBranch], "g");
+  push("홍란", 3 - yBranch, "g"); push("천희", 3 - yBranch + 6, "g");
+
+  const shenPalace = palaces.find(p => p.idx === shenIdx);
+  const mingPalace = palaces[0];
+
+  return {
+    lunar: L, month, day, leapNote, assumed, hourIdx,
+    yStem, yBranch, mingIdx, shenIdx, mingStem, mingGz, bureau,
+    bureauHan: ZW_BUREAU_HAN[bureau], bureauKr: ZW_BUREAU_KR[bureau],
+    ziweiIdx, tianfuIdx, palaces, pos, hua, minor,
+    mingPalace, shenPalace,
+    mingZhu: ZW_MING_ZHU[mingIdx], shenZhu: ZW_SHEN_ZHU[yBranch],
+    natal: c
+  };
+}
+
+function zwPalaceOfStar(z, name) {
+  return z.palaces.find(p => p.idx === z.pos[name]);
+}
+
+function zwStarsOf(z, palace) {
+  return palace.major.map(n => ({ name: n, ...ZW_STAR[n] }));
+}
+
+function zwHuaOf(z, name) {
+  return ZW_HUA_KEYS.map(k => z.hua[k]).find(h => h.name === name) || null;
+}
+
+
+/* ── 자미두수 리딩 ───────────────────────── */
+function zwOrderPalace(z, order) {
+  return z.palaces.find(p => p.order === ((order % 12) + 12) % 12);
+}
+
+function zwStarLabel(list) {
+  return list.map(n => n).join("·");
+}
+
+function zwPalacePara(z, order, frame, field) {
+  const p = zwOrderPalace(z, order);
+  const stars = p.major;
+  if (!stars.length) {
+    const opp = zwOrderPalace(z, order + 6);
+    if (!opp.major.length) {
+      return `${p.kr}궁(${p.han})과 마주 보는 ${opp.kr}궁이 모두 비어 있습니다. 이 자리는 별로 채워지지 않고, 다른 궁의 흐름을 빌려 읽는 편입니다. 겉으로 드러나는 것보다 실제 삶에서 천천히 드러납니다.`;
+    }
+    const s = ZW_STAR[opp.major[0]];
+    return `${p.kr}궁(${p.han})이 비어 있어(空宮), 마주 보는 ${opp.kr}궁의 ${zwStarLabel(opp.major)}${josaEuro(zwStarLabel(opp.major))} 대신 읽습니다. ${s[field]}`;
+  }
+  const s0 = ZW_STAR[stars[0]];
+  let txt = `${zwStarLabel(stars)}${josaI(stars[stars.length - 1])} 앉은 ${p.kr}궁. ${frame(s0.kw)} ${s0[field]}`;
+  if (stars[1]) txt += ` ${stars[1]}의 ${ZW_STAR[stars[1]].kw}${josaI(ZW_STAR[stars[1]].kw)} 겹쳐, ${ZW_STAR[stars[1]][field]}`;
+  return txt;
+}
+
+function zwdsReport(z) {
+  const out = [];
+
+  /* 1. 명궁 */
+  let mStars = z.palaces[0].major.slice();
+  let pre = "";
+  if (!mStars.length) {
+    const opp = zwOrderPalace(z, 6);
+    mStars = opp.major.slice();
+    pre = "명궁에 주성이 없습니다. 자미두수는 이를 명무정요(命無正曜)라 하여, 마주 보는 천이궁의 별로 나를 대신 읽습니다.";
+  }
+  const s0 = mStars.length ? ZW_STAR[mStars[0]] : null;
+  const s1 = mStars[1] ? ZW_STAR[mStars[1]] : null;
+  const mingParas = [];
+  if (pre) mingParas.push(pre);
+  if (s0) mingParas.push(`${s0.core} ${s0.way}`);
+  if (s0 && s1) mingParas.push(`${s1.core} 명궁에서 ${mStars[0]}에 ${mStars[1]}${josaI(mStars[1])} 겹치면 ${s1.blend} 기웁니다.`);
+  if (s0) {
+    const shadow = [s0.shadow, s1 ? s1.shadow : ""].filter(Boolean).join(" ");
+    mingParas.push(`그늘은 이렇습니다. ${shadow}`);
+  }
+  const sp = z.shenPalace;
+  mingParas.push(`신궁(身宮)은 ${sp.kr}궁(${sp.han})에 있습니다. 명궁이 타고난 나라면 신궁은 살아가며 힘이 실리는 자리입니다. ${sp.gov} — 이 일이 삶의 뒤쪽에서 무게를 얻습니다.`);
+  out.push({
+    kicker: "命宮 · 명궁",
+    title: mStars.length ? (pre ? `명궁이 빈 명반 — 천이궁의 ${zwStarLabel(mStars)}` : `${zwStarLabel(mStars)}${josaI(mStars[mStars.length - 1])} 앉은 명궁`) : "명궁이 빈 명반",
+    lead: s0 ? `타고난 기질의 바탕은 ${s0.kw}입니다.` : "",
+    paras: mingParas
+  });
+
+  /* 2. 사화 */
+  const huaParas = ZW_HUA_KEYS.map(k => {
+    const h = z.hua[k];
+    const pal = z.palaces.find(p => p.idx === h.branch);
+    const s = ZW_STAR[h.name] || { kw: "" };
+    let t = `${pal.kr}궁(${pal.han})에 앉은 ${h.name} — ${s.kw ? s.kw + "의 별에 " : ""}${h.kr}(${h.han})${josaI(h.kr)} 실렸습니다. ${ZW_HUA_TEXT[pal.kr][k]}`;
+    if (k === "ji" && s.shadow) t += ` ${s.shadow}`;
+    return t;
+  });
+  const luPal = z.palaces.find(p => p.idx === z.hua.lu.branch);
+  const jiPal = z.palaces.find(p => p.idx === z.hua.ji.branch);
+  out.push({
+    kicker: "四化 · 사화",
+    title: `${z.hua.lu.name}은 ${luPal.kr}, ${z.hua.ji.name}은 ${jiPal.kr}`,
+    lead: `태어난 해의 천간 ${STEMS[z.yStem]}이 정한 네 가지 — 복과 권, 명예와 집착이 어느 궁에서 열리는지 봅니다.`,
+    paras: huaParas
+  });
+
+  /* 3. 재백 · 관록 */
+  const jb = zwOrderPalace(z, 4), gl = zwOrderPalace(z, 8);
+  out.push({
+    kicker: "財帛 · 官祿",
+    title: `${jb.major.length ? zwStarLabel(jb.major) : "빈 자리"} · ${gl.major.length ? zwStarLabel(gl.major) : "빈 자리"}`,
+    lead: "돈과 일 — 바깥에서 나를 세우는 두 자리.",
+    paras: [
+      zwPalacePara(z, 4, kw => `돈은 ${kw}의 결로 들어오고 나갑니다.`, "wealth"),
+      zwPalacePara(z, 8, kw => `일에서는 ${kw}${josaI(kw)} 먼저 드러납니다.`, "work")
+    ]
+  });
+
+  /* 4. 부처 · 복덕 */
+  const bc = zwOrderPalace(z, 2), bd = zwOrderPalace(z, 10);
+  out.push({
+    kicker: "夫妻 · 福德",
+    title: `${bc.major.length ? zwStarLabel(bc.major) : "빈 자리"} · ${bd.major.length ? zwStarLabel(bd.major) : "빈 자리"}`,
+    lead: "가까운 인연과 마음의 그릇 — 안쪽에서 나를 지탱하는 두 자리.",
+    paras: [
+      zwPalacePara(z, 2, kw => `가까운 인연에서는 ${kw}의 결이 먼저 보입니다.`, "love"),
+      zwPalacePara(z, 10, kw => `마음의 그릇은 ${kw} 쪽으로 열려 있습니다.`, "mind")
+    ]
+  });
+
+  return out;
+}
+
+
+/* ── 자미두수 결과 렌더 ─────────────────── */
+function zwHuaBadge(z, name) {
+  const h = ZW_HUA_KEYS.map(k => z.hua[k]).find(x => x.name === name);
+  return h ? `<i class="zw-hua ${h.key}">${h.mark}</i>` : "";
+}
+
+const ZW_CELL_ORDER = [5, 6, 7, 8, 4, 9, 3, 10, 2, 1, 0, 11];
+
+function renderZiwei(c) {
+  const z = zwdsChart(c);
+  if (!z) {
+    toast("자미두수 명반을 계산하지 못했습니다. 생년월일을 확인해 주세요.");
+    return;
+  }
+  state.ziwei = z;
+  const inp = c.input, s = c.solar, L = z.lunar;
+  const leapTxt = L.isLeap ? "(윤)" : "";
+
+  $("#zwName").textContent = inp.name ? `${inp.name} 님의 명반` : "당신의 명반";
+  const hourTxt = z.assumed
+    ? "시간 모름 · 오시(午時)로 가정"
+    : `${BRANCHES[z.hourIdx]}시 · ${BRANCHES_KR[z.hourIdx]}시 ${SIJIN[z.hourIdx].rg}`;
+  $("#zwMeta").innerHTML =
+    `${fmtDate(s.year, s.month, s.day)} (${weekday(s.year, s.month, s.day)})<br>` +
+    `음력 ${L.year}. ${pad2(L.month)}. ${pad2(L.day)}${leapTxt} · ${hourTxt} · ${inp.gender === "F" ? "여성" : "남성"}`;
+
+  const mingStars = z.palaces[0].major;
+  $("#zwTags").innerHTML = [
+    `오행국 ${z.bureauHan}`,
+    `명궁 ${BRANCHES[z.mingIdx]}${mingStars.length ? " · " + mingStars.join("·") : " · 무정요"}`,
+    `신궁 ${BRANCHES[z.shenIdx]}`,
+    `명주 ${z.mingZhu}`,
+    `신주 ${z.shenZhu}`
+  ].map(t => `<span class="tag">${t}</span>`).join("");
+
+  $("#zwWarn").hidden = !z.assumed;
+
+  const cells = ZW_CELL_ORDER.map(b => {
+    const p = z.palaces.find(x => x.idx === b);
+    const minors = (z.minor[b] || []).map(m => m.name);
+    const allMinor = p.minor.concat(minors);
+    const majors = p.major.map(n => `<span class="zw-star">${n}${zwHuaBadge(z, n)}</span>`).join("");
+    return `<div class="zw-cell${p.isMing ? " is-ming" : ""}" style="grid-area:${ZW_CELL_POS[b]}">
+      <div class="zw-cell-top">
+        <span class="zw-br">${BRANCHES[b]}</span>
+        <span class="zw-pl">${p.kr}${p.isShen ? '<em class="zw-shen">身</em>' : ""}</span>
+      </div>
+      <div class="zw-stars">${majors || '<span class="zw-none">空</span>'}</div>
+      ${allMinor.length ? `<div class="zw-minor">${allMinor.map(n => `${n}${zwHuaBadge(z, n)}`).join(" · ")}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  const huaLine = ZW_HUA_KEYS.map(k => {
+    const h = z.hua[k];
+    const p = z.palaces.find(x => x.idx === h.branch);
+    return `${h.mark} ${h.name}·${p.kr}`;
+  }).join(" · ");
+
+  const center = `<div class="zw-center">
+    <div class="zw-c-name">${inp.name ? inp.name + " 님" : "命盤"}</div>
+    <div class="zw-c-date">음력 ${L.month}월 ${L.day}일${leapTxt}</div>
+    <div class="zw-c-sub">${BRANCHES[z.hourIdx]}시 · ${inp.gender === "F" ? "여성" : "남성"}</div>
+    <div class="zw-c-bureau">${z.bureauHan} · ${z.bureauKr}</div>
+    <div class="zw-c-ming">명궁 ${BRANCHES[z.mingIdx]} · 신궁 ${BRANCHES[z.shenIdx]}</div>
+    <div class="zw-c-masters">명주 ${z.mingZhu} · 신주 ${z.shenZhu}</div>
+    <div class="zw-c-hua">${huaLine}</div>
+  </div>`;
+
+  $("#zwBoard").innerHTML = cells + center;
+
+  const secs = zwdsReport(z);
+  $("#zwReport").innerHTML = secs.map((sec, i) => `
+    <section class="sec">
+      <div class="sec-kicker"><span class="sec-no">${pad2(i + 1)}</span>${sec.kicker}</div>
+      <h4>${sec.title}</h4>
+      ${sec.lead ? `<p class="lead">${sec.lead}</p>` : ""}
+      ${sec.paras.map(pp => `<p class="body">${pp}</p>`).join("")}
+    </section>`).join("");
+
+  const huaNames = ZW_HUA_KEYS.map(k => `${z.hua[k].kr} ${z.hua[k].name}`).join(" · ");
+  $("#zwNotice").innerHTML = `
+    <p><b>음력</b><span>자미두수는 음력 생일로 명반을 세웁니다. 한국천문연구원 음양력(1900–2050)으로 변환했습니다.${L.isLeap ? " " + z.leapNote + ". 윤달은 1–15일을 그 달, 16–30일을 다음 달로 보는 통용례를 따랐습니다." : ""}</span></p>
+    <p><b>시진</b><span>정월을 寅궁에 두고 생월만큼 나아간 뒤, 자시(子時)에서 생시만큼 되돌아 명궁을, 같은 자리에서 시진만큼 나아가 신궁을 세웁니다. 23시 이후는 자시로 보았습니다.</span></p>
+    <p><b>오행국</b><span>명궁 간지의 납음오행으로 정했습니다(수이·목삼·금사·토오·화육).</span></p>
+    <p><b>자미성</b><span>음력 생일과 국수로 자미성을 앉히고, 자미계 6성과 천부계 8성을 함께 세웠습니다.</span></p>
+    <p><b>사화</b><span>중주파·통용 사화표를 따랐습니다. 태어난 해의 천간 ${STEMS[z.yStem]} 기준 — ${huaNames}.</span></p>
+    <p><b>조성</b><span>문창·문곡은 시진으로, 좌보·우필은 음력 생월로 앉혔습니다. 천괴·천월·녹존·천마·홍란 등 조성은 참고로만 보았습니다.</span></p>
+    <div class="dt">이 명반은 전통 자미두수의 해석 틀을 따르는 참고 자료입니다. 같은 명반이라도 유파에 따라 해석이 다르고, 삶을 정해 두지 않습니다.</div>`;
+}
+
+
+/* =====================================================================
    결(GYEOL) — 화면 · 카드 · AI 연결
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2040,10 +2692,22 @@ function submit() {
     toast("명식을 계산하지 못했습니다: " + e.message);
     return;
   }
+  if (state.mode === "ziwei" && !chart.lunar) {
+    toast("음력 생일을 확인하지 못했습니다. 1900–2050년 출생만 지원합니다.");
+    return;
+  }
   state.chart = chart;
-  renderResult(chart);
   $("#screenIntro").hidden = true;
-  $("#screenResult").hidden = false;
+  $("#screenCompat").hidden = true;
+  if (state.mode === "ziwei") {
+    renderZiwei(chart);
+    $("#screenResult").hidden = true;
+    $("#screenZiwei").hidden = false;
+  } else {
+    renderResult(chart);
+    $("#screenZiwei").hidden = true;
+    $("#screenResult").hidden = false;
+  }
   $("#btnBack").hidden = false;
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
@@ -2051,6 +2715,7 @@ function submit() {
 function goHome() {
   $("#screenResult").hidden = true;
   $("#screenCompat").hidden = true;
+  $("#screenZiwei").hidden = true;
   $("#screenIntro").hidden = false;
   $("#btnBack").hidden = true;
   window.scrollTo({ top: 0 });
@@ -2295,16 +2960,35 @@ function renderCompat(a, b) {
 function setMode(mode) {
   state.mode = mode;
   const single = mode === "single";
+  const ziwei = mode === "ziwei";
+  const solo = single || ziwei;
   $$("#segMode button").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
-  $("#form").hidden = !single;
-  $("#formCompat").hidden = single;
-  $("#heroTitle").innerHTML = single ? "여덟 글자,<br><em>하나의 결.</em>" : "두 사람의<br><em>하나의 결.</em>";
-  $("#heroSub").innerHTML = single
-    ? "태어난 해와 달, 그리고 그날의 시간.<br>절기로 세운 사주 위에 오행과 십신의 문법으로<br>당신의 결을 읽어 드립니다."
-    : "두 사람의 해와 달, 그리고 태어난 시간.<br>일간과 배우자궁, 오행의 온도를 겹쳐<br>어떤 결로 맞물리는지 읽어 드립니다.";
-  $("#fineNote").textContent = single
-    ? "1920 – 2050년 출생 · 한국 표준시(KST) 기준"
-    : "두 사람 모두 1920 – 2050년 출생 · 한국 표준시(KST) 기준";
+  $("#form").hidden = !solo;
+  $("#formCompat").hidden = !(mode === "compat");
+  $("#zwHint").hidden = !ziwei;
+  $("#focusChips").hidden = !single;
+  $(".focus-label").hidden = !single;
+  $("#sheetTitle").textContent = ziwei ? "자미두수 명반 입력" : "명식 입력";
+  $("#sheetNo").textContent = ziwei ? "01 / 03" : "01 / 02";
+  $("#btnSubmit").innerHTML = (ziwei ? "자미두수 명반 보기" : "명식 풀어보기") + ' <span class="arr">→</span>';
+  $("#btnExample").textContent = ziwei ? "예시 자미두수 명반 보기" : "예시 명식으로 먼저 둘러보기";
+
+  if (single) {
+    $("#heroEyebrow").textContent = "입춘 기준 · 정통 만세력";
+    $("#heroTitle").innerHTML = "여덟 글자,<br><em>하나의 결.</em>";
+    $("#heroSub").innerHTML = "태어난 해와 달, 그리고 그날의 시간.<br>절기로 세운 사주 위에 오행과 십신의 문법으로<br>당신의 결을 읽어 드립니다.";
+    $("#fineNote").textContent = "1920 – 2050년 출생 · 한국 표준시(KST) 기준";
+  } else if (ziwei) {
+    $("#heroEyebrow").textContent = "음력 생일 · 紫微斗數";
+    $("#heroTitle").innerHTML = "열두 궁 위에<br><em>앉은 별들.</em>";
+    $("#heroSub").innerHTML = "태어난 달과 날, 그리고 그날의 시진.<br>자미성을 축으로 열두 궁에 별을 세워<br>삶의 자리와 결을 읽어 드립니다.";
+    $("#fineNote").textContent = "음력 생일과 시진 기준 · 1900 – 2050년 출생";
+  } else {
+    $("#heroEyebrow").textContent = "合 · 두 사람의 명식";
+    $("#heroTitle").innerHTML = "두 사람의<br><em>하나의 결.</em>";
+    $("#heroSub").innerHTML = "두 사람의 해와 달, 그리고 태어난 시간.<br>일간과 배우자궁, 오행의 온도를 겹쳐<br>어떤 결로 맞물리는지 읽어 드립니다.";
+    $("#fineNote").textContent = "두 사람 모두 1920 – 2050년 출생 · 한국 표준시(KST) 기준";
+  }
 }
 
 /* ── 결과 렌더 ───────────────────────────── */
@@ -2885,6 +3569,31 @@ function bind() {
   $("#btnBack").addEventListener("click", goHome);
   $("#btnAgain").addEventListener("click", goHome);
   $("#btnCompatAgain").addEventListener("click", goHome);
+  $("#btnZwAgain").addEventListener("click", goHome);
+
+  $("#btnNoon").addEventListener("click", () => {
+    state.unknownTime = false;
+    $("#btnUnknown").classList.remove("on");
+    $("#timeArea").classList.remove("off");
+    state.sijin = 6;
+    state.time = "";
+    $("#fTime").value = "";
+    $$(".sijin").forEach((x, i) => x.classList.toggle("on", i === 6));
+    toast("오시(午時 · 11–13시)로 설정했습니다.");
+  });
+
+  $("#btnZwPick").addEventListener("click", () => {
+    if (state.unknownTime) {
+      state.unknownTime = false;
+      $("#btnUnknown").classList.remove("on");
+      $("#timeArea").classList.remove("off");
+    }
+    goHome();
+    setTimeout(() => {
+      const el = $("#timeArea");
+      if (el) el.scrollIntoView({ block: "center" });
+    }, 80);
+  });
 
   $("#segMode").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -2949,7 +3658,8 @@ $("#timeArea").classList.toggle("off", state.unknownTime);
 window.__GYEOL = { computeChart, ILJU, DAY_MASTER, state, drawCard, cardData,
   lunarToJDN, solarToLunar, termsOfYear, ymdToJDN, tenGod, buildReport,
   computeSinsal, compatEngine, bondSections, intimacySections, pairRelations,
-  setMode, submitCompat, renderCompat };
+  setMode, submitCompat, renderCompat,
+  zwdsChart, zwdsReport, renderZiwei, ZW_STAR, ZW_HUA_TABLE };
 
 </script>
 </body>
