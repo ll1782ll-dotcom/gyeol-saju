@@ -2416,7 +2416,9 @@ function zwdsReport(z) {
   const jiPal = z.palaces.find(p => p.idx === z.hua.ji.branch);
   out.push({
     kicker: "四化 · 사화",
-    title: `${z.hua.lu.name}${josaEun(z.hua.lu.name)} ${luPal.kr}, ${z.hua.ji.name}${josaEun(z.hua.ji.name)} ${jiPal.kr}`,
+    title: luPal.order === jiPal.order
+      ? `${z.hua.lu.name}${josaWa(z.hua.lu.name)} ${z.hua.ji.name}${josaI(z.hua.ji.name)} 한 궁에 — ${luPal.kr}`
+      : `${z.hua.lu.name}${josaEun(z.hua.lu.name)} ${luPal.kr}, ${z.hua.ji.name}${josaEun(z.hua.ji.name)} ${jiPal.kr}`,
     lead: `태어난 해의 천간 ${STEMS_KR[z.yStem]}(${STEMS[z.yStem]})${josaI(STEMS_KR[z.yStem])} 정한 네 가지 — 복과 권, 명예와 집착이 어느 궁에서 열리는지 봅니다.`,
     paras: huaParas
   });
