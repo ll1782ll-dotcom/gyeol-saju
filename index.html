@@ -474,6 +474,7 @@ select{-webkit-appearance:none;appearance:none}
   display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden
 }
 .zw-cell.is-ming{background:linear-gradient(180deg,rgba(181,132,63,.14),rgba(181,132,63,.04));box-shadow:inset 0 0 0 1.5px rgba(181,132,63,.6)}
+.zw-cell.is-shen::after{content:"";position:absolute;inset:2.5px;border:1px dashed rgba(28,27,24,.28);border-radius:4px;pointer-events:none}
 .zw-cell-top{display:flex;align-items:baseline;justify-content:space-between;gap:2px;min-height:13px}
 .zw-br{font-family:var(--serif);font-size:10.5px;color:var(--muted-2);line-height:1.2}
 .zw-pl{font-size:8.5px;color:var(--muted);letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
@@ -2347,19 +2348,23 @@ function zwStarLabel(list) {
   return list.map(n => n).join("·");
 }
 
+function zwPalName(p) {
+  return p.kr.endsWith("궁") ? p.kr : p.kr + "궁";
+}
+
 function zwPalacePara(z, order, frame, field) {
   const p = zwOrderPalace(z, order);
   const stars = p.major;
   if (!stars.length) {
     const opp = zwOrderPalace(z, order + 6);
     if (!opp.major.length) {
-      return `${p.kr}궁(${p.han})과 마주 보는 ${opp.kr}궁이 모두 비어 있습니다. 이 자리는 별로 채워지지 않고, 다른 궁의 흐름을 빌려 읽는 편입니다. 겉으로 드러나는 것보다 실제 삶에서 천천히 드러납니다.`;
+      return `${zwPalName(p)}(${p.han})과 마주 보는 ${zwPalName(opp)}이 모두 비어 있습니다. 이 자리는 별로 채워지지 않고, 다른 궁의 흐름을 빌려 읽는 편입니다. 겉으로 드러나는 것보다 실제 삶에서 천천히 드러납니다.`;
     }
     const s = ZW_STAR[opp.major[0]];
-    return `${p.kr}궁(${p.han})이 비어 있어(空宮), 마주 보는 ${opp.kr}궁의 ${zwStarLabel(opp.major)}${josaEuro(zwStarLabel(opp.major))} 대신 읽습니다. ${s[field]}`;
+    return `${zwPalName(p)}(${p.han})이 비어 있어(空宮), 마주 보는 ${zwPalName(opp)}의 ${zwStarLabel(opp.major)}${josaEuro(zwStarLabel(opp.major))} 대신 읽습니다. ${s[field]}`;
   }
   const s0 = ZW_STAR[stars[0]];
-  let txt = `${zwStarLabel(stars)}${josaI(stars[stars.length - 1])} 앉은 ${p.kr}궁. ${frame(s0.kw)} ${s0[field]}`;
+  let txt = `${zwStarLabel(stars)}${josaI(stars[stars.length - 1])} 앉은 ${zwPalName(p)}. ${frame(s0.kw)} ${s0[field]}`;
   if (stars[1]) txt += ` ${stars[1]}의 ${ZW_STAR[stars[1]].kw}${josaI(ZW_STAR[stars[1]].kw)} 겹쳐, ${ZW_STAR[stars[1]][field]}`;
   return txt;
 }
@@ -2386,7 +2391,7 @@ function zwdsReport(z) {
     mingParas.push(`그늘은 이렇습니다. ${shadow}`);
   }
   const sp = z.shenPalace;
-  mingParas.push(`신궁(身宮)은 ${sp.kr}궁(${sp.han})에 있습니다. 명궁이 타고난 나라면 신궁은 살아가며 힘이 실리는 자리입니다. ${sp.gov} — 이 일이 삶의 뒤쪽에서 무게를 얻습니다.`);
+  mingParas.push(`신궁(身宮)은 ${zwPalName(sp)}(${sp.han})에 있습니다. 명궁이 타고난 나라면 신궁은 살아가며 힘이 실리는 자리입니다. ${sp.gov} — 이 일이 삶의 뒤쪽에서 무게를 얻습니다.`);
   out.push({
     kicker: "命宮 · 명궁",
     title: mStars.length ? (pre ? `명궁이 빈 명반 — 천이궁의 ${zwStarLabel(mStars)}` : `${zwStarLabel(mStars)}${josaI(mStars[mStars.length - 1])} 앉은 명궁`) : "명궁이 빈 명반",
@@ -2399,7 +2404,7 @@ function zwdsReport(z) {
     const h = z.hua[k];
     const pal = z.palaces.find(p => p.idx === h.branch);
     const s = ZW_STAR[h.name] || { kw: "" };
-    let t = `${pal.kr}궁(${pal.han})에 앉은 ${h.name} — ${s.kw ? s.kw + "의 별에 " : ""}${h.kr}(${h.han})${josaI(h.kr)} 실렸습니다. ${ZW_HUA_TEXT[pal.kr][k]}`;
+    let t = `${zwPalName(pal)}(${pal.han})에 앉은 ${h.name} — ${s.kw ? s.kw + "의 별에 " : ""}${h.kr}(${h.han})${josaI(h.kr)} 실렸습니다. ${ZW_HUA_TEXT[pal.kr][k]}`;
     if (k === "ji" && s.shadow) t += ` ${s.shadow}`;
     return t;
   });
@@ -2407,8 +2412,8 @@ function zwdsReport(z) {
   const jiPal = z.palaces.find(p => p.idx === z.hua.ji.branch);
   out.push({
     kicker: "四化 · 사화",
-    title: `${z.hua.lu.name}은 ${luPal.kr}, ${z.hua.ji.name}은 ${jiPal.kr}`,
-    lead: `태어난 해의 천간 ${STEMS[z.yStem]}이 정한 네 가지 — 복과 권, 명예와 집착이 어느 궁에서 열리는지 봅니다.`,
+    title: `${z.hua.lu.name}${josaEun(z.hua.lu.name)} ${luPal.kr}, ${z.hua.ji.name}${josaEun(z.hua.ji.name)} ${jiPal.kr}`,
+    lead: `태어난 해의 천간 ${STEMS_KR[z.yStem]}(${STEMS[z.yStem]})${josaI(STEMS_KR[z.yStem])} 정한 네 가지 — 복과 권, 명예와 집착이 어느 궁에서 열리는지 봅니다.`,
     paras: huaParas
   });
 
@@ -2482,7 +2487,7 @@ function renderZiwei(c) {
     const minors = (z.minor[b] || []).map(m => m.name);
     const allMinor = p.minor.concat(minors);
     const majors = p.major.map(n => `<span class="zw-star">${n}${zwHuaBadge(z, n)}</span>`).join("");
-    return `<div class="zw-cell${p.isMing ? " is-ming" : ""}" style="grid-area:${ZW_CELL_POS[b]}">
+    return `<div class="zw-cell${p.isMing ? " is-ming" : ""}${p.isShen ? " is-shen" : ""}" style="grid-area:${ZW_CELL_POS[b]}">
       <div class="zw-cell-top">
         <span class="zw-br">${BRANCHES[b]}</span>
         <span class="zw-pl">${p.kr}${p.isShen ? '<em class="zw-shen">身</em>' : ""}</span>
@@ -2525,7 +2530,7 @@ function renderZiwei(c) {
     <p><b>시진</b><span>정월을 寅궁에 두고 생월만큼 나아간 뒤, 자시(子時)에서 생시만큼 되돌아 명궁을, 같은 자리에서 시진만큼 나아가 신궁을 세웁니다. 23시 이후는 자시로 보았습니다.</span></p>
     <p><b>오행국</b><span>명궁 간지의 납음오행으로 정했습니다(수이·목삼·금사·토오·화육).</span></p>
     <p><b>자미성</b><span>음력 생일과 국수로 자미성을 앉히고, 자미계 6성과 천부계 8성을 함께 세웠습니다.</span></p>
-    <p><b>사화</b><span>중주파·통용 사화표를 따랐습니다. 태어난 해의 천간 ${STEMS[z.yStem]} 기준 — ${huaNames}.</span></p>
+    <p><b>사화</b><span>중주파·통용 사화표를 따랐습니다. 태어난 해의 천간 ${STEMS_KR[z.yStem]}(${STEMS[z.yStem]}) 기준 — ${huaNames}.</span></p>
     <p><b>조성</b><span>문창·문곡은 시진으로, 좌보·우필은 음력 생월로 앉혔습니다. 천괴·천월·녹존·천마·홍란 등 조성은 참고로만 보았습니다.</span></p>
     <div class="dt">이 명반은 전통 자미두수의 해석 틀을 따르는 참고 자료입니다. 같은 명반이라도 유파에 따라 해석이 다르고, 삶을 정해 두지 않습니다.</div>`;
 }
