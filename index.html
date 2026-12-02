@@ -2391,7 +2391,11 @@ function zwdsReport(z) {
     mingParas.push(`그늘은 이렇습니다. ${shadow}`);
   }
   const sp = z.shenPalace;
-  mingParas.push(`신궁(身宮)은 ${zwPalName(sp)}(${sp.han})에 있습니다. 명궁이 타고난 나라면 신궁은 살아가며 힘이 실리는 자리입니다. ${sp.gov} — 이 일이 삶의 뒤쪽에서 무게를 얻습니다.`);
+  if (sp.order === 0) {
+    mingParas.push(`신궁(身宮)이 명궁과 같은 자리(${BRANCHES[sp.idx]})에 있습니다. 타고난 나와 살아가며 힘이 실리는 자리가 같은 명반이라, 밖으로 흩어지기보다 안쪽이 깊어지는 쪽으로 삶이 모입니다. 나이 들수록 처음의 그릇이 더 진해집니다.`);
+  } else {
+    mingParas.push(`신궁(身宮)은 ${zwPalName(sp)}(${sp.han})에 있습니다. 명궁이 타고난 나라면 신궁은 살아가며 힘이 실리는 자리입니다. ${sp.gov} — 이 일이 삶의 뒤쪽에서 무게를 얻습니다.`);
+  }
   out.push({
     kicker: "命宮 · 명궁",
     title: mStars.length ? (pre ? `명궁이 빈 명반 — 천이궁의 ${zwStarLabel(mStars)}` : `${zwStarLabel(mStars)}${josaI(mStars[mStars.length - 1])} 앉은 명궁`) : "명궁이 빈 명반",
