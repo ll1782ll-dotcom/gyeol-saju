@@ -2425,7 +2425,7 @@ function zwdsReport(z) {
   const jb = zwOrderPalace(z, 4), gl = zwOrderPalace(z, 8);
   out.push({
     kicker: "財帛 · 官祿",
-    title: `${jb.major.length ? zwStarLabel(jb.major) : "빈 자리"} · ${gl.major.length ? zwStarLabel(gl.major) : "빈 자리"}`,
+    title: `${jb.major.length ? zwStarLabel(jb.major) : "빈 자리"} / ${gl.major.length ? zwStarLabel(gl.major) : "빈 자리"}`,
     lead: "돈과 일 — 바깥에서 나를 세우는 두 자리.",
     paras: [
       zwPalacePara(z, 4, kw => `돈은 ${kw}의 결로 들어오고 나갑니다.`, "wealth"),
@@ -2437,7 +2437,7 @@ function zwdsReport(z) {
   const bc = zwOrderPalace(z, 2), bd = zwOrderPalace(z, 10);
   out.push({
     kicker: "夫妻 · 福德",
-    title: `${bc.major.length ? zwStarLabel(bc.major) : "빈 자리"} · ${bd.major.length ? zwStarLabel(bd.major) : "빈 자리"}`,
+    title: `${bc.major.length ? zwStarLabel(bc.major) : "빈 자리"} / ${bd.major.length ? zwStarLabel(bd.major) : "빈 자리"}`,
     lead: "가까운 인연과 마음의 그릇 — 안쪽에서 나를 지탱하는 두 자리.",
     paras: [
       zwPalacePara(z, 2, kw => `가까운 인연에서는 ${kw}의 결이 먼저 보입니다.`, "love"),
