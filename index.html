@@ -2270,8 +2270,8 @@ function compatMapSections(R) {
   }
   if (fillA.length || fillB.length) {
     const lines = [];
-    if (fillA.length) lines.push(`${nameA}에게 얇은 ${elemNames(fillA)}${josaEul(elemNames(fillA))} ${nameB}${josaI(nameB)} 채워 줘요`);
-    if (fillB.length) lines.push(`${nameB}에게 얇은 ${elemNames(fillB)}${josaEul(elemNames(fillB))} ${nameA}${josaI(nameA)} 채워 줘요`);
+    if (fillA.length) lines.push(`${nameA}에게 얇은 ${elemNames(fillA)}${josaEul(fillA.map(i => ELEMENTS[i]).join("·"))} ${nameB}${josaI(nameB)} 채워 줘요`);
+    if (fillB.length) lines.push(`${nameB}에게 얇은 ${elemNames(fillB)}${josaEul(fillB.map(i => ELEMENTS[i]).join("·"))} ${nameA}${josaI(nameA)} 채워 줘요`);
     boom.push(`서로의 빈 곳을 채우는 자리 — ${lines.join(", ")}. 한쪽이 무너진 날 다른 쪽이 조용히 받쳐 줄 때 관계가 한 단계 깊어져요.`);
   }
   boom.push(`일상에서는 '같이 정할 때' 터져요. 메뉴, 여행, 집안일 하나를 같이 정하는 작은 장면에서 합이 보여요. 큰 이벤트보다 이 반복이 관계를 오래 가게 해요.`);
@@ -2309,7 +2309,7 @@ function compatMapSections(R) {
 
   /* ── 생활 · 재물 합 ─────────────────── */
   const life = [];
-  life.push(`돈 쓰는 결부터 — ${nameA}${josaEun(nameA)} ${MONEY_HABIT[ea]}이고, ${nameB}${josaEun(nameB)} ${MONEY_HABIT[eb]}이에요. 이 차이는 성격이 아니라 온도예요. 한쪽이 관리하고 한쪽이 집행하는 역할을 정하면 돈 싸움이 확 줄어요.`);
+  life.push(`돈 쓰는 결부터 — ${nameA}${josaEun(nameA)} ${MONEY_HABIT[ea]}, ${nameB}${josaEun(nameB)} ${MONEY_HABIT[eb]}. 이 차이는 성격이 아니라 온도예요. 한쪽이 관리하고 한쪽이 집행하는 역할을 정하면 돈 싸움이 확 줄어요.`);
   const jaeA = a.group.재성, jaeB = b.group.재성;
   if ((jaeA && b.group.식상 >= 2) || (jaeB && a.group.식상 >= 2)) {
     life.push(`한 사람이 만들고 한 사람이 굴리는 조합 — 이건 돈이 되는 합이에요. 만드는 쪽은 결과물에 집중하고, 굴리는 쪽은 숫자를 보세요.`);
@@ -2797,8 +2797,8 @@ function bondSections(R) {
   const r = [];
   r.push("오행의 상보성은 '서로의 빈 곳을 채워 주는가'의 문제예요.");
   if (fillA.length || fillB.length) {
-    if (fillA.length) r.push(`${nameA}에게 얇은 ${elemNames(fillA)}${josaEul(elemNames(fillA))} ${nameB}의 사주가 채워 줘요. ${nameA}${josaI(nameA)} 유독 목마른 자리에서 ${nameB}${josaI(nameB)} 자연스럽게 힘을 보태는 구조예요.`);
-    if (fillB.length) r.push(`반대로 ${nameB}에게 얇은 ${elemNames(fillB)}${josaEul(elemNames(fillB))} ${nameA}${josaI(nameA)} 채워 줘요. 서로에게 없는 걸 가진 사이라, 함께 있을 때 각자의 빈 곳이 덜 눈에 띄어요.`);
+    if (fillA.length) r.push(`${nameA}에게 얇은 ${elemNames(fillA)}${josaEul(fillA.map(i => ELEMENTS[i]).join("·"))} ${nameB}의 사주가 채워 줘요. ${nameA}${josaI(nameA)} 유독 목마른 자리에서 ${nameB}${josaI(nameB)} 자연스럽게 힘을 보태는 구조예요.`);
+    if (fillB.length) r.push(`반대로 ${nameB}에게 얇은 ${elemNames(fillB)}${josaEul(fillB.map(i => ELEMENTS[i]).join("·"))} ${nameA}${josaI(nameA)} 채워 줘요. 서로에게 없는 걸 가진 사이라, 함께 있을 때 각자의 빈 곳이 덜 눈에 띄어요.`);
   } else {
     r.push("서로에게 아주 얇은 기운을 채워 주는 관계는 아니에요. 대신 겹치는 기운이 많아 취향과 생활 리듬이 비슷해요. 익숙함이 편안함이 되는 대신, 새로운 자극은 두 사람이 의식적으로 만들어야 해요.");
   }
