@@ -2017,10 +2017,10 @@ function bondSections(R) {
   const brB = `${BRANCHES_KR[b.dayBranch]}(${BRANCHES[b.dayBranch]})`;
   const q = [];
   if (dayRel.length) {
-    q.push(`두 사람의 일지는 ${brA}${josaWa(brA)} ${brB}예요. 두 글자가 ${dayRel.join("·")}${josaEul(dayRel[0])} 이뤄요.`);
+    q.push(`두 사람의 일지는 ${brA}${josaWa(brA)} ${brB}${josaYeyo(brB)} 두 글자가 ${dayRel.join("·")}${josaEul(dayRel[0])} 이뤄요.`);
     dayRel.forEach(r => q.push(PAIR_TEXT[r]));
   } else {
-    q.push(`두 사람의 일지는 ${brA}${josaWa(brA)} ${brB}예요. 두 글자가 특별한 합도 충도 만들지 않아요. 리듬을 스스로 만드는 결이라, 관계 온도는 두 사람이 정하기 나름이에요.`);
+    q.push(`두 사람의 일지는 ${brA}${josaWa(brA)} ${brB}${josaYeyo(brB)} 두 글자가 특별한 합도 충도 만들지 않아요. 리듬을 스스로 만드는 결이라, 관계 온도는 두 사람이 정하기 나름이에요.`);
   }
   if (formations.length) {
     q.push(`두 사람의 여덟 글자를 합치면 ${formations.map(f => f.set.map(x => BRANCHES[x]).join("") + " " + ELEMENTS[f.el] + "국").join(", ")}이 완성돼요. 각자에게 흩어져 있던 기운이 둘이 함께 있을 때 한 방향으로 모이는 조합 — 함께할 때 판이 커져요.`);
@@ -3143,6 +3143,7 @@ function josaEun(s) { return hasJong(s) ? "은" : "는"; }
 function josaI(s) { return hasJong(s) ? "이" : "가"; }
 function josaRago(s) { return hasJong(s) ? "이라는" : "라는"; }
 function josaWa(s) { return hasJong(s) ? "과" : "와"; }
+function josaYeyo(s) { return hasJong(s) ? "이에요" : "예요"; }
 function josaEuro(s) {
   const m = String(s).match(/[가-힣]/g);
   if (!m) return "으로";
