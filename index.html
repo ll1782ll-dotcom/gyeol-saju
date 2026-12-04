@@ -1821,7 +1821,10 @@ function dailyFortuneHTML(c) {
   else if (fillToday != null) headline = `비어 있던 ${ELEMENTS[fillToday]}, 오늘 들어온다`;
   else headline = `오늘은 ${god}의 날`;
 
-  const goldenEl = fillToday != null ? fillToday : fillEl;
+  const avoidEl = c.strongest[0];
+  const pickSafe = e => (e === avoidEl ? fillEl : e);
+  const goldenEl = fillToday != null ? fillToday : pickSafe(BRANCH_EL[t.branch]);
+  const luckyEl = fillToday != null ? fillToday : pickSafe(STEM_EL[t.stem]);
   const golden = GOLD_TIME[goldenEl];
 
   return `<div class="daily-wrap">
@@ -1839,8 +1842,8 @@ function dailyFortuneHTML(c) {
     </ul>
     <div class="daily-foot">
       <div class="wide"><small>GOLDEN TIME · 골든타임</small><b>${golden.rg} · ${golden.name}</b><span>${golden.why}</span></div>
-      <div><small>LUCKY COLOR</small><b>${ELEM_BASIC[goldenEl].color}</b></div>
-      <div><small>LUCKY ITEM</small><b>${LUCKY_ITEM[goldenEl]}</b></div>
+      <div><small>LUCKY COLOR</small><b>${ELEM_BASIC[luckyEl].color}</b></div>
+      <div><small>LUCKY ITEM</small><b>${LUCKY_ITEM[luckyEl]}</b></div>
     </div>
   </div>`;
 }
