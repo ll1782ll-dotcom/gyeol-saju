@@ -1641,7 +1641,7 @@ function buildReport(c) {
   const overParas = [];
   overParas.push(`제일 두터운 기운은 ${strongName} ${c.maxCount}개. ${ELEM_BASIC[c.strongest[0]].nature}${josaI(ELEM_BASIC[c.strongest[0]].nature)} 삶의 기본 엔진으로 돌아가요. 다만 ${ELEM_OVER[c.strongest[0]]}`);
   overParas.push(`${balanceLine} ${ELEM_LACK[fillEl]} 그래서 ${ELEMENTS[fillEl]}(${ELEMENTS_HAN[fillEl]}) 기운을 일부러 채워 주면 좋아요.`);
-  overParas.push(`채우는 법은 간단해요. ${fb.color} 소품을 곁에 두고, ${fb.place}에서 시간을 보내고, ${fb.dir}과 ${fb.time}${hasJong(fb.time) ? "을" : "를"} 의식해 보세요. 오행 보충은 거창한 의식이 아니라 생활 중심을 ${fb.daily} 쪽으로 조금씩 미는 일이에요.`);
+  overParas.push(`채우는 법은 간단해요. ${fb.color} 소품을 곁에 두고, ${fb.place}에서 시간을 보내고, ${fb.dir}${josaWa(fb.dir)} ${fb.time}${hasJong(fb.time) ? "을" : "를"} 의식해 보세요. 오행 보충은 거창한 의식이 아니라 생활 중심을 ${fb.daily} 쪽으로 조금씩 미는 일이에요.`);
   sections.push({
     no: "03", kicker: "FIVE ELEMENTS · 오행", title: `${strongElName}의 사주, ${lackPhrase} 채우기`,
     lead: `목 ${counts[0]} · 화 ${counts[1]} · 토 ${counts[2]} · 금 ${counts[3]} · 수 ${counts[4]}`,
