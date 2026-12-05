@@ -4551,7 +4551,7 @@ function rbChapters(E) {
   if (breakJi && breakJi.pal) {
     ch4.push(`그해의 <b>화기</b>${josaEun("화기")} ${breakJi.star}${josaI(breakJi.star)} 끌고 네 <b>${rbPN(breakJi.pal)}</b>에 들어왔어. ${rbHuaMeaning("ji", breakJi.pal.order)} 그 자리가 그 무렵 가장 피곤했던 곳이야.`);
   }
-  ch4.push(`이별의 시작은 <b>${reason.label}</b> — ${reason.line}. 이건 명반의 한 자리만으로 설명되지 않아. 두 사람의 부처궁이 ${E.relTxt}이라, 그 자리가 흔들릴 때 감정이 더 크게 부딪혔어.`);
+  ch4.push(`이별의 시작은 <b>${reason.label}</b> — ${reason.line}. 이건 명반의 한 자리만으로 설명되지 않아. 두 사람의 부처궁이 만드는 축(${E.relTxt})이 아직 이름이 없어서, 그 자리가 흔들릴 때 감정이 더 크게 부딪혔어.`);
   ch4.push(`누구 탓도 아닌 것: ${nYou}의 명궁 별이 가진 그늘부터 보자. ${dot(z1.shadow)} 이건 상대를 미워해서가 아니라, 스스로를 지키는 방식이었어.`);
   ch4.push(`누구 몫인 것: ${dot(init.line)} 이건 명반이 아니라 두 사람이 정할 수 있는 부분이야.`);
   ch.push({
@@ -4659,7 +4659,7 @@ function rbChapters(E) {
     no: 13, part: 3, title: "온다면, 이런 말로",
     sub: `${nYou}${josaI(you.name)} 말을 거는 방식 · 첫 메시지 예상 · 그 말에 답하는 법`,
     html: P(
-      `${nYou}${josaI(you.name)} 말을 거는 방식: <b>${noBang(s1.contact)}</b>. 명궁 ${yrMing}의 결이 그래.`,
+      `${nYou}${josaI(you.name)} 말을 거는 방식은 <b>${s1.contact}${josaI(s1.contact)}야</b>. 명궁 ${yrMing}의 결이 그래.`,
       `온다면 첫 마디는 이런 쪽이야.`
     ) + `<div class="rb-msg">“${esc(s1.first)}”<span>이런 말투가 가장 자연스러워</span></div>
       <div class="rb-msg">“${esc(rbFirstAlt(s1))}”<span>용건을 만들어 거는 쪽</span></div>
@@ -4733,7 +4733,7 @@ function rbChapters(E) {
     sub: "통하는 말 · 안 통하는 말 · 만났을 때 첫 10분",
     html: P(
       `통하는 말: ${dot(l1.words)} ${nYou}의 부처궁이 이 방향으로 열려 있어.`,
-      `안 통하는 말: ${dot(l1.nope)} 이 말은 ${E.block.star}${josaEul(E.block.star)} 자극해.`,
+      `안 통하는 말: ${dot(l1.nope)} 이 말은 ${E.block.star}${josaI(E.block.star)} 자극해.`,
       `만났을 때 첫 10분: ${dot(l1.minute)} 그리고 처음 10분 동안 이별 이야기는 꺼내지 마. 그 뒤에 물어도 늦지 않아.`,
       `마지막으로. ${nMe}의 명궁 ${myMing}${josaEun(myMing)} 중심이 단단한 별이야. 상대의 대답이 늦어도 네가 무너지지 않게, 오늘의 네 하루를 먼저 채워.`
     )
