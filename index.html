@@ -375,6 +375,7 @@ p.body .hl{color:var(--red-soft)}
 /* =====================================================================
    再會 자미두수 — 재회 (rb-*)
    ===================================================================== */
+#rbBody{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .rb-top{display:flex;align-items:center;justify-content:space-between;padding:4px 22px 20px}
 .rb-back{background:none;border:0;color:var(--muted);font-size:12.5px;letter-spacing:.06em;cursor:pointer;padding:4px 0}
 .rb-prog{font-family:var(--serif);font-size:12px;letter-spacing:.22em;color:rgba(230,184,125,.72)}
@@ -4044,7 +4045,7 @@ function renderRB() {
   if (st === 7) {
     inner = `<div class="qwrap">
       <div class="q-kicker">再會 · 여덟 번째 물음</div>
-      <h2 class="q-title">${esc(RB.you.name || "그 사람")}가 태어난 시간,<br>알아?</h2>
+      <h2 class="q-title">${esc(RB.you.name || "그 사람")}${josaI(RB.you.name || "그 사람")} 태어난 시간,<br>알아?</h2>
       <p class="q-sub">몰라도 괜찮아. 모르면 오시(낮 12시)로 세울게.</p>
       <div class="rb-sijin">${RB_SIJIN_OPTS.map(o => `<button class="opt-card ${RB.ans.yhour === o[2] && !RB.ans.yunknown ? "on" : ""}" onclick="rbSetYHour(${o[2]})"><b>${o[0]} · ${o[1]}</b></button>`).join("")}
         <button class="opt-card ${RB.ans.yunknown ? "on" : ""}" onclick="rbSetYUnknown()"><b>시간은 몰라</b><span>오시(낮 12시)로 세울게</span></button>
