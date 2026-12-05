@@ -89,7 +89,7 @@ a{color:var(--gold)}
 .intro-mark{position:absolute; top:26px; left:0; right:0; text-align:center; z-index:2}
 .intro-mark .eyebrow{margin-bottom:8px}
 .intro-mark h1{font-family:var(--serif); font-size:26px; margin:0; letter-spacing:.06em; color:var(--paper); text-shadow:0 2px 20px rgba(0,0,0,.8)}
-.intro-play{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; opacity:.92}
+.intro-play{cursor:pointer; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; opacity:.92}
 .intro-play .ring{width:64px; height:64px; border-radius:50%; border:1px solid rgba(230,184,125,.5); display:grid; place-items:center; background:rgba(13,8,10,.45); backdrop-filter:blur(3px); animation:breathe 4.6s ease-in-out infinite}
 .intro-play .ring span{font-size:20px; color:var(--gold); margin-left:3px}
 .intro-play p{margin:0; font-size:11px; letter-spacing:.25em; color:rgba(245,240,230,.55)}
@@ -163,8 +163,8 @@ p.body .hl{color:var(--red-soft)}
 
 /* hero of result */
 .res-hero{position:relative; padding:34px 22px 30px; overflow:hidden; border-bottom:1px solid var(--line-soft)}
-.res-hero .bg{position:absolute; inset:0; z-index:0; opacity:.5; background:url("assets/hero-curtain.jpg") center 30%/cover no-repeat}
-.res-hero .bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,5,7,.55),rgba(10,5,7,.9) 70%,var(--ink))}
+.res-hero .bg{position:absolute; inset:0; z-index:0; opacity:.8; background:url("assets/hero-curtain.jpg") center 30%/cover no-repeat}
+.res-hero .bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,5,7,.28),rgba(10,5,7,.78) 62%,var(--ink) 100%)}
 .res-hero .in{position:relative; z-index:1}
 .res-hero .line1{font-family:var(--serif); font-weight:700; font-size:26px; line-height:1.55; margin:14px 0 0; text-shadow:0 3px 22px rgba(0,0,0,.9)}
 .res-hero .line1 em{font-style:normal; color:var(--red-soft)}
@@ -346,6 +346,7 @@ p.body .hl{color:var(--red-soft)}
 /* settings drawer */
 .backdrop{position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:40; opacity:0; pointer-events:none; transition:opacity .25s}
 .backdrop.on{opacity:1; pointer-events:auto}
+.drawer:not(.on){visibility:hidden}
 .drawer{position:fixed; left:0; right:0; bottom:0; z-index:41; max-width:480px; margin:0 auto; background:var(--ink-2); border-top:1px solid var(--line); padding:20px 20px calc(24px + env(safe-area-inset-bottom)); transform:translateY(105%); transition:transform .3s ease; max-height:86dvh; overflow:auto}
 .drawer.on{transform:translateY(0)}
 .drawer h3{font-family:var(--serif); margin:0 0 4px; font-size:18px}
@@ -380,7 +381,7 @@ p.body .hl{color:var(--red-soft)}
       <div class="eyebrow">結 · 29禁 四柱</div>
       <h1>밤의 명리</h1>
     </div>
-    <div class="intro-play"><div class="ring"><span>▶</span></div><p>장막을 걷어 주세요</p></div>
+    <div class="intro-play" onclick="startIntro()"><div class="ring"><span>▶</span></div><p>장막을 걷어 주세요</p></div>
     <div class="intro-inner">
       <div class="intro-rule"></div>
       <p class="intro-title">낮엔 얌전한 척,<br>밤엔 <span class="red">아주 딴판</span>이더라</p>
@@ -2819,7 +2820,7 @@ function nightDeepen(ch, D) {
 
   /* 1 */
   add(1, [
-    `왜 이 사주가 겉으로 안 보이느냐. 월령이 ${db.kr}(${db.season})이고 일간 ${dm.kr}이 그 위에 앉아 있어서, 네 기운은 <b>계절을 거스르는 쪽</b>이야. ${c.strength === "신약" ? "추운 계절에 작은 불이 놓인 형국 — 그래서 평소엔 조용하고, 대신 한 번 붙으면 주변의 시선을 다 끌어." : c.strength === "신강" ? "계절의 힘을 등지고도 버티는 형국 — 겉은 부드러운데 속은 단단해. 사람들이 네 단단함을 늦게 알아." : "계절과 불의 균형이 맞는 형국 — 그래서 사람마다 너를 다르게 기억해."}`,
+    `왜 이 사주가 겉으로 안 보이느냐. 월령이 ${db.kr}(${db.season})이고 일간 ${dm.kr}${josaI(dm.kr)} 그 위에 앉아 있어서, 네 기운은 <b>계절을 거스르는 쪽</b>이야. ${c.strength === "신약" ? "추운 계절에 작은 불이 놓인 형국 — 그래서 평소엔 조용하고, 대신 한 번 붙으면 주변의 시선을 다 끌어." : c.strength === "신강" ? "계절의 힘을 등지고도 버티는 형국 — 겉은 부드러운데 속은 단단해. 사람들이 네 단단함을 늦게 알아." : "계절과 불의 균형이 맞는 형국 — 그래서 사람마다 너를 다르게 기억해."}`,
     `색기를 숫자로 다시 풀어 볼게. 수(水) ${water}자리, 화(火) ${fire}자리, 목(木) ${wood}자리, 금(金) ${metal}자리, 토(土) ${earth}자리. ${water >= 3 ? "물이 많다는 건 감정이 깊고, 그 감정이 몸의 감각과 붙어 있다는 뜻이야. 차가운 것에 예민하고, 한 번 젖으면 오래 젖어." : "물이 많지 않다는 건 감정을 빨리 정리하는 쪽이라는 뜻이야. 대신 정리한 감정이 몸에 남아."} ${fire >= 2 ? "불이 살아 있어서 표현할 줄 알아. 좋아하는 게 얼굴에 먼저 나와." : "불이 세지 않아서 표현이 늦어. 그래서 상대가 네 마음을 계속 확인하려 해."}`,
     `색기를 끌어올리는 스위치도 알려 줄게. 네 사주에서 ${dh + hy === 0 ? "도화·홍염이 아직 자고 있으니, 스위치는 ‘온도’야. 몸이 따뜻해지고, 목소리가 낮아지고, 공간이 좁아지는 순간 — 그 세 가지가 겹치면 잠든 색기가 깨어나." : "도화·홍염이 이미 깨어 있으니 스위치는 ‘거리’야. 가까이 오는 사람에게 한 걸음 물러나면, 그 한 걸음이 오히려 상대를 더 가까이 오게 해."} 이건 억지로 만드는 게 아니라 조건을 맞추는 거야.`
   ]);
@@ -2869,7 +2870,7 @@ function nightDeepen(ch, D) {
   /* 8 */
   add(8, [
     `${bloomYears[0].year}년은 ${bloomYears[0].god}의 해야. ${bloomYears[0].god === "편관" || bloomYears[0].god === "정관" ? "관성의 해는 남자의 사건이 먼저 와. 누가 들어오는데, 네가 문을 열어 본 적 없는 사람이야." : bloomYears[0].god === "상관" || bloomYears[0].god === "식신" ? "식상의 해는 표현이 터져. 말, 몸, 취향 — 숨겨 둔 게 밖으로 나와." : bloomYears[0].god === "편재" || bloomYears[0].god === "정재" ? "재성의 해는 욕망이 현실로 와. 갖고 싶은 것, 하고 싶은 것이 눈앞에 나타나." : "인성의 해는 안쪽에서 문이 열려. 오래 참은 게 모양을 갖춰."}`,
-    `${bloomYears[1].year}년은 ${bloomYears[1].kr} — ${bloomYears[1].god}의 해. 두 번째 문은 첫 문에서 연 것을 굳히는 자리야. ${bloomYears[1].rel.length ? bloomYears[1].rel.map(r => `${r.label}와 ${r.r.join("·")}`).join(", ") + "가 겹쳐서" : "원국과 조용히 맞물려서"} 선택이 굵어져.`,
+    `${bloomYears[1].year}년은 ${bloomYears[1].kr} — ${bloomYears[1].god}의 해. 두 번째 문은 첫 문에서 연 것을 굳히는 자리야. ${bloomYears[1].rel.length ? [...new Set(bloomYears[1].rel.map(r => `${r.label}${josaWa(r.label)} ${[...new Set(r.r)].join("·")}`))].join(", ") + " — 이 겹침이" : "원국과 조용히 맞물려서"} 선택이 굵어져.`,
     `준비는 그 전 해에 해. ${bloomYears[0].year - 1}년에 몸을 만들고, ${bloomYears[0].year - 1}년 겨울에 마음을 정리해. 그해가 되면 결정은 이미 되어 있어야 해. 사주는 준비한 사람에게 문을 열어.`
   ]);
 
@@ -3096,7 +3097,7 @@ function buildNight(c, ans, name) {
     "오늘은 거절을 한 번 연습하기 — 네 색기는 넘치는데 문이 없어서 사람이 함부로 들어와."
   ][(c.dayStem + c.dayBranch) % 5];
   const rxWhen = `${bloomYears[0].year}년 ${["초봄", "한여름", "늦가을", "겨울 초입"][bloomYears[0].branch % 4]}부터`;
-  const rxWho = `${nElName(partnerEl)}${nElKr(partnerEl)} 기운이 강한 사람 — ${["말수 적고 눈빛 깊은 쪽", "손이 크고 우직한 쪽", "웃음이 잦고 리듬이 느린 쪽", "생각이 많고 말이 정확한 쪽"][partnerEl % 4]}`;
+  const rxWho = `${nElKr(partnerEl)}(${nElName(partnerEl)}) 기운이 강한 사람 — ${["말수 적고 눈빛 깊은 쪽", "손이 크고 우직한 쪽", "웃음이 잦고 리듬이 느린 쪽", "생각이 많고 말이 정확한 쪽"][partnerEl % 4]}`;
 
   /* --- 오늘 밤 --- */
   const today = (function () {
@@ -3162,7 +3163,7 @@ function buildNightChapters(D) {
   /* 1 */
   push("色氣", "色氣", 1, "낮의 너는 위장이야 — 팔자에 눌러둔 색기 총량",
     [
-      `先 명식부터. ${nm}의 여덟 글자는 ${iljuKr}(${ilju}) 일주, ${dm.kr} 일간에 ${db.kr}지가 깔린 ${dm.img}의 사주야. 오행으로 보면 ${mainEl} 기운이 ${Math.max(...pct)}%로 가장 세고, ${lackEl}은 거의 비어 있어. 이 비어 있는 자리가 네가 평생 채우고 싶어 하는 것 — 그리고 사람에게 끌리는 이유야.`,
+      `先 명식부터. ${nm}의 여덟 글자는 ${iljuKr}(${ilju}) 일주, ${dm.kr} 일간에 ${db.kr}지가 깔린 ${dm.img}의 사주야. 오행으로 보면 ${mainEl} 기운이 ${Math.max(...pct)}%로 가장 세고, ${lackEl}${josaEun(lackEl)} 거의 비어 있어. 이 비어 있는 자리가 네가 평생 채우고 싶어 하는 것 — 그리고 사람에게 끌리는 이유야.`,
       `색기 지수부터 말할게. 지금 겉으로 드러난 색기는 <b>상위 ${topNow}%</b>. 놀랐지? 이게 네 낮의 성적표야. ${typeKey === "sleep" ? "아직 안 핀 게 아니라, 네가 안 건드린 거야." : "이미 충분히 위험한데도 너는 모르는 척하고 살아."} 그런데 같은 사주를 밤의 온도로 다시 계산하면 <b>상위 ${topLatent}%</b>까지 올라가. 이 차이가 네 진짜 이야기야.`,
       `${water >= 3 ? "물(水)이 많은 사주는 감정의 깊이가 곧 몸의 깊이야. 겉으로 안 보이는데 안쪽에 물이 고여 있어. 한 번 흔들리면 오래 흔들리는 쪽." : fire >= 2 ? "불(火)이 살아 있는 사주는 온도가 먼저 올라가. 생각보다 몸이 먼저 반응하고, 그 열이 상대에게 그대로 옮아." : "겉으로 세게 타오르는 사주는 아니야. 대신 한 번 데워지면 잘 식지 않아."} ${dh + hy === 0 ? "도화살도 홍염살도 지금은 조용해. 이게 약점이 아니라 <b>아직 안 켠 스위치</b>라는 게 이 사주의 핵심이야." : `도화 ${dh}자리, 홍염 ${hy}자리가 이미 깨어 있어. 사람이 먼저 다가오는 쪽이지.`}`,
       `정리하면 이래. 낮의 너는 <b>${type.t}</b> — ${type.s}. ${type.desc}`
@@ -3173,10 +3174,10 @@ function buildNightChapters(D) {
   /* 2 */
   push("色氣", "色氣", 2, "명기의 골격 — 타고났는지, 아직 개화 전인지",
     [
-      `명기(名器)라는 말, 요즘은 좀 야하게 쓰이지만 명리에서는 원래 <b>몸의 감각이 타고난 그릇</b>을 뜻해. 네 사주에서 이 그릇을 보는 자리는 일지 ${db.kr}와 시지 ${c.hourBranch != null ? N_BRANCH[c.hourBranch].kr : "없음"}야. ${db.img}의 결이 몸의 감각에 그대로 깔려 있어.`,
+      `명기(名器)라는 말, 요즘은 좀 야하게 쓰이지만 명리에서는 원래 <b>몸의 감각이 타고난 그릇</b>을 뜻해. 네 사주에서 이 그릇을 보는 자리는 일지 ${db.kr}${c.hourBranch != null ? "와 시지 " + N_BRANCH[c.hourBranch].kr : " 하나"}야. ${db.img}의 결이 몸의 감각에 그대로 깔려 있어.`,
       `${water >= 3 ? "물이 많은 너는 촉감과 온도에 예민해. 차가운 손이 닿으면 그 순간이 오래 남고, 목소리의 떨림도 다 들어. 상대가 그걸 알아채면 네 몸은 이미 대답한 거야." : fire >= 2 ? "불이 살아 있는 너는 시각과 열에 반응해. 불빛, 땀, 살갗의 온도 — 눈으로 먼저 흥분하고 몸이 따라가." : "흙과 금이 많아 촉각이 정갈한 쪽이야. 아무 데나 닿는 것보다 정확하게 닿는 걸 좋아해."}`,
       `${c.hourBranch != null ? `시지 ${N_BRANCH[c.hourBranch].kr}는 네 밤의 뒷면이야. ${N_BRANCH[c.hourBranch].img}의 결 — ${N_BRANCH[c.hourBranch].taste}에 약하고, ${N_BRANCH[c.hourBranch].off} 같은 자리에서 마음이 먼저 풀려.` : "태어난 시간을 몰라 시지는 비어 있어. 대신 일지가 그 자리를 대신해."} ${dh + hy > 0 ? "도화·홍염이 이미 깨어 있으니 개화는 끝났어. 남은 건 어떻게 쓸지야." : "도화는 아직 자고 있어. 개화 전이라는 말이 욕이 아니라 <b>아직 남았다</b>는 뜻이야."}`,
-      `그래서 네 몸은 ${stage}의 자리에 있어. ${stage === "묘" || stage === "절" ? "겉으로는 조용한데 안쪽에 응어리가 남는 자리 — 한 번 터지면 오래 간다." : stage === "제왕" || stage === "임관" ? "기세가 살아 있는 자리 — 밤의 주도권을 쥐기 좋은 결." : "천천히 데워지는 자리 — 서두르면 오히려 식어."}`
+      `그래서 네 몸은 ‘${stage}’의 자리에 있어. ${stage === "묘" || stage === "절" ? "겉으로는 조용한데 안쪽에 응어리가 남는 자리 — 한 번 터지면 오래 간다." : stage === "제왕" || stage === "임관" ? "기세가 살아 있는 자리 — 밤의 주도권을 쥐기 좋은 결." : "천천히 데워지는 자리 — 서두르면 오히려 식어."}`
     ],
     `${dh + hy === 0 ? "아직 안 핀 게 아니라, 아직 안 건드린 거야." : "이미 피었어. 문제는 누구에게 피었느냐지."}`,
     [["일지", `${db.kr}(${db.img})`], ["시지", c.hourBranch != null ? N_BRANCH[c.hourBranch].kr : "모름"], ["십이운성", stage], ["개화", dh + hy > 0 ? "개화" : "개화 전"]]);
@@ -3184,7 +3185,7 @@ function buildNightChapters(D) {
   /* 3 */
   push("誘惑", "誘惑", 3, "밤의 첫인상 — 상대가 널 보고 3초 만에 상상하는 장면",
     [
-      `사람은 3초 안에 결정해. 그리고 그 3초에 읽는 건 얼굴이 아니라 <b>결</b>이야. 네 사주에서 그 3초를 만드는 건 ${dm.body}와 ${db.img}. ${nm}이 문을 열고 들어오면, 방의 공기가 ${water >= 3 ? "한 톤 가라앉았다가" : fire >= 2 ? "한 번 밝아졌다가" : "조용히 정리되면서"} 사람들의 시선이 따라와.`,
+      `사람은 3초 안에 결정해. 그리고 그 3초에 읽는 건 얼굴이 아니라 <b>결</b>이야. 네 사주에서 그 3초를 만드는 건 ${dm.body}와 ${db.img}. ${nm}${josaI(nm)} 문을 열고 들어오면, 방의 공기가 ${water >= 3 ? "한 톤 가라앉았다가" : fire >= 2 ? "한 번 밝아졌다가" : "조용히 정리되면서"} 사람들의 시선이 따라와.`,
       `상대가 처음 상상하는 장면은 대개 이래. ${typeKey === "mask" ? "‘저 사람은 절대 먼저 그러지 않을 텐데’ — 그래서 더 궁금해해. 가면이 있다는 걸 본능이 알아채는 거야." : typeKey === "sleep" ? "‘웃기는데 눈은 안 웃네’ — 그 온도 차가 상대를 붙잡아. 네가 모르는 사이에 이미 질문을 남기고 있어." : typeKey === "skilled" ? "‘이 사람은 내가 뭘 원하는지 알고 있네’ — 그 감각이 상대를 긴장시켜." : "‘같이 있으면 뭔가 일어날 것 같다’ — 네 존재 자체가 사건이야."}`,
       `그 3초를 네가 조종하려면 하나만 기억해. ${ans.point === "neck" ? "목선과 쇄골을 보여 주는 옷, 고개를 살짝 젖히는 동작." : ans.point === "hip" ? "허리에서 골반으로 떨어지는 선. 걸을 때 그 선이 먼저 말해." : ans.point === "eyes" ? "눈을 피하지 않는 것. 세 번 보고 한 번 웃으면 끝." : "손끝. 잔을 쥐는 손, 머리카락을 넘기는 손이 얼굴보다 오래 남아."} 이건 네가 이미 아는 무기야.`
     ],
@@ -3226,7 +3227,7 @@ function buildNightChapters(D) {
     [
       `숫자 세 개로 볼게. ${water >= 3 ? "지속력이 길어. 한 번 물이 고이면 잘 마르지 않아. 대신 시작이 느려." : "지속력은 평균이야. 대신 집중력이 좋아. 한 번 꽂히면 다른 게 안 보여."} ${fire >= 2 ? "회복력은 빠른 편 — 식었다가도 금방 다시 타올라." : "회복력은 느린 편 — 한 번 식으면 다시 데우는 데 시간이 걸려."}`,
       `명리에서는 이걸 ${c.strength === "신강" ? "신강의 그릇" : c.strength === "신약" ? "신약의 그릇" : "중화의 그릇"}이라고 읽어. ${c.strength === "신강" ? "힘이 넉넉해서 오래 가고, 대신 상대가 지칠 수 있어. 속도를 조절하는 게 네 숙제." : c.strength === "신약" ? "힘이 얇아서 짧고 강하게 타는 쪽. 대신 회복이 느리니 무리하면 다음이 없어." : "넉넉하지도 얇지도 않아. 대신 리듬이 좋아 — 이게 제일 오래 가는 그릇이야."}`,
-      `오행으로 보면 ${mainEl}이 ${Math.max(...pct)}%로 가장 세. ${mainEl.indexOf("수") >= 0 || water >= 3 ? "물의 그릇은 감정과 몸이 붙어 있어. 기분이 상하면 몸도 바로 닫혀." : mainEl.indexOf("화") >= 0 || fire >= 2 ? "불의 그릇은 열로 기억해. 그날의 온도가 다음에도 기준이 돼." : "흙·금의 그릇은 정갈함이 곧 정력이야. 지저분한 환경에서는 힘이 안 나."}`
+      `오행으로 보면 ${mainEl}${josaI(mainEl)} ${Math.max(...pct)}%로 가장 세. ${mainEl.indexOf("수") >= 0 || water >= 3 ? "물의 그릇은 감정과 몸이 붙어 있어. 기분이 상하면 몸도 바로 닫혀." : mainEl.indexOf("화") >= 0 || fire >= 2 ? "불의 그릇은 열로 기억해. 그날의 온도가 다음에도 기준이 돼." : "흙·금의 그릇은 정갈함이 곧 정력이야. 지저분한 환경에서는 힘이 안 나."}`
     ],
     `그릇은 세 갈래 — 지속력 ${water >= 3 ? "상" : "중"}, 집중력 ${sik + sanggwan >= 2 ? "상" : "중"}, 회복력 ${fire >= 2 ? "상" : "하"}`,
     [["지속력", water >= 3 ? "상" : "중"], ["집중력", sik + sanggwan >= 2 ? "상" : "중"], ["회복력", fire >= 2 ? "상" : "하"], ["그릇", c.strength]]);
@@ -3234,9 +3235,9 @@ function buildNightChapters(D) {
   /* 8 */
   push("精氣", "精氣", 8, "색이 만개하는 해 — 네 밤이 뒤집히는 두 해",
     [
-      `네 사주에서 밤이 뒤집히는 해는 <b>${bloomYears[0].year}년(${bloomYears[0].kr})</b>과 <b>${bloomYears[1].year}년(${bloomYears[1].kr})</b>이야. ${bloomYears[0].year}년은 ${bloomYears[0].god}이 들어오고 지지가 ${["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"][bloomYears[0].branch]} — ${bloomYears[0].rel.length ? bloomYears[0].rel.map(r => `${r.label}와 ${r.r.join("·")}`).join(", ") + "의 자리라" : "네 원국과 조용히 맞물리는 자리라"} 온도가 확 올라가.`,
+      `네 사주에서 밤이 뒤집히는 해는 <b>${bloomYears[0].year}년(${bloomYears[0].kr})</b>과 <b>${bloomYears[1].year}년(${bloomYears[1].kr})</b>이야. ${bloomYears[0].year}년은 ${bloomYears[0].god}이 들어오고 지지가 ${["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"][bloomYears[0].branch]} — ${bloomYears[0].rel.length ? [...new Set(bloomYears[0].rel.map(r => `${r.label}${josaWa(r.label)} ${[...new Set(r.r)].join("·")}`))].join(", ") + "의 자리라" : "네 원국과 조용히 맞물리는 자리라"} 온도가 확 올라가.`,
       `${bloomYears[0].year}년에는 ${bloomYears[0].god === "편관" || bloomYears[0].god === "정관" ? "남자(인연) 쪽 사건이 먼저 와. 누가 들어오는데, 네가 문을 열어 본 적 없는 사람이야." : bloomYears[0].god === "상관" || bloomYears[0].god === "식신" ? "표현이 터지는 해야. 말, 몸, 취향 — 숨겨 둔 게 밖으로 나와." : bloomYears[0].god === "편재" || bloomYears[0].god === "정재" ? "욕망이 현실로 오는 해. 갖고 싶은 것, 하고 싶은 것이 눈앞에 나타나." : "안쪽에서 뭔가가 열리는 해야. 오래 참은 게 모양을 갖춰."}`,
-      `${bloomYears[1].year}년은 두 번째 문이야. ${bloomYears[1].god}의 기운이 ${bloomYears[1].rel.length ? bloomYears[1].rel.map(r => r.r.join("·")).join(", ") : "조용히"} 들어와서, 첫 해에 열린 걸 굳히는 자리. 이 두 해를 지나면 네 밤은 이전으로 못 돌아가.`
+      `${bloomYears[1].year}년은 두 번째 문이야. ${bloomYears[1].god}의 기운이 ${bloomYears[1].rel.length ? [...new Set(bloomYears[1].rel.map(r => [...new Set(r.r)].join("·")))].join(", ") : "조용히"} 들어와서, 첫 해에 열린 걸 굳히는 자리. 이 두 해를 지나면 네 밤은 이전으로 못 돌아가.`
     ],
     `${bloomYears[0].year}년과 ${bloomYears[1].year}년 — 이 두 해에 네 밤이 뒤집혀.`,
     [["첫 문", `${bloomYears[0].year} ${bloomYears[0].kr}`], ["둘째 문", `${bloomYears[1].year} ${bloomYears[1].kr}`], ["운", bloomYears[0].god], ["지지", ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"][bloomYears[0].branch]]]);
@@ -3254,8 +3255,8 @@ function buildNightChapters(D) {
   /* 10 */
   push("相對", "相對", 10, "한 번 섞이면 못 잊는 몸 — 너에게 각인되는 타입",
     [
-      `각인은 상대가 아니라 네 쪽에서 일어나. 네 사주가 어떤 온도에 반응하느냐의 문제야. ${water >= 3 ? "네 몸은 ‘느린 손’에 각인돼. 급하게 오는 사람보다, 한참 머물다 가는 사람이 오래 남아." : fire >= 2 ? "네 몸은 ‘먼저 타는 눈’에 각인돼. 상대가 너를 보는 그 표정 하나가 몇 해를 가." : "네 몸은 ‘정확한 사람’에 각인돼. 대충이 없는 손길, 말과 행동이 같은 사람."}`,
-      `타입으로 말하면 ${["조용히 오래 보는 사람", "말보다 몸이 먼저 오는 사람", "웃으면서 천천히 접근하는 사람", "밀어붙였다가 갑자기 멈추는 사람"][c.dayBranch % 4]}이야. ${db.off} 같은 자리에서 이 타입을 만나면 한 번으로 끝나지 않아.`,
+      `각인은 상대가 아니라 네 쪽에서 일어나. 네 사주가 어떤 온도에 반응하느냐의 문제야. ${["네 몸은 ‘느린 손’에 각인돼. 급하게 오는 사람보다, 한참 머물다 가는 사람이 오래 남아.", "네 몸은 ‘먼저 타는 눈’에 각인돼. 상대가 너를 보는 그 표정 하나가 몇 해를 가.", "네 몸은 ‘정확한 사람’에 각인돼. 대충이 없는 손길, 말과 행동이 같은 사람.", "네 몸은 ‘멈추는 사람’에 각인돼. 밀어붙이다 갑자기 멈추는 순간이 오래 남아."][c.dayBranch % 4]}`,
+      `타입으로 말하면 ${["한참 머물다 가는 사람", "먼저 불붙는 사람", "말과 행동이 같은 사람", "밀었다 멈추는 사람"][c.dayBranch % 4]}${josaI(["한참 머물다 가는 사람", "먼저 불붙는 사람", "말과 행동이 같은 사람", "밀었다 멈추는 사람"][c.dayBranch % 4])}야. ${db.off} 같은 자리에서 이 타입을 만나면 한 번으로 끝나지 않아.`,
       `한 가지 경고. ${gwan >= 3 ? "관성이 많은 네 사주는 ‘강한 사람’을 인연으로 착각하기 쉬워. 강한 것과 안전한 것은 달라." : "네 사주는 잊는 데 오래 걸려. 그래서 처음부터 아무나 들이면 안 돼."} 이건 11장에서 더 정확히 말할게.`
     ],
     `잊히지 않는 건 상대가 아니라, 그 순간의 네 온도야.`,
@@ -3266,7 +3267,7 @@ function buildNightChapters(D) {
     [
       `사주에서 위험한 인연은 ‘나쁜 사람’이 아니라 <b>나를 흔들어 놓고 책임지지 않는 사람</b>이야. 네 원국에서 그 자리는 ${gwan >= 3 ? "관성 과다" : sanggwan >= 2 ? "상관의 말" : "비겁의 경쟁"} — ${gwan >= 3 ? "인연이 많아서가 아니라, 그중에 ‘내 것을 다 내놓게 만드는 사람’이 섞여 들어." : sanggwan >= 2 ? "말로 너를 흔드는 사람. 달콤한 말과 정확한 말을 구분해야 해." : "주변의 시선 때문에 네 선택을 흔드는 사람."}`,
       `그 사람의 신호는 이래. ${["연락이 뜸하다가 결정적인 순간에만 온다", "너의 취향을 다 알아주지만 자기 취향은 안 보여 준다", "너를 칭찬하다가 한 번씩 급소를 찌른다", "만나면 뜨거운데 헤어지면 사라진다"][c.dayBranch % 4]}. 몸은 반응하는데 만나고 나면 이상하게 허무하지? 그게 신호야.`,
-      `지금 곁에 있는지 확인하는 법. ${crossYear.year}년까지 그 사람과의 사이에 ${crossYear.rel.length ? crossYear.rel.map(r => r.r.join("·")).join(", ") : "조용한 변화"}가 와. ${c.strength === "신약" ? "네가 약한 사주라 그 사람의 속도에 맞추다 보면 네가 먼저 사라져. 한 번은 거절해 봐. 그때 관계가 진짜인지 보여." : "네가 강한 사주라 그 사람을 버티는 힘은 있어. 문제는 버티면서 네가 조금씩 닳는다는 거야."}`
+      `지금 곁에 있는지 확인하는 법. ${crossYear.year}년까지 그 사람과의 사이에 ${crossYear.rel.length ? (() => { const q=[...new Set(crossYear.rel.map(r => r.r.join("·")))].join(", "); return q + josaI(q); })() : "조용한 변화가"} 와. ${c.strength === "신약" ? "네가 약한 사주라 그 사람의 속도에 맞추다 보면 네가 먼저 사라져. 한 번은 거절해 봐. 그때 관계가 진짜인지 보여." : "네가 강한 사주라 그 사람을 버티는 힘은 있어. 문제는 버티면서 네가 조금씩 닳는다는 거야."}`
     ],
     `위험한 인연은 뜨거운 사람이 아니라, 만나고 나서 네가 작아지는 사람이야.`,
     [["위험 자리", gwan >= 3 ? "관성 과다" : sanggwan >= 2 ? "상관의 말" : "비겁의 경쟁"], ["신호", "만나고 나서 허무"], ["확인", `${crossYear.year}년 변화`], ["처방", c.strength === "신약" ? "한 번 거절" : "닳지 않기"]]);
@@ -3284,12 +3285,12 @@ function buildNightChapters(D) {
   /* 13 */
   push("發火", "發火", 13, "불붙는 조건 — 네 몸이 흥분되는 시간·장소·분위기",
     [
-      `시간부터. ${c.hourBranch != null ? `네 시지가 ${N_BRANCH[c.hourBranch].kr} — ${N_BRANCH[c.hourBranch].season}의 결이야. ${["밤 11시 이후", "해 질 무렵", "한낮", "새벽"][c.hourBranch % 4]}에 온도가 올라가.` : "태어난 시간을 몰라서 시지는 비어 있어. 대신 일지의 계절을 봐 — " + db.season + "에 몸이 풀려."} 그 시간대에 만나면 같은 사람도 다르게 느껴져.`,
+      `시간부터. ${c.hourBranch != null ? `네 시지가 ${N_BRANCH[c.hourBranch].kr} — ${N_BRANCH[c.hourBranch].season}의 결이야. ${["밤 11시 이후", "해 질 무렵", "한낮", "새벽"][c.hourBranch % 4]}에 온도가 올라가.` : "시지를 몰라도 일지가 시간을 대신해 — 해 질 무렵, 빛이 낮아질 때 네 몸이 먼저 풀려."} 그 시간대에 만나면 같은 사람도 다르게 느껴져.`,
       `장소는 ${db.off} — ${db.taste} 쪽. ${water >= 3 ? "물소리, 낮은 조명, 닫힌 문." : fire >= 2 ? "밝은 불빛, 뜨거운 공기, 사람이 적은 자리." : "정돈된 방, 좋은 향, 조용한 음악."} 지저분한 곳에서는 네 몸이 먼저 닫혀.`,
       `분위기는 ‘설명이 없는 시간’이야. 네 사주는 말로 다 정리되면 흥이 식어. 어디로 가는지 모르는 채로 걸어가는 시간, 다음을 말하지 않는 침묵 — 그 여백에서 네 불이 붙어.`
     ],
     `시간 ${c.hourBranch != null ? ["밤 11시 이후", "해 질 무렵", "한낮", "새벽"][c.hourBranch % 4] : db.season} · 장소 ${db.off} · 분위기 ‘설명 없는 침묵’`,
-    [["시간", c.hourBranch != null ? N_BRANCH[c.hourBranch].kr + "시" : "모름"], ["장소", db.off], ["향", db.taste], ["금기", "지저분한 곳"]]);
+    [["시간", c.hourBranch != null ? N_BRANCH[c.hourBranch].kr + "시" : "해 질 무렵"], ["장소", db.off], ["향", db.taste], ["금기", "지저분한 곳"]]);
 
   /* 14 */
   push("發火", "發火", 14, "홀리는 밤의 설계 — 첫 터치부터 잊을 수 없는 마무리까지",
@@ -3304,7 +3305,7 @@ function buildNightChapters(D) {
   /* 15 */
   push("秘方", "秘方", 15, "선을 넘는 해 — 참던 네가 기어이 무너지는 그 연도",
     [
-      `네가 선을 넘는 해는 <b>${crossYear.year}년(${crossYear.kr})</b>이야. ${crossYear.rel.length ? crossYear.rel.map(r => `${r.label}의 ${r.r.join("·")}`).join(", ") + " —" : "원국의 조용한 균형이 흔들리면서 —"} 그때까지 참아 온 게 한 번에 터져.`,
+      `네가 선을 넘는 해는 <b>${crossYear.year}년(${crossYear.kr})</b>이야. ${crossYear.rel.length ? [...new Set(crossYear.rel.map(r => `${r.label}의 ${[...new Set(r.r)].join("·")}`))].join(", ") + " —" : "원국의 조용한 균형이 흔들리면서 —"} 그때까지 참아 온 게 한 번에 터져.`,
       `그해에 일어나는 일은 대개 이래. ${["오래 알고 지낸 사람과의 사이가 갑자기 달라진다", "새로 만난 사람에게 설명할 수 없는 끌림을 느낀다", "지금 관계에서 처음으로 ‘아니다’라고 말한다", "혼자만의 시간이 갑자기 필요해진다"][c.dayStem % 4]}. 이건 사고가 아니라 네 사주가 오래 예약해 둔 문이야.`,
       `${bloomYears[0].year}년부터 몸이 먼저 알아. 잠이 달라지고, 취향이 달라지고, 좋아하던 게 시시해져. 그 신호를 무시하면 ${crossYear.year}년에 더 세게 와. 미리 알면 골라서 넘을 수 있어.`
     ],
@@ -3316,7 +3317,7 @@ function buildNightChapters(D) {
     [
       `처방은 세 가지야. 첫째, <b>방향</b>. ${rxDir}`,
       `둘째, <b>시기</b>. ${rxWhen} — 그 전까지는 준비야. 몸을 만들고, 취향을 정리하고, 무엇을 원하는지 말로 연습해 둬. 셋째, <b>사람</b>. ${rxWho}. 이 셋이 맞으면 네 색기는 사고가 아니라 힘이 돼.`,
-      `마지막으로. 네 사주는 ${lackEl}이 비어 있어. 그 빈자리를 사람으로 채우려 하면 계속 허해. ${lackEl}을 생활에 먼저 넣어 — ${c.lacking.length ? "그 오행의 색, 소리, 공간" : "지금 부족한 결"}. 그러면 사람은 채우는 대상이 아니라 함께하는 대상이 돼.`
+      `마지막으로. 네 사주는 ${lackEl}${josaI(lackEl)} 비어 있어. 그 빈자리를 사람으로 채우려 하면 계속 허해. ${lackEl}${josaEul(lackEl)} 생활에 먼저 넣어 — ${c.lacking.length ? "그 오행의 색, 소리, 공간" : "지금 부족한 결"}. 그러면 사람은 채우는 대상이 아니라 함께하는 대상이 돼.`
     ],
     `방향 · 시기 · 사람. 셋이 맞으면 색기는 무기가 돼.`,
     [["방향", rxDir.slice(0, 18) + "…"], ["시기", rxWhen], ["사람", rxWho.split("—")[0].trim()], ["빈자리", lackEl]]);
@@ -3331,6 +3332,25 @@ function netStrengthWord(c) {
 /* =====================================================================
    결(GYEOL) · 29금 사주 — 화면과 흐름
    ===================================================================== */
+
+/* 엔진 문장(해요체)을 29금 리포트의 해체로 옮긴다 */
+function toNight(t) {
+  let x = String(t == null ? "" : t);
+  const rules = [
+    [/이에요/g, "이야"], [/예요/g, "야"], [/거예요/g, "거야"], [/거에요/g, "거야"],
+    [/줄게요/g, "줄게"], [/ㄹ게요/g, "ㄹ게"], [/게요/g, "게"],
+    [/시겠어요/g, "시겠어"], [/하겠어요/g, "하겠어"],
+    [/세요/g, "해"], [/네요/g, "네"], [/군요/g, "군"], [/래요/g, "래"],
+    [/나요/g, "나"], [/가요/g, "가"], [/봐요/g, "봐"], [/와요/g, "와"],
+    [/어때요/g, "어때"], [/뭐예요/g, "뭐야"],
+    [/([가-힣])아요/g, "$1아"], [/([가-힣])어요/g, "$1어"], [/([가-힣])여요/g, "$1여"],
+    [/죠/g, "지"], [/니다/g, "다"], [/습니다/g, "다"],
+    [/([가-힣])요(?=[.!?\s]|$)/g, "$1"]
+  ];
+  for (const [re, to] of rules) x = x.replace(re, to);
+  return x;
+}
+
 const S = { mode: "personal", step: 0, person: {}, ans: {}, chart: null, night: null, cm: null, zw: null, aiHTML: "" };
 const ADULT_YEAR = 2007; // 2026년 기준 만 19세
 const $ = id => document.getElementById(id);
@@ -3653,7 +3673,7 @@ function renderResult() {
       <p class="line1">낮엔 그렇게 얌전한 척,</p>
       <p class="line2">밤엔 <em>아주 딴판</em>이더라</p>
       <div class="res-name"><span class="who">${esc(N.name)}</span><span class="meta">${c.input.year}.${String(c.input.month).padStart(2, "0")}.${String(c.input.day).padStart(2, "0")} · ${c.input.unknownTime ? "시간 모름" : "태어난 시각 반영"} · ${N.iljuKr}</span></div>
-      <div class="pillars-mini">${c.pillars.map((p, i) => `<div class="${p.key === "day" ? "me" : ""}"><span class="lbl">${["시", "일", "월", "년"][i]}</span><span class="gz">${p.stem != null ? STEMS[p.stem] + BRANCHES[p.branch] : "??"}</span><span class="up">${p.stem != null ? STEMS_KR[p.stem] + BRANCHES_KR[p.branch] : "모름"}</span></div>`).join("")}</div>
+      <div class="pillars-mini">${c.pillars.map((p, i) => `<div class="${p.key === "day" ? "me" : ""}"><span class="lbl">${["시", "일", "월", "년"][i]}</span><span class="gz">${p.stem != null ? STEMS[p.stem] + BRANCHES[p.branch] : "—"}</span><span class="up">${p.stem != null ? STEMS_KR[p.stem] + BRANCHES_KR[p.branch] : "시간 모름"}</span></div>`).join("")}</div>
     </div>
   </div>`);
   /* 2. 말풍선 */
@@ -3736,7 +3756,7 @@ function renderResult() {
     <div class="kicker">動 · 네 밤이 이렇게 흔들려</div>
     <h2 class="sec-title">그날이 오면<br>네 몸이 먼저 알아</h2>
     <p class="body">${N.bloomYears[0].year}년 ${N.bloomYears[0].kr}이 들어오면 ${N.bloomYears[0].god}의 기운이 네 사주를 건드려. 그때부터 잠이 얕아지고, 익숙한 게 시시해지고, 누군가의 목소리가 유난히 신경 쓰여. 이건 사고가 아니라 예약된 변화야.</p>
-    <p class="body">${N.crossYear.year}년 ${N.crossYear.kr}에는 그 변화가 결정이 돼. ${N.crossYear.rel.length ? N.crossYear.rel.map(r => `${r.label}의 ${r.r.join("·")}`).join(", ") + "가 겹치면서" : "원국의 균형이 흔들리면서"} 참아 온 것이 한 번에 올라와. 미리 알면 넘을 문을 고를 수 있어 — 이게 이 리포트를 읽는 이유야.</p>
+    <p class="body">${N.crossYear.year}년 ${N.crossYear.kr}에는 그 변화가 결정이 돼. ${N.crossYear.rel.length ? [...new Set(N.crossYear.rel.map(r => `${r.label}의 ${[...new Set(r.r)].join("·")}`))].join(", ") + " — 그 겹침이" : "원국의 균형이 흔들리면서"} 참아 온 것을 한 번에 올려. 미리 알면 넘을 문을 고를 수 있어 — 이게 이 리포트를 읽는 이유야.</p>
   </div>`);
   /* 10. 신살 */
   parts.push(`<div class="sec rv">
@@ -4083,13 +4103,13 @@ function renderCompatPage() {
     <div class="sec rv">
       <div class="kicker">相 · 두 사람의 결</div>
       <h2 class="sec-title">${R.nameA}와 ${R.nameB}의 사주가<br>서로에게 하는 말</h2>
-      ${bond.map(s => `<div class="cm-section"><div class="k">${s.kicker}</div><h3>${s.title}</h3>${s.paras.map(p => `<p class="body">${p}</p>`).join("")}</div>`).join("")}
+      ${bond.map(s => `<div class="cm-section"><div class="k">${s.kicker}</div><h3>${toNight(s.title)}</h3>${s.paras.map(p => `<p class="body">${toNight(p)}</p>`).join("")}</div>`).join("")}
     </div>
     <div class="sec rv">
       <div class="kicker">屬 · 속궁합</div>
       <h2 class="sec-title">밤의 온도차</h2>
       <div class="cm-intimacy">
-        ${intim.map(s => `<div style="margin-bottom:18px"><div class="k">${s.kicker}</div><h3 style="font-family:var(--serif);font-size:17px;margin:4px 0 8px">${s.title}</h3>${s.paras.map(p => `<p class="body">${p}</p>`).join("")}</div>`).join("")}
+        ${intim.map(s => `<div style="margin-bottom:18px"><div class="k">${s.kicker}</div><h3 style="font-family:var(--serif);font-size:17px;margin:4px 0 8px">${toNight(s.title)}</h3>${s.paras.map(p => `<p class="body">${toNight(p)}</p>`).join("")}</div>`).join("")}
       </div>
       <p class="body small dim">속궁합은 기술이 아니라 리듬이야. 서로의 속도를 아는 것이 먼저고, 그다음이 몸이야.</p>
     </div>
@@ -4146,7 +4166,7 @@ function renderZwPage() {
       <p class="body small dim" style="margin-top:10px">금테 = 명궁, 점선 = 신궁. 별 옆 금빛 표시는 화(化)의 자리야.</p>
     </div>
     <div class="sec rv">
-      ${rep.map(s => `<div class="cm-section"><div class="k">${s.kicker}</div><h3>${s.title}</h3>${s.lead ? `<p class="body" style="color:#E6B87D">${s.lead}</p>` : ""}${s.paras.map(p => `<p class="body">${p}</p>`).join("")}</div>`).join("")}
+      ${rep.map(s => `<div class="cm-section"><div class="k">${s.kicker}</div><h3>${toNight(s.title)}</h3>${s.lead ? `<p class="body" style="color:#E6B87D">${toNight(s.lead)}</p>` : ""}${s.paras.map(p => `<p class="body">${toNight(p)}</p>`).join("")}</div>`).join("")}
     </div>
     <div class="sec rv">
       <div style="display:flex;gap:8px"><button class="btn" onclick="startInput('ziwei')">다시 보기</button><button class="btn btn-ghost" onclick="startInput('personal')">29금 사주로</button></div>
