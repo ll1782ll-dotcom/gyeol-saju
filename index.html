@@ -3844,7 +3844,7 @@ function renderResult() {
   $("stickyText").textContent = "내 밤의 카드 저장하기";
   $("stickyCta").onclick = () => { $("cardSec").scrollIntoView({ behavior: "smooth" }); };
   const cta = $("stickyCta");
-  setTimeout(() => cta.classList.add("show"), 600);
+  setTimeout(() => { if (window.scrollY > 240) cta.classList.add("show"); }, 600);
   window.onscroll = () => {
     if (window.scrollY < 240) cta.classList.remove("show"); else cta.classList.add("show");
   };
@@ -3909,65 +3909,64 @@ function drawNightCard(c, N) {
   const W = 1080, H = 1350;
   g.clearRect(0, 0, W, H);
   const bg = g.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#170A0E"); bg.addColorStop(.55, "#0D080A"); bg.addColorStop(1, "#1B0A10");
+  bg.addColorStop(0, "#1A0A0F"); bg.addColorStop(.55, "#0D080A"); bg.addColorStop(1, "#1B0A10");
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  const glow = g.createRadialGradient(W / 2, 120, 20, W / 2, 120, 760);
-  glow.addColorStop(0, "rgba(200,40,56,.42)"); glow.addColorStop(1, "rgba(200,40,56,0)");
-  g.fillStyle = glow; g.fillRect(0, 0, W, 700);
+  const glow = g.createRadialGradient(W / 2, 150, 20, W / 2, 150, 780);
+  glow.addColorStop(0, "rgba(200,40,56,.45)"); glow.addColorStop(1, "rgba(200,40,56,0)");
+  g.fillStyle = glow; g.fillRect(0, 0, W, 760);
   /* frame */
-  g.strokeStyle = "rgba(230,184,125,.55)"; g.lineWidth = 2;
-  g.strokeRect(54, 54, W - 108, H - 108);
-  g.strokeStyle = "rgba(230,184,125,.2)"; g.strokeRect(68, 68, W - 136, H - 136);
+  g.strokeStyle = "rgba(230,184,125,.55)"; g.lineWidth = 2; g.strokeRect(54, 54, W - 108, H - 108);
+  g.strokeStyle = "rgba(230,184,125,.18)"; g.strokeRect(68, 68, W - 136, H - 136);
   const serif = '"Noto Serif KR","Nanum Myeongjo",serif';
   const sans = 'Pretendard,"Noto Sans KR",sans-serif';
   g.textAlign = "center";
-  g.fillStyle = "#E6B87D"; g.font = `500 24px ${sans}`;
-  g.fillText("結  ·  2 9 禁  四 柱", W / 2, 150);
-  g.fillStyle = "rgba(245,240,230,.62)"; g.font = `400 20px ${sans}`;
-  g.fillText("밤의 명리", W / 2, 190);
-  g.fillStyle = "#FBF7EA"; g.font = `700 62px ${serif}`;
-  g.fillText(N.name, W / 2, 285);
+  g.fillStyle = "#E6B87D"; g.font = `500 22px ${sans}`;
+  g.fillText("結  ·  2 9 禁  四 柱", W / 2, 148);
+  g.fillStyle = "rgba(245,240,230,.55)"; g.font = `400 20px ${sans}`;
+  g.fillText("밤의 명리", W / 2, 186);
+  g.fillStyle = "#FBF7EA"; g.font = `700 66px ${serif}`;
+  g.fillText(N.name, W / 2, 296);
   g.fillStyle = "#E6B87D"; g.font = `700 34px ${serif}`;
-  g.fillText(`${N.iljuKr}(${N.ilju}) 일주`, W / 2, 344);
-  g.fillStyle = "rgba(245,240,230,.55)"; g.font = `400 22px ${sans}`;
-  g.fillText(`${N.dm.kr} 일간 · ${N.type.t}`, W / 2, 388);
+  g.fillText(`${N.iljuKr}(${N.ilju}) 일주`, W / 2, 352);
+  g.fillStyle = "rgba(245,240,230,.6)"; g.font = `400 22px ${sans}`;
+  g.fillText(`${N.dm.kr} 일간 · ${N.type.t}`, W / 2, 396);
   /* pillars */
-  const px = 120, py = 440, pw = 210, ph = 250, gap = 20;
+  const px = 120, py = 448, pw = 210, ph = 252, gap = 20;
   c.pillars.forEach((p, i) => {
     const x = px + i * (pw + gap);
-    g.strokeStyle = p.key === "day" ? "rgba(230,184,125,.75)" : "rgba(255,255,255,.12)";
-    g.fillStyle = p.key === "day" ? "rgba(122,31,31,.35)" : "rgba(255,255,255,.03)";
+    g.strokeStyle = p.key === "day" ? "rgba(230,184,125,.8)" : "rgba(255,255,255,.12)";
+    g.fillStyle = p.key === "day" ? "rgba(122,31,31,.4)" : "rgba(255,255,255,.03)";
     g.lineWidth = 2; g.beginPath(); g.rect(x, py, pw, ph); g.fill(); g.stroke();
     g.fillStyle = "rgba(245,240,230,.45)"; g.font = `400 18px ${sans}`;
-    g.fillText(["時", "日", "月", "年"][i], x + pw / 2, py + 32);
+    g.fillText(["時", "日", "月", "年"][i], x + pw / 2, py + 34);
     g.fillStyle = p.key === "day" ? "#FBF7EA" : "#F5F0E6";
-    g.font = `700 70px ${serif}`;
-    g.fillText(p.stem != null ? STEMS[p.stem] : "?", x + pw / 2, py + 128);
-    g.fillText(p.branch != null ? BRANCHES[p.branch] : "?", x + pw / 2, py + 205);
+    g.font = `700 68px ${serif}`;
+    g.fillText(p.stem != null ? STEMS[p.stem] : "—", x + pw / 2, py + 130);
+    g.fillText(p.branch != null ? BRANCHES[p.branch] : "—", x + pw / 2, py + 208);
     g.fillStyle = "#E6B87D"; g.font = `400 22px ${serif}`;
-    g.fillText(p.stem != null ? STEMS_KR[p.stem] + BRANCHES_KR[p.branch] : "모름", x + pw / 2, py + 238);
+    g.fillText(p.stem != null ? STEMS_KR[p.stem] + BRANCHES_KR[p.branch] : "시간 모름", x + pw / 2, py + 240);
   });
-  /* score */
-  g.fillStyle = "rgba(224,36,58,.12)"; g.beginPath(); g.arc(W / 2, 810, 82, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "rgba(224,36,58,.5)"; g.lineWidth = 2; g.stroke();
-  g.fillStyle = "#E6B87D"; g.font = `400 18px ${sans}`; g.fillText("색기 지수", W / 2, 782);
-  g.fillStyle = "#FBF7EA"; g.font = `700 46px ${serif}`; g.fillText(`상위 ${N.score.topNow}%`, W / 2, 832);
-  /* keywords */
-  const kw = [N.type.tag, `${N.lead} : ${N.sub}`, `${N.crossYear.year}년의 문`];
-  g.font = `400 24px ${sans}`;
-  kw.forEach((k, i) => {
-    const x = W / 2 + (i - 1) * 300;
-    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.roundRect ? g.roundRect(x - 140, 905, 280, 48, 24) : g.rect(x - 140, 905, 280, 48); g.fill();
-    g.fillStyle = "rgba(245,240,230,.8)"; g.fillText(k, x, 936);
-  });
-  /* one line */
-  g.fillStyle = "#F5F0E6"; g.font = `700 30px ${serif}`;
-  wrapText(g, N.chapters[0].key, W / 2, 1040, W - 280, 44);
+  /* score ring */
+  const cx = W / 2, cy = 812;
+  g.fillStyle = "rgba(224,36,58,.14)"; g.beginPath(); g.arc(cx, cy, 84, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "rgba(224,36,58,.55)"; g.lineWidth = 2; g.stroke();
+  g.fillStyle = "#E6B87D"; g.font = `400 18px ${sans}`; g.fillText("색기 지수", cx, cy - 30);
+  g.fillStyle = "#FBF7EA"; g.font = `700 44px ${serif}`; g.fillText(`상위 ${N.score.topNow}%`, cx, cy + 26);
+  /* lines */
+  g.font = `400 26px ${sans}`;
+  g.fillStyle = "rgba(245,240,230,.78)";
+  g.fillText(`리드 ${N.lead}  ·  서브 ${N.sub}`, cx, 962);
+  g.fillStyle = "#C82838";
+  g.font = `400 26px ${sans}`;
+  g.fillText(`${N.crossYear.year}년의 문  ·  ${N.bloomYears[0].year}년의 개화`, cx, 1002);
+  /* key line */
+  g.fillStyle = "#F5F0E6"; g.font = `700 32px ${serif}`;
+  wrapText(g, N.chapters[0].key, cx, 1092, W - 260, 46);
   /* footer */
-  g.fillStyle = "rgba(230,184,125,.8)"; g.font = `400 18px ${sans}`;
-  g.fillText("만 19세 이상 · 결(GYEOL) 29금 사주", W / 2, H - 96);
-  g.fillStyle = "rgba(245,240,230,.35)"; g.font = `400 16px ${sans}`;
-  g.fillText("ll1782ll-dotcom.github.io/gyeol-saju", W / 2, H - 66);
+  g.fillStyle = "rgba(230,184,125,.75)"; g.font = `400 18px ${sans}`;
+  g.fillText("만 19세 이상 · 결(GYEOL) 29금 사주", W / 2, H - 92);
+  g.fillStyle = "rgba(245,240,230,.32)"; g.font = `400 16px ${sans}`;
+  g.fillText("ll1782ll-dotcom.github.io/gyeol-saju", W / 2, H - 62);
 }
 function wrapText(g, text, x, y, maxW, lh) {
   const words = String(text).split(" ");
