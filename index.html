@@ -98,6 +98,9 @@ a{color:var(--gold)}
 .intro-sub{margin:0; color:var(--muted); font-size:13.5px; line-height:1.7}
 .intro-actions{display:flex; flex-direction:column; gap:10px; margin-top:8px}
 .intro-rule{height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent); margin:2px 0 6px}
+.intro-modes{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:2px}
+.intro-modes button{background:none;border:0;color:var(--gold);font-size:12.5px;letter-spacing:.04em;padding:6px 4px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:.85}
+.intro-modes span{color:rgba(230,184,125,.4);font-size:11px}
 .age-note{font-size:11px; color:var(--muted-2); letter-spacing:.02em}
 .thread{position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.55}
 
@@ -389,6 +392,7 @@ p.body .hl{color:var(--red-soft)}
       <div class="intro-actions">
         <button class="btn btn-primary" onclick="startIntro()">장막 걷고 들어가기</button>
         <button class="btn btn-ghost" onclick="startInput('personal')">바로 사주 보기</button>
+        <div class="intro-modes"><button onclick="startInput('compat')">궁합 · 속궁합</button><span>·</span><button onclick="startInput('ziwei')">자미두수</button></div>
       </div>
       <p class="age-note">만 19세 이상 성인 전용 · 어떤 문장도 단정이 아니라 사주가 읽힌 결입니다</p>
     </div>
@@ -3336,10 +3340,11 @@ function toNight(t) {
     [/시겠어요/g, "시겠어"], [/하겠어요/g, "하겠어"],
     [/세요/g, "해"], [/네요/g, "네"], [/군요/g, "군"], [/래요/g, "래"],
     [/나요/g, "나"], [/가요/g, "가"], [/봐요/g, "봐"], [/와요/g, "와"],
+    [/돼요/g, "돼"], [/뤄요/g, "뤄"], [/해요/g, "해"], [/애요/g, "애"], [/커요/g, "커"], [/터요/g, "터"], [/써요/g, "써"], [/겨요/g, "겨"], [/서요/g, "서"], [/져요/g, "져"], [/셔요/g, "셔"], [/춰요/g, "춰"], [/꿔요/g, "꿔"], [/워요/g, "워"], [/퍼요/g, "퍼"], [/혀요/g, "혀"],
+    [/줘요/g, "줘"], [/라요/g, "라"], [/러요/g, "러"], [/려요/g, "려"], [/켜요/g, "켜"], [/펴요/g, "펴"], [/쳐요/g, "쳐"], [/대요/g, "대"],
     [/어때요/g, "어때"], [/뭐예요/g, "뭐야"],
     [/([가-힣])아요/g, "$1아"], [/([가-힣])어요/g, "$1어"], [/([가-힣])여요/g, "$1여"],
-    [/죠/g, "지"], [/니다/g, "다"], [/습니다/g, "다"],
-    [/([가-힣])요(?=[.!?\s]|$)/g, "$1"]
+    [/죠/g, "지"], [/니다/g, "다"], [/습니다/g, "다"]
   ];
   for (const [re, to] of rules) x = x.replace(re, to);
   return x;
@@ -3442,7 +3447,7 @@ function renderStep() {
           <button class="${p.isLunar ? "on" : ""}" onclick="setCal(true)">음력</button>
         </div>
         <div class="field-row">
-          <select class="field" id="fYear" onchange="refreshDays()">${yearOptions().replace(`value="${p.year}"`, `value="${p.year}" selected`)}</select>
+          <select class="field" id="fYear" onchange="refreshDays()">${yearOptions().replace(`value="${p.year || 1990}"`, `value="${p.year || 1990}" selected`)}</select>
           <select class="field" id="fMonth" onchange="refreshDays()">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${p.month === i + 1 ? "selected" : ""}>${i + 1}월</option>`).join("")}</select>
           <select class="field" id="fDay">${dayOptions(p.day)}</select>
         </div>
