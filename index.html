@@ -4091,8 +4091,8 @@ function renderCompatPage() {
       <div class="kicker">合 · 궁합 점수</div>
       <div class="cm-score">
         <div class="n">${R.score}<small>점</small></div>
-        <div class="band">${band.t}</div>
-        <div class="sub">${band.s}</div>
+        <div class="band">${toNight(band.t)}</div>
+        <div class="sub">${toNight(band.s)}</div>
       </div>
       <p class="body small dim" style="margin-top:12px">근거 · ${R.basis.join(" / ")}</p>
     </div>
