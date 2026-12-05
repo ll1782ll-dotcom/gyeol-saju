@@ -3752,7 +3752,7 @@ function renderResult() {
   parts.push(`<div class="sec rv">
     <div class="kicker">動 · 네 밤이 이렇게 흔들려</div>
     <h2 class="sec-title">그날이 오면<br>네 몸이 먼저 알아</h2>
-    <p class="body">${N.bloomYears[0].year}년 ${N.bloomYears[0].kr}이 들어오면 ${N.bloomYears[0].god}의 기운이 네 사주를 건드려. 그때부터 잠이 얕아지고, 익숙한 게 시시해지고, 누군가의 목소리가 유난히 신경 쓰여. 이건 사고가 아니라 예약된 변화야.</p>
+    <p class="body">${N.bloomYears[0].year}년 ${N.bloomYears[0].kr}${josaI(N.bloomYears[0].kr)} 들어오면 ${N.bloomYears[0].god}의 기운이 네 사주를 건드려. 그때부터 잠이 얕아지고, 익숙한 게 시시해지고, 누군가의 목소리가 유난히 신경 쓰여. 이건 사고가 아니라 예약된 변화야.</p>
     <p class="body">${N.crossYear.year}년 ${N.crossYear.kr}에는 그 변화가 결정이 돼. ${N.crossYear.rel.length ? [...new Set(N.crossYear.rel.map(r => `${r.label}의 ${[...new Set(r.r)].join("·")}`))].join(", ") + " — 그 겹침이" : "원국의 균형이 흔들리면서"} 참아 온 것을 한 번에 올려. 미리 알면 넘을 문을 고를 수 있어 — 이게 이 리포트를 읽는 이유야.</p>
   </div>`);
   /* 10. 신살 */
@@ -3960,8 +3960,8 @@ function drawNightCard(c, N) {
   g.font = `400 26px ${sans}`;
   g.fillText(`${N.crossYear.year}년의 문  ·  ${N.bloomYears[1].year}년의 개화`, cx, 1002);
   /* key line */
-  g.fillStyle = "#F5F0E6"; g.font = `700 32px ${serif}`;
-  wrapText(g, N.chapters[0].key, cx, 1092, W - 260, 46);
+  g.fillStyle = "#F5F0E6"; g.font = `700 36px ${serif}`;
+  wrapText(g, N.type.night + ".", cx, 1096, W - 300, 52);
   /* footer */
   g.fillStyle = "rgba(230,184,125,.75)"; g.font = `400 18px ${sans}`;
   g.fillText("만 19세 이상 · 결(GYEOL) 29금 사주", W / 2, H - 92);
