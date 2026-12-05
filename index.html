@@ -372,6 +372,130 @@ p.body .hl{color:var(--red-soft)}
   .rv{opacity:1; transform:none}
 }
 
+/* =====================================================================
+   再會 자미두수 — 재회 (rb-*)
+   ===================================================================== */
+.rb-top{display:flex;align-items:center;justify-content:space-between;padding:4px 22px 20px}
+.rb-back{background:none;border:0;color:var(--muted);font-size:12.5px;letter-spacing:.06em;cursor:pointer;padding:4px 0}
+.rb-prog{font-family:var(--serif);font-size:12px;letter-spacing:.22em;color:rgba(230,184,125,.72)}
+.rb-choice2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rb-sijin{display:flex;flex-direction:column;gap:4px;max-height:none}
+.rb-sijin .opt-card{padding:12px 14px;margin-bottom:2px}
+.rb-sijin .opt-card b{font-size:13.5px}
+.rb-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 8px}
+.rb-days button{padding:9px 0;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:2px;color:var(--muted);font-size:11.5px;cursor:pointer}
+.rb-days button.on{background:rgba(122,31,31,.55);border-color:rgba(230,184,125,.6);color:#fff}
+.rb-ta{min-height:104px;resize:vertical;line-height:1.7;font-size:15.5px}
+.rb-domains{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.rb-domains button{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:2px;color:var(--muted);font-size:11.5px;padding:7px 10px;cursor:pointer}
+
+/* 로딩 */
+.rb-loading{min-height:72dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 22px;text-align:center}
+.rb-load-h{font-family:var(--serif);font-size:24px;margin:0;color:var(--paper)}
+.rb-load-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:330px}
+.rb-lc{border:1px solid rgba(230,184,125,.22);padding:10px 2px;font-size:9px;color:var(--muted-2);letter-spacing:-.02em;animation:rbPulse 1.2s ease-in-out infinite}
+.rb-lc:nth-child(3n){animation-delay:.2s}
+.rb-lc:nth-child(3n+1){animation-delay:.4s}
+.rb-lc:nth-child(3n+2){animation-delay:.6s}
+@keyframes rbPulse{0%,100%{border-color:rgba(230,184,125,.16);color:rgba(245,240,230,.28)}50%{border-color:rgba(200,40,56,.7);color:rgba(245,240,230,.8)}}
+.rb-load-sub{font-size:12px;color:var(--muted);letter-spacing:.1em}
+
+/* 히어로 */
+.rb-duo{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:18px}
+.rb-duo .p{border:1px solid var(--line-soft);background:rgba(13,8,10,.45);backdrop-filter:blur(2px);padding:10px;text-align:center}
+.rb-duo .p b{display:block;font-family:var(--serif);font-size:14.5px;color:var(--cream)}
+.rb-duo .p span{font-size:9.5px;color:var(--muted-2);line-height:1.5;display:block;margin-top:2px}
+.rb-duo .x{color:var(--red-soft);font-family:var(--serif);font-size:13px}
+
+/* 명반 */
+.rb-chart{margin-top:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(58,14,22,.28),rgba(13,8,10,.5));padding:12px 10px 10px}
+.rb-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;padding:0 2px}
+.rb-chart-head b{font-family:var(--serif);font-size:13.5px;color:var(--gold);letter-spacing:.02em}
+.rb-chart-head span{font-size:9.5px;color:var(--muted-2)}
+.rb-chart .zw-board{margin-top:0}
+.rb-chart .zw-cell.key{background:rgba(230,184,125,.05)}
+.rb-chart .zw-cell.love{border-color:rgba(224,36,58,.5);background:rgba(122,31,31,.28)}
+.rb-chart .zw-cell .st.mn{opacity:.55;font-size:9px}
+.rb-chart .zw-cell .st.empty{color:var(--muted-2);opacity:.5}
+.rb-chart .zw-cell .pal.br{position:absolute;right:4px;bottom:3px;font-size:8px;opacity:.5}
+
+/* 궁 카드 */
+.rb-pcs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.rb-pc{border:1px solid var(--line-soft);border-left:2px solid rgba(230,184,125,.45);padding:13px 14px;background:linear-gradient(90deg,rgba(58,14,22,.35),rgba(255,255,255,.015))}
+.rb-pc-t{font-size:9.5px;letter-spacing:.2em;color:var(--gold);opacity:.8}
+.rb-pc-s{font-family:var(--serif);font-size:15px;color:var(--paper);margin:3px 0 6px}
+.rb-pc-b{font-size:13px;line-height:1.85;color:rgba(245,240,230,.82);margin:0}
+
+/* 겹친 자리 */
+.rb-hits{list-style:none;padding:0;margin:10px 0 0}
+.rb-hits li{position:relative;padding:11px 0 11px 14px;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.85;color:rgba(245,240,230,.84)}
+.rb-hits li::before{content:"✦";position:absolute;left:0;top:12px;color:var(--gold);font-size:8px;opacity:.8}
+.rb-hits b{color:var(--gold);font-weight:600;margin-right:2px}
+.rb-hits em{font-style:normal;color:var(--red-soft)}
+.rb-hit-note{margin-top:18px;padding:14px;border:1px dashed rgba(230,184,125,.28);background:rgba(255,255,255,.02)}
+.rb-hit-note .k{font-size:9.5px;letter-spacing:.2em;color:var(--gold);opacity:.8;margin-bottom:4px}
+.rb-hit-note p{font-size:13px;line-height:1.8;margin:0;color:rgba(245,240,230,.82)}
+
+/* 숫자 */
+.rb-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.rb-num{border:1px solid var(--line);padding:16px 12px;text-align:center;background:radial-gradient(120% 100% at 50% 0%,rgba(200,40,56,.16),rgba(20,6,9,.5))}
+.rb-num span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.rb-num b{display:block;font-family:var(--serif);font-size:38px;line-height:1.1;color:#fff;margin-top:6px}
+.rb-num b i{font-style:normal;font-size:14px;color:var(--gold);margin-left:1px}
+.rb-num em{display:block;font-style:normal;font-size:10px;color:var(--muted-2);margin-top:4px}
+.rb-num.wide{grid-column:1 / -1;background:radial-gradient(120% 100% at 50% 0%,rgba(230,184,125,.14),rgba(20,6,9,.5))}
+.rb-num b.dt{font-size:26px;letter-spacing:.01em}
+.rb-rise{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:14px 16px;border:1px solid rgba(230,184,125,.35);background:rgba(58,14,22,.4)}
+.rb-rise span{font-size:10.5px;color:var(--muted)}
+.rb-rise b{font-family:var(--serif);font-size:20px;color:var(--gold)}
+.rb-rise em{font-style:normal;font-size:11px;color:var(--muted-2)}
+
+/* 4주 */
+.rb-weeks{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.rb-week{border:1px solid var(--line-soft);padding:12px 14px;background:rgba(255,255,255,.02)}
+.rb-wk-h{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.rb-wk-h b{font-family:var(--serif);font-size:13px;color:var(--gold)}
+.rb-wk-h span{font-size:10px;color:var(--muted-2)}
+.rb-wk-h em{font-style:normal;font-size:11px;color:var(--red-soft);margin-left:auto}
+.rb-week p{margin:0;font-size:12.5px;line-height:1.8;color:rgba(245,240,230,.8)}
+
+/* 방해별 */
+.rb-block{margin-top:14px;border:1px solid rgba(224,36,58,.35);padding:16px;background:linear-gradient(180deg,rgba(122,31,31,.3),rgba(13,8,10,.4))}
+.rb-block-star{font-family:var(--serif);font-size:26px;color:#fff;display:flex;align-items:baseline;gap:10px}
+.rb-block-star span{font-family:var(--sans);font-size:10.5px;color:var(--muted-2);letter-spacing:.04em}
+.rb-block p{font-size:13px;line-height:1.85;margin:10px 0 0;color:rgba(245,240,230,.84)}
+.rb-block p b{color:var(--gold);font-weight:600;margin-right:4px}
+
+/* 메시지 카드 */
+.rb-msg{margin:8px 0;padding:12px 14px;border:1px solid var(--line-soft);border-radius:2px;background:rgba(255,255,255,.03);font-size:14px;line-height:1.6;color:var(--cream)}
+.rb-msg span{display:block;font-size:10px;color:var(--muted-2);margin-top:5px}
+
+/* 목차 · 19장 */
+.rb-toc{margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.rb-toc-part{padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.rb-toc-part:last-child{border-bottom:0}
+.rb-toc-h{font-family:var(--serif);font-size:13px;color:var(--cream);margin-bottom:6px}
+.rb-toc-h b{color:var(--gold);margin-right:6px;font-size:11px;letter-spacing:.16em}
+.rb-toc-li{display:flex;gap:8px;font-size:12px;color:var(--muted);line-height:1.9}
+.rb-toc-li span{font-family:var(--serif);color:rgba(230,184,125,.55);font-size:10px;min-width:16px}
+.rb-part-head{display:flex;align-items:baseline;gap:10px;margin:34px 0 4px;padding:0 22px}
+.rb-part-head span{font-size:9.5px;letter-spacing:.22em;color:var(--red-soft)}
+.rb-part-head b{font-family:var(--serif);font-size:19px;color:var(--gold)}
+.rb-ch{padding:20px 22px 4px;border-top:1px solid var(--line-soft);margin-top:16px}
+.rb-ch-h{display:flex;gap:10px;align-items:baseline}
+.rb-ch-h span{font-family:var(--serif);font-size:11px;color:rgba(230,184,125,.6);letter-spacing:.1em}
+.rb-ch-h b{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--paper)}
+.rb-ch-sub{font-size:10.5px;color:var(--muted-2);line-height:1.7;margin:6px 0 14px;padding-left:21px}
+
+/* 모드 탭 */
+.modetabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
+.modetabs button{flex:0 0 auto;padding:7px 11px;border:1px solid var(--line-soft);background:rgba(255,255,255,.02);color:var(--muted);font-size:11.5px;letter-spacing:.02em;border-radius:2px;cursor:pointer;white-space:nowrap}
+.modetabs button.on{border-color:rgba(230,184,125,.6);background:rgba(122,31,31,.45);color:var(--paper)}
+.drawer-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 18px}
+.drawer-nav button{padding:10px 8px;border:1px solid var(--line-soft);background:rgba(255,255,255,.03);color:var(--cream);font-size:12px;border-radius:2px;cursor:pointer}
+.drawer-nav button.on{border-color:rgba(230,184,125,.6);background:rgba(122,31,31,.45)}
+.drawer-h{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--gold);margin:0 0 10px}
+
 </style>
 </head>
 <body>
@@ -392,7 +516,7 @@ p.body .hl{color:var(--red-soft)}
       <div class="intro-actions">
         <button class="btn btn-primary" onclick="startIntro()">장막 걷고 들어가기</button>
         <button class="btn btn-ghost" onclick="startInput('personal')">바로 사주 보기</button>
-        <div class="intro-modes"><button onclick="startInput('compat')">궁합 · 속궁합</button><span>·</span><button onclick="startInput('ziwei')">자미두수</button></div>
+        <div class="intro-modes"><button onclick="startInput('compat')">궁합 · 속궁합</button><span>·</span><button onclick="startInput('ziwei')">자미두수</button><span>·</span><button onclick="startReunion()">재회 자미두수</button></div>
       </div>
       <p class="age-note">만 19세 이상 성인 전용 · 어떤 문장도 단정이 아니라 사주가 읽힌 결입니다</p>
     </div>
@@ -405,6 +529,7 @@ p.body .hl{color:var(--red-soft)}
       <div class="brand" id="inBrand">結 · 夜</div>
       <span class="mode-tag" id="inMode">개인</span>
     </div>
+    <div class="modetabs" id="mtabsInput"></div>
     <div class="steps" id="steps"></div>
     <div id="stepBody"></div>
     <div class="form-foot" id="stepFoot"></div>
@@ -417,6 +542,7 @@ p.body .hl{color:var(--red-soft)}
       <div class="brand">結 · 29禁 四柱</div>
       <button onclick="openDrawer()" aria-label="설정">☰</button>
     </div>
+    <div class="modetabs" id="mtabsResult"></div>
     <div id="resBody"></div>
     <div class="sticky-cta" id="stickyCta"><div class="frame" id="stickyText">내 사주 카드로 저장하기</div></div>
   </section>
@@ -428,6 +554,7 @@ p.body .hl{color:var(--red-soft)}
       <div class="brand">結 · 相合</div>
       <button onclick="openDrawer()" aria-label="설정">☰</button>
     </div>
+    <div class="modetabs" id="mtabsCompat"></div>
     <div id="cmBody"></div>
   </section>
 
@@ -438,12 +565,31 @@ p.body .hl{color:var(--red-soft)}
       <div class="brand">結 · 紫微</div>
       <button onclick="openDrawer()" aria-label="설정">☰</button>
     </div>
+    <div class="modetabs" id="mtabsZiwei"></div>
     <div id="zwBody"></div>
+  </section>
+
+  <!-- ================= 재회 자미두수 ================= -->
+  <section id="screenReunion" class="screen">
+    <div class="topbar">
+      <button onclick="goHome()" aria-label="처음으로">←</button>
+      <div class="brand">結 · 再會</div>
+      <button onclick="openDrawer()" aria-label="설정">☰</button>
+    </div>
+    <div class="modetabs" id="mtabsReunion"></div>
+    <div id="rbBody"></div>
   </section>
 
   <div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
   <div class="drawer" id="drawer">
     <h3>해석 엔진</h3>
+    <p class="drawer-h">모드</p>
+    <div class="drawer-nav" id="drawerNav">
+      <button onclick="pickMode('personal')">개인 · 29금 사주</button>
+      <button onclick="pickMode('compat')">궁합 · 속궁합</button>
+      <button onclick="pickMode('ziwei')">자미두수</button>
+      <button onclick="pickMode('reunion')">재회 자미두수</button>
+    </div>
     <p>기본은 앱에 내장된 명리 해석이에요. 내 OpenAI·Gemini 키를 넣으면 같은 원국을 AI가 더 깊게 풀어 줘요. 키는 이 브라우저에만 저장됩니다.</p>
     <label>제공자</label>
     <select id="dProvider" onchange="fillModels(this.value)"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option></select>
@@ -3326,6 +3472,1319 @@ function netStrengthWord(c) {
 }
 
 /* =====================================================================
+   결(GYEOL) · 再會 자미두수 — 재회 엔진
+   두 사람의 12궁 명반(zwdsChart)을 실제로 겹쳐 계산하고,
+   4부 19장 리포트 문장을 원국 값에서 만들어 낸다.
+   ===================================================================== */
+
+const RB_PARTS = [
+  { no: 1, title: "두 사람의 명반", chs: [1, 2, 3, 4, 5] },
+  { no: 2, title: "상대의 속마음", chs: [6, 7, 8, 9, 10] },
+  { no: 3, title: "다시 만날 가능성", chs: [11, 12, 13, 14, 15] },
+  { no: 4, title: "재회 매뉴얼", chs: [16, 17, 18, 19] }
+];
+
+/* 별마다의 '헤어진 뒤' 언어 — 말투·연락·후회·통하는 말 */
+const RB_STAR = {
+  자미: {
+    tone: "무게를 잃지 않으려는 쪽",
+    now: "자기 자리와 체면을 먼저 세우느라 마음을 뒤로 미뤄 둬",
+    contact: "먼저 손을 내밀기보다 상대가 오기를 기다리는 방식",
+    regret: "그날 제 자존심을 세우느라 마지막 한마디를 삼킨 것",
+    words: "고맙다는 말, 네가 나를 세워 줬다는 말",
+    nope: "가르치거나 지시하는 말, 네가 틀렸다는 식의 정리",
+    first: "요즘 어떻게 지내",
+    minute: "먼저 안부를 묻고, 네 이야기를 끝까지 듣는 것"
+  },
+  천기: {
+    tone: "생각이 말보다 앞서는 쪽",
+    now: "여러 경우를 머릿속으로 돌리느라 정작 연락은 못 하고 있어",
+    contact: "용건을 하나 만들어서 그 핑계로 말을 거는 방식",
+    regret: "재지 않아도 될 걸 재다가 결정을 미룬 것",
+    words: "이해된다는 말, 네 입장을 먼저 짚어 주는 말",
+    nope: "뜬금없는 감정 몰이, 답을 재촉하는 말",
+    first: "그때 네가 하던 말, 계속 생각났어",
+    minute: "설명을 길게 하지 말고 한 가지만 묻는 것"
+  },
+  태양: {
+    tone: "밝게 덮는 쪽",
+    now: "바깥일로 하루를 채우면서 빈자리를 덜어 내고 있어",
+    contact: "아무렇지 않은 듯 큰 목소리로 인사하는 방식",
+    regret: "네 몫까지 챙긴다면서 정작 네 마음을 안 물어본 것",
+    words: "네가 빛났다는 말, 함께한 시간이 좋았다는 말",
+    nope: "무시하는 말, 남들 앞에서 깎아내리는 말",
+    first: "잘 지내? 나는 그냥 네 생각이 났어",
+    minute: "먼저 웃고, 사과는 짧고 분명하게"
+  },
+  무곡: {
+    tone: "말보다 행동이 앞서는 쪽",
+    now: "감정을 정리하는 대신 일과 생활을 정확히 굴리고 있어",
+    contact: "필요한 일이 생겼을 때만 조용히 연락하는 방식",
+    regret: "마음을 행동으로만 보여 주고 말로는 한 번도 안 한 것",
+    words: "분명한 말, 네가 어떻게 느꼈는지를 묻는 말",
+    nope: "두루뭉술한 말, 약속을 흐리는 태도",
+    first: "지난번에 네가 말한 거, 아직 생각나",
+    minute: "변명을 늘어놓지 말고 한 가지를 정확히 사과하는 것"
+  },
+  천동: {
+    tone: "정으로 늘어지는 쪽",
+    now: "편하게 지내려는 마음과 아쉬움이 반씩 섞여 있어",
+    contact: "가벼운 안부로 슬쩍 문을 두드리는 방식",
+    regret: "싫은 말을 미루다가 결국 상황을 키운 것",
+    words: "편하게 대하는 말, 네가 힘들었겠다는 말",
+    nope: "재촉하는 말, 무거운 결론을 바로 요구하는 말",
+    first: "밥은 잘 챙겨 먹고 있어?",
+    minute: "부담 없는 안부로 시작해 한 끼 같이 먹는 것"
+  },
+  염정: {
+    tone: "선을 긋다가 뜨거워지는 쪽",
+    now: "서운함과 미련이 번갈아 올라와 스스로를 다스리고 있어",
+    contact: "감정이 차오르면 그때 한 번에 쏟는 방식",
+    regret: "화난 김에 내뱉은 말, 그 말을 거두지 못한 것",
+    words: "솔직한 말, 그때 서운했던 지점을 짚어 주는 말",
+    nope: "비꼬는 말, 비교하는 말",
+    first: "그때 내가 심하게 말했지. 미안해",
+    minute: "감정을 먼저 인정하고, 그다음에 할 말을 하는 것"
+  },
+  천부: {
+    tone: "안정 쪽으로 정리하는 쪽",
+    now: "생활의 균형을 되찾는 데 마음을 쓰고 있어",
+    contact: "정중하고 짧게, 예의를 갖춰 연락하는 방식",
+    regret: "안정을 지키려다 네가 원한 걸 미뤄 둔 것",
+    words: "고맙고 미안하다는 말을 따로따로, 분명히",
+    nope: "불안하게 흔드는 말, 즉흥적인 요구",
+    first: "한동안 정리하고 나서, 네게 할 말이 있어",
+    minute: "약속을 정하고 그 약속을 지키는 것"
+  },
+  태음: {
+    tone: "조용히 곁을 도는 쪽",
+    now: "혼자 있는 시간이 길어지고, 그 안에서 네 이름을 꺼내 봐",
+    contact: "밤에, 짧게, 흔적만 남기는 방식",
+    regret: "말하지 않고 혼자 삼킨 것",
+    words: "조용한 다정함, 네 하루를 구체적으로 물어보는 말",
+    nope: "사람 많은 자리에서 다루는 말, 큰 소리",
+    first: "늦은 시간인데, 자고 있었어?",
+    minute: "조명을 낮추고 목소리를 낮추는 것"
+  },
+  탐랑: {
+    tone: "끌림에 솔직한 쪽",
+    now: "새로운 자극과 익숙한 그리움이 자리를 다투고 있어",
+    contact: "분위기를 만들며 자연스럽게 가까워지는 방식",
+    regret: "심심함을 그리움으로 착각해 네게 서운함을 쏟은 것",
+    words: "설레는 말, 네가 매력적이라는 말",
+    nope: "재미없는 잔소리, 규칙만 늘어놓는 말",
+    first: "이 노래 듣다가 네 생각 났어",
+    minute: "가볍게 시작해 웃음을 먼저 만드는 것"
+  },
+  거문: {
+    tone: "말로 푸는 쪽",
+    now: "하고 싶은 말이 쌓여 있는데 상대가 없어 안으로 돌고 있어",
+    contact: "긴 메시지 한 통으로 한 번에 쏟는 방식",
+    regret: "말이 앞서서 정작 중요한 걸 놓친 것",
+    words: "정확한 말, 오해를 풀어 주는 말",
+    nope: "말을 흐리는 태도, 대답을 피하는 것",
+    first: "할 말이 있어서. 들어 줄 수 있어?",
+    minute: "핵심을 먼저 말하고 설명은 그다음에"
+  },
+  천상: {
+    tone: "예의와 격을 지키는 쪽",
+    now: "감정보다 순서를 먼저 정리하고 있어",
+    contact: "격식을 갖춘 한 통, 그 뒤로는 조용한 방식",
+    regret: "네가 원할 때 격을 따져 물러섰던 것",
+    words: "네 편이라는 말, 존중한다는 말",
+    nope: "가볍게 넘기는 말, 즉석에서 정하자는 말",
+    first: "시간 괜찮을 때, 잠깐 이야기하고 싶어",
+    minute: "먼저 상대의 시간을 물어보는 것"
+  },
+  천량: {
+    tone: "덮어 주려는 쪽",
+    now: "네가 잘 지내는지부터 확인하고 싶어 해",
+    contact: "챙기는 말로 시작하는 방식",
+    regret: "보호한다면서 네 결정을 대신한 것",
+    words: "네가 잘하고 있다는 말, 내가 지켜보겠다는 말",
+    nope: "네 판단을 아이라고 넘기는 말",
+    first: "요즘 무리하지는 않아?",
+    minute: "조언을 먼저 하지 않고 들어 주는 것"
+  },
+  칠살: {
+    tone: "정면으로 밀고 가는 쪽",
+    now: "결론을 내고 싶은데 아직 명분이 서지 않아 머물러 있어",
+    contact: "결론을 정해 놓고 곧장 말하는 방식",
+    regret: "세게 밀어붙여 네 마음을 닫게 한 것",
+    words: "분명한 결론, 앞으로 어떻게 할지에 대한 말",
+    nope: "흐지부지 넘기는 태도, 말 바꾸기",
+    first: "한 번만 만나서 정리하고 싶어",
+    minute: "요구를 하나로 좁히고 그 하나만 말하는 것"
+  },
+  파군: {
+    tone: "끊고 다시 세우는 쪽",
+    now: "정리했다고 믿지만 마음 한쪽은 아직 정리 중이야",
+    contact: "마음을 크게 바꾸면 갑자기 나타나는 방식",
+    regret: "관계를 한 번에 끝내 버린 그 판단",
+    words: "새로 시작하자는 말, 미안하다는 단정 없는 사과",
+    nope: "과거를 다시 세세히 들추는 말",
+    first: "지금은 아니어도, 나중에 한 번 보자",
+    minute: "과거를 정산하지 말고 오늘 이야기만 하는 것"
+  }
+};
+const RB_STAR_FALLBACK = RB_STAR.천기;
+
+/* 방해별 — 두 사람 사이에 끼는 별 */
+const RB_BLOCK = {
+  경양: { act: "급하게 말을 끊고, 결론을 서둘러 요구하는 짓", weak: "술과 피로가 오른 밤, 말이 빨라질 때", how: "답장을 하루 늦게 보내고 문장을 세 줄로 줄이는 것" },
+  타라: { act: "의심을 키우고, 확인을 미루고, 흐지부지 넘기는 짓", weak: "연락이 끊긴 지 일주일이 넘어갈 때", how: "확인하고 싶은 것을 하나만 정해서 묻는 것" },
+  녹존: { act: "체면을 세우고, 먼저 손 내미는 쪽을 기다리는 짓", weak: "주변에 두 사람을 아는 사람이 있을 때", how: "먼저 연락하는 쪽이 지는 게 아니라는 걸 스스로에게 말하는 것" },
+  천마: { act: "거리를 벌리고, 다른 곳으로 시선을 돌리는 짓", weak: "이사·이직·여행처럼 자리가 바뀌는 달", how: "만남의 장소를 두 사람 모두에게 중립인 곳으로 정하는 것" },
+  천괴: { act: "주변 사람의 말을 먼저 듣고 마음을 접는 짓", weak: "친구들이 각자 다른 말을 할 때", how: "두 사람 밖의 사람에게 이 이야기를 꺼내지 않는 것" },
+  천월: { act: "중재자를 자처하며 오히려 말을 옮기는 짓", weak: "누군가 둘 사이에 끼어들 때", how: "전달은 본인에게만, 직접 하는 것" },
+  홍란: { act: "새로운 인연에 눈이 가고, 마음을 반씩 나누는 짓", weak: "새 모임·새 사람이 생기는 달", how: "새 인연과 비교하지 않겠다고 먼저 정하는 것" },
+  천희: { act: "설렘을 재미로만 소비하고, 진지한 대화를 미루는 짓", weak: "가벼운 만남이 잦아질 때", how: "재미있는 이야기 뒤에 한 가지 진짜 이야기를 붙이는 것" }
+};
+const RB_BLOCK_FALLBACK = { act: "마음이 앞서는 순간 앞뒤를 재지 않고 밀어붙이는 짓", weak: "감정이 오른 밤, 답이 늦어질 때", how: "보내기 전에 한 번 읽고, 한 문장을 지우는 것" };
+
+/* 오행 → 개운 요소 */
+const RB_EL = {
+  목: { color: "청록·연두", dir: "동쪽", time: "아침 7~9시", item: "작은 화분이나 나무 소재 물건", act: "산책하며 20분 걷기" },
+  화: { color: "붉은색·주황", dir: "남쪽", time: "낮 11~13시", item: "붉은 실 한 가닥, 향초", act: "햇빛을 10분 받기" },
+  토: { color: "황토·베이지", dir: "중앙", time: "오후 1~3시", item: "도자기 잔이나 흙색 소품", act: "집 안 한 곳을 비우고 정리하기" },
+  금: { color: "흰색·금색", dir: "서쪽", time: "저녁 5~7시", item: "금속 반지나 시계", act: "안 쓰는 물건 하나를 덜어 내기" },
+  수: { color: "검정·짙은 남색", dir: "북쪽", time: "밤 9~11시", item: "유리잔에 물을 채워 두기", act: "잠들기 전 물 한 잔과 오늘의 한 줄 쓰기" }
+};
+
+const RB_REASON = {
+  temper: { label: "성격 차이, 잦은 다툼", sc: 1, mg: 4, word: "부딪히는 방식", line: "말투와 속도가 달라서, 같은 이야기도 자주 어긋났던 것" },
+  bored: { label: "권태기, 식어버린 마음", sc: -6, mg: -3, word: "식어 가는 온도", line: "큰 사건 없이 온도가 내려앉아, 어느 날 손을 놓은 것" },
+  vanish: { label: "잠수이별, 일방적인 통보", sc: -9, mg: 2, word: "설명 없이 닫힌 문", line: "설명 대신 침묵을 골라, 네가 혼자 이유를 만들어야 했던 것" },
+  other: { label: "다른 사람이 생겼거나 바람", sc: -11, mg: -5, word: "다른 쪽으로 간 눈", line: "마음이 다른 곳을 먼저 본 뒤에, 이쪽이 정리된 것" },
+  real: { label: "거리·일·집안, 현실 문제", sc: -4, mg: 3, word: "마음 밖의 조건", line: "마음이 아니라 조건이 먼저 부딪혀, 둘이 손쓸 수 없는 데서 갈라진 것" },
+  crush: { label: "썸에서 끝남, 고백 실패", sc: 3, mg: 5, word: "시작도 못 한 마음", line: "관계가 이름을 얻기 전에 어긋나, 둘 다 확인하지 못한 채 끝난 것" }
+};
+const RB_INIT = {
+  me: { label: "내가 먼저", sc: -3, mg: 6, line: "먼저 꺼낸 쪽이라, 그 말의 무게를 네가 오래 지고 있어" },
+  you: { label: "그 사람이 먼저", sc: 6, mg: -2, line: "먼저 꺼낸 쪽이라, 그 사람 안에 미안함이 남아 있어" },
+  both: { label: "서로 어쩌다 보니", sc: 2, mg: 1, line: "누구 하나의 결정이 아니라, 둘 다 놓아버린 자리에서 끝났어" }
+};
+
+/* ---------- 작은 도우미 ---------- */
+function rbClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function rbPal(z, order) { return z.palaces.find(p => p.order === ((order % 12) + 12) % 12); }
+function rbPalAt(z, branch) { return z.palaces.find(p => p.idx === ((branch % 12) + 12) % 12); }
+function rbMajor(z, order) {
+  const p = rbPal(z, order);
+  if (p.major.length) return { stars: p.major, borrowed: false, pal: p };
+  const o = rbPal(z, order + 6);
+  return { stars: o.major, borrowed: true, pal: p, from: o };
+}
+function rbStarName(z, order) {
+  const m = rbMajor(z, order);
+  return m.stars.length ? m.stars.join("·") : "빈 자리";
+}
+function rbStar(z, order) {
+  const m = rbMajor(z, order);
+  return RB_STAR[m.stars[0]] || RB_STAR_FALLBACK;
+}
+/* 성격·궁 해설은 ZW_STAR에서, 이별 뒤의 말투는 RB_STAR에서 읽는다 */
+const RB_ZW_EMPTY = { core: "", way: "", shadow: "", love: "", mind: "", kw: "" };
+function rbZwMajor(z, order) {
+  const m = rbMajor(z, order);
+  const n = m.stars[0];
+  return (n && ZW_STAR[n]) || RB_ZW_EMPTY;
+}
+function rbPN(p) { return p.kr && p.kr.endsWith("궁") ? p.kr : p.kr + "궁"; }
+function rbLabel(z, order) { return rbPal(z, order).kr.endsWith("궁") ? rbPal(z, order).kr : rbPal(z, order).kr + "궁"; }
+function rbHuaIn(z, key) { return z.hua[key]; }
+function rbHuaPal(z, key) { const h = z.hua[key]; return rbPalAt(z, h.branch); }
+
+/* 일진 */
+function rbDayPillar(y, m, d) {
+  const jdn = ymdToJDN(y, m, d);
+  const idx = ((jdn + 49) % 60 + 60) % 60;
+  return { idx, stem: idx % 10, branch: idx % 12 };
+}
+function rbDayStr(dt) {
+  return `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WEEK_KR[dt.getDay()]})`;
+}
+function rbDateAdd(base, days) {
+  const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  d.setDate(d.getDate() + days);
+  return d;
+}
+const RB_SIJIN = ["자시(밤 11시~새벽 1시)", "축시(새벽 1~3시)", "인시(새벽 3~5시)", "묘시(새벽 5~7시)",
+  "진시(아침 7~9시)", "사시(오전 9~11시)", "오시(낮 11시~오후 1시)", "미시(오후 1~3시)",
+  "신시(오후 3~5시)", "유시(저녁 5~7시)", "술시(저녁 7~9시)", "해시(밤 9~11시)"];
+
+/* =====================================================================
+   겹쳐 보기의 핵심 계산
+   ===================================================================== */
+function rbEngine(me, you, ans) {
+  const A = me.zw, B = you.zw;
+  const myLove = rbPal(A, 2), myMind = rbPal(A, 10), myFriend = rbPal(A, 7), myWork = rbPal(A, 8);
+  const yrLove = rbPal(B, 2), yrMind = rbPal(B, 10), yrFriend = rbPal(B, 7), yrWork = rbPal(B, 8);
+
+  /* 상대의 사화가 내 명반 어디에 떨어지는가 */
+  const toMe = ZW_HUA_KEYS.map(k => {
+    const h = B.hua[k];
+    const pal = rbPalAt(A, h.branch);
+    return { key: k, star: h.name, kr: h.kr, han: h.han, mark: h.mark, pal, order: pal.order };
+  });
+  /* 내 사화가 상대 명반 어디에 떨어지는가 */
+  const toYou = ZW_HUA_KEYS.map(k => {
+    const h = A.hua[k];
+    const pal = rbPalAt(B, h.branch);
+    return { key: k, star: h.name, kr: h.kr, han: h.han, mark: h.mark, pal, order: pal.order };
+  });
+
+  const loveHits = toMe.filter(h => h.order === 2 || h.order === 10).length
+    + toYou.filter(h => h.order === 2 || h.order === 10).length;
+  const sameLoveStar = myLove.major.some(n => yrLove.major.includes(n));
+  const mingToLove = yrLove.major.includes(A.mingPalace.major[0]);
+  const loveToMing = myLove.major.includes(B.mingPalace.major[0]);
+  const sameMind = myMind.major.some(n => yrMind.major.includes(n));
+
+  const reason = RB_REASON[ans.reason] || RB_REASON.temper;
+  const init = RB_INIT[ans.initiator] || RB_INIT.both;
+  const breakInfo = ans.breakDate;
+
+  let months = 12;
+  if (breakInfo && breakInfo.year) {
+    const now = new Date();
+    months = (now.getFullYear() - breakInfo.year) * 12 + (now.getMonth() + 1 - (breakInfo.month || 1));
+    months = Math.max(1, months);
+  }
+  const recency = months <= 3 ? 8 : months <= 6 ? 6 : months <= 12 ? 3 : months <= 24 ? -2 : -6;
+
+  /* ---- 재회 가능성 ---- */
+  let sc = 44;
+  const luMine = toMe.find(h => h.key === "lu"), keMine = toMe.find(h => h.key === "ke"), jiMine = toMe.find(h => h.key === "ji");
+  const luYours = toYou.find(h => h.key === "lu"), jiYours = toYou.find(h => h.key === "ji");
+  if (luMine.order === 2) sc += 13;
+  else if (luMine.order === 10) sc += 8;
+  else if (luMine.order === 7) sc += 4;
+  if (keMine.order === 2) sc += 7;
+  else if (keMine.order === 10) sc += 5;
+  if (jiMine.order === 2) sc -= 9;
+  else if (jiMine.order === 10) sc -= 5;
+  if (luYours.order === 2) sc += 11;
+  else if (luYours.order === 10) sc += 6;
+  if (jiYours.order === 2) sc -= 7;
+  if (sameLoveStar) sc += 8;
+  if (mingToLove) sc += 7;
+  if (loveToMing) sc += 5;
+  if (sameMind) sc += 4;
+  sc += reason.sc + init.sc + recency;
+  sc = rbClamp(Math.round(sc), 21, 94);
+
+  /* ---- 상대에게 남은 미련 ---- */
+  let mg = 38;
+  if (jiMine.order === 2) mg += 12; else if (jiMine.order === 10) mg += 10; else if (jiMine.order === 7) mg += 6;
+  if (luMine.order === 2) mg += 7;
+  if (mingToLove) mg += 9;
+  if (sameLoveStar) mg += 6;
+  if (sameMind) mg += 5;
+  mg += reason.mg + init.mg + Math.round(recency * 0.8);
+  mg = rbClamp(Math.round(mg), 18, 92);
+
+  /* ---- 연락이 오는 날 ---- */
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let best = null;
+  for (let d = 3; d <= 59; d++) {
+    const dt = rbDateAdd(startOfToday, d);
+    const p = rbDayPillar(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    let s = 0;
+    if (p.branch === B.mingPalace.idx) s += 5;
+    if (p.branch === myLove.idx) s += 4;
+    if (p.branch === yrLove.idx) s += 3;
+    if (p.branch === A.mingPalace.idx) s += 1;
+    if (p.branch === A.pos[B.hua.ke.name]) s += 1;
+    s -= Math.floor(d / 22);      // 너무 멀면 힘이 약해진다
+    if (!best || s > best.s) best = { s, dt, p, d };
+  }
+  const contactDay = best;
+  const contactSijin = RB_SIJIN[((B.mingPalace.idx % 12) + 12) % 12];
+
+  /* ---- 재회운이 오르는 날 ---- */
+  const risingIn = 10 + (sc % 41);
+  const risingDate = rbDateAdd(startOfToday, risingIn);
+
+  /* ---- 먼저 연락하기 좋은 날 / 피할 날 ---- */
+  let goodDay = null, badDay = null;
+  for (let d = 1; d <= 40; d++) {
+    const dt = rbDateAdd(startOfToday, d);
+    const p = rbDayPillar(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    const relL = branchRelations(p.branch, yrLove.idx);
+    const relM = branchRelations(p.branch, myLove.idx);
+    const s = (p.branch === yrLove.idx ? 4 : 0) + (relL.includes("육합") ? 3 : 0) + (p.branch === B.mingPalace.idx ? 2 : 0)
+      - (relM.includes("충") ? 3 : 0) - (relL.includes("충") ? 2 : 0);
+    if (!goodDay || s > goodDay.s) goodDay = { s, dt, p, d };
+    if (!badDay || s < badDay.s) badDay = { s, dt, p, d };
+  }
+
+  /* ---- 헤어진 해의 사화 ---- */
+  let breakHua = null;
+  if (breakInfo && breakInfo.year) {
+    const yStem = ((breakInfo.year - 4) % 10 + 10) % 10;
+    const names = ZW_HUA_TABLE[yStem];
+    breakHua = ZW_HUA_KEYS.map((k, i) => {
+      const nm = names[i];
+      const br = A.pos[nm];
+      const pal = br == null ? null : rbPalAt(A, br);
+      return { key: k, star: nm, kr: ZW_HUA_KR[k], mark: ZW_HUA_MARK[k], pal };
+    });
+  }
+
+  /* ---- 방해별 ---- */
+  let blockStar = null, blockPal = null, blockFrom = "me";
+  const cand = myFriend.major.concat(myFriend.minor || []);
+  if (cand.length) { blockStar = cand[0]; blockPal = myFriend; }
+  else {
+    const opp = rbPal(A, 7 + 6);
+    if (opp.major.length) { blockStar = opp.major[0]; blockPal = opp; }
+    else {
+      const yc = yrFriend.major.concat(yrFriend.minor || []);
+      if (yc.length) { blockStar = yc[0]; blockPal = yrFriend; blockFrom = "you"; }
+      else { blockStar = "경양"; blockPal = myFriend; blockFrom = "none"; }
+    }
+  }
+  const block = RB_BLOCK[blockStar] || (ZW_STAR[blockStar] ? {
+    act: `${ZW_STAR[blockStar].kw}이 앞서는 짓 — ${toNight(ZW_STAR[blockStar].shadow)}`,
+    weak: `${blockPal && blockPal.kr}궁이 비거나, 그 자리에 다른 별이 들어오는 달`,
+    how: "그 별이 원하는 것을 말이 아니라 태도로 먼저 주는 것. 원하는 걸 요구하면 그 별이 더 세져."
+  } : RB_BLOCK_FALLBACK);
+  const blockIsMajor = !!RB_STAR[blockStar];
+  const weakMonth = ((blockPal.idx + 6) % 12) + 1;
+
+  /* ---- 4주 흐름 ---- */
+  const monday = new Date(startOfToday);
+  const dow = (monday.getDay() + 6) % 7;
+  monday.setDate(monday.getDate() - dow);
+  const weekDefs = [
+    { name: "고요한 주", palace: 7, key: "교우궁" },
+    { name: "물밑의 주", palace: 2, key: "부처궁" },
+    { name: "말문의 주", palace: 10, key: "복덕궁" },
+    { name: "문턱의 주", palace: 8, key: "관록궁" }
+  ];
+  const weeks = weekDefs.map((w, i) => {
+    const s = rbDateAdd(monday, i * 7), e = rbDateAdd(monday, i * 7 + 6);
+    const pal = rbPal(A, w.palace);
+    const st = rbStarName(A, w.palace);
+    const hit = toMe.filter(h => h.order === w.palace);
+    return {
+      i: i + 1, name: w.name, from: `${s.getMonth() + 1}/${s.getDate()}`, to: `${e.getMonth() + 1}/${e.getDate()}`,
+      palace: pal.kr, stars: st, hits: hit,
+      move: i === 0 ? "아직 움직이지 않는 주" : i === 3 ? "문이 반쯤 열리는 주" : "아주 작게 움직이는 주"
+    };
+  });
+
+  /* ---- 위험도 ---- */
+  const risk = rbClamp(100 - sc + (reason.sc < 0 ? 8 : 0) + (ans.reason === "temper" ? 9 : 0), 14, 86);
+
+  /* ---- 오행 개운 ---- */
+  const mingStar = A.mingPalace.major[0] || rbMajor(A, 6).stars[0] || "천기";
+  const el = (ZW_STAR[mingStar] || {}).el || "토";
+  const elInfo = RB_EL[el];
+
+  const rel = branchRelations(myLove.idx, yrLove.idx);
+  const relTxt = rel.includes("충") ? "정면으로 부딪히는 축"
+    : rel.includes("육합") ? "서로를 붙잡는 축"
+      : rel.includes("삼합") ? "주변 사람이 이어 주는 축"
+        : rel.includes("형") ? "닮아서 더 아픈 축"
+          : rel.includes("파") ? "한쪽이 먼저 무너지는 축"
+            : rel.includes("해") ? "말이 새어 나가는 축"
+              : "아직 이름이 없는 축";
+  const relStory = rel.includes("충") ? "부딪히는 게 싫어서 피했지만, 이 축은 피한다고 사라지지 않아. 다르다는 걸 인정하는 순간부터 힘이 빠져."
+    : rel.includes("육합") ? "끌어당기는 힘이 남아 있다는 뜻이야. 이 힘은 시간이 지나도 잘 안 없어져."
+      : rel.includes("삼합") ? "주변 사람이나 같은 일을 통해 다시 이어질 자리가 있어."
+        : rel.includes("형") ? "서로를 이해하는 만큼 같은 곳에서 같이 아파. 그래서 조언보다 침묵이 나을 때가 있어."
+          : rel.includes("해") ? "한마디가 의도와 다르게 닿는 자리야. 문자보다 목소리가 나아."
+            : rel.includes("파") ? "한쪽이 먼저 무너지는 자리라, 감정이 앞서면 관계가 먼저 흔들려."
+              : "정해진 관계가 아니라 둘이 만드는 자리야. 지금은 비어 있어서, 무엇을 넣느냐가 그대로 남아.";
+
+  return {
+    A, B, me, you, ans, rel, relTxt, relStory,
+    myLove, myMind, myFriend, myWork, mingPalace: A.mingPalace,
+    yrLove, yrMind, yrFriend, yrWork,
+    toMe, toYou, loveHits, sameLoveStar, mingToLove, loveToMing, sameMind,
+    reason, init, months, recency,
+    sc, mg, risk,
+    contactDay, contactSijin, risingIn, risingDate, goodDay, badDay,
+    breakHua, block: { star: blockStar, pal: blockPal, from: blockFrom, ...block }, weakMonth,
+    weeks, mingStar, el, elInfo
+  };
+}
+
+/* =====================================================================
+   결(GYEOL) · 再會 자미두수 — 입력 흐름과 리포트
+   ===================================================================== */
+
+const RB = { step: 0, me: {}, you: {}, ans: {}, worry: "", email: "", out: null, hourSel: null };
+
+const RB_TOTAL = 13;
+const RB_SIJIN_OPTS = [
+  ["자시", "23:30 ~ 01:29", 0], ["축시", "01:30 ~ 03:29", 2], ["인시", "03:30 ~ 05:29", 4],
+  ["묘시", "05:30 ~ 07:29", 6], ["진시", "07:30 ~ 09:29", 8], ["사시", "09:30 ~ 11:29", 10],
+  ["오시", "11:30 ~ 13:29", 12], ["미시", "13:30 ~ 15:29", 14], ["신시", "15:30 ~ 17:29", 16],
+  ["유시", "17:30 ~ 19:29", 18], ["술시", "19:30 ~ 21:29", 20], ["해시", "21:30 ~ 23:29", 22]
+];
+
+/* ZW_STAR의 해요체를 이 리포트의 해체로 옮긴다 (toNight 보정 포함) */
+function rbSay(t) {
+  let v = toNight(String(t == null ? "" : t));
+  v = v.replace(/해내요/g, "해내").replace(/하해/g, "하지 마")
+    .replace(/어요/g, "어").replace(/예요/g, "야").replace(/이에요/g, "이야")
+    .replace(/습니다/g, "다").replace(/ㅂ니다/g, "다")
+    .replace(/([가-힣])요([.!?]|$)/g, "$1$2");
+  return v;
+}
+
+function startReunion() {
+  if (typeof introTimer !== "undefined" && introTimer) { clearInterval(introTimer); introTimer = null; }
+  RB.step = 0; RB.me = {}; RB.you = {}; RB.ans = {}; RB.worry = ""; RB.email = ""; RB.out = null; RB.hourSel = null;
+  if (typeof goScreen === "function") goScreen("screenReunion");
+  renderRB();
+}
+
+function rbNext(step) { RB.step = Math.max(0, Math.min(RB_TOTAL - 1, step)); renderRB(); window.scrollTo(0, 0); }
+
+function rbPick(key, val) { RB.ans[key] = val; }
+
+/* ---------- 화면 렌더 ---------- */
+function renderRB() {
+  const body = $("rbBody");
+  if (!body) return;
+  const st = RB.step;
+  const nm = (RB.me.name || "너");
+  let inner = "", foot = "";
+
+  /* 1 — 내 이름 */
+  if (st === 0) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 첫 물음</div>
+      <h2 class="q-title">먼저, 널 뭐라고<br>부르면 돼?</h2>
+      <p class="q-sub">헤어진 두 사람의 명반을 겹쳐 볼 거야. 적은 이름은 이 화면 밖으로 나가지 않아.</p>
+      <input class="field" id="rbName" maxlength="12" placeholder="이름 (예: 한서아)" value="${esc(RB.me.name || "")}" autocomplete="off">
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoName()">다음</button>`;
+  }
+
+  /* 2 — 내 성별 */
+  if (st === 1) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 두 번째 물음</div>
+      <h2 class="q-title">${esc(nm)}야, 잘 왔어.<br>성별을 골라 줘.</h2>
+      <p class="q-sub">명반은 음력 생일과 시지로 세워. 성별은 대운을 돌리는 방향을 정해.</p>
+      <div class="rb-choice2">
+        <button class="opt-card ${RB.me.gender === "female" ? "on" : ""}" onclick="rbSetGender('female')"><b>여자</b></button>
+        <button class="opt-card ${RB.me.gender === "male" ? "on" : ""}" onclick="rbSetGender('male')"><b>남자</b></button>
+      </div>
+    </div>`;
+  }
+
+  /* 3 — 내 생일 */
+  if (st === 2) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 세 번째 물음</div>
+      <h2 class="q-title">명반은 태어난 날에서<br>시작해.</h2>
+      <p class="q-sub">양력·음력을 정확히. 만세력이 음력으로 한 번 더 옮겨 줄게.</p>
+      ${rbDateFields("me", RB.me)}
+      <p class="hint">${RB.me.isLunar ? "음력으로 세운다. 윤달이면 윤달 표시를 해 줘." : "양력 생일이면 그대로 골라."}</p>
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoBirth('me')">다음</button>`;
+  }
+
+  /* 4 — 내 시지 */
+  if (st === 3) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 네 번째 물음</div>
+      <h2 class="q-title">몇 시쯤 태어났어?</h2>
+      <p class="q-sub">${RB.me.unknownTime ? "괜찮아. 모르면 오시(낮 12시)로 명반을 세울게." : "태어난 시간으로 명궁 자리가 정해져."}</p>
+      <div class="rb-sijin">${RB_SIJIN_OPTS.map(o => `<button class="opt-card ${RB.hourSel === o[2] && !RB.me.unknownTime ? "on" : ""}" onclick="rbSetHour(${o[2]})"><b>${o[0]} · ${o[1]}</b></button>`).join("")}
+        <button class="opt-card ${RB.me.unknownTime ? "on" : ""}" onclick="rbSetUnknown()"><b>모르겠어</b><span>오시(낮 12시)로 세울게</span></button>
+      </div>
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoHour()">다음</button>`;
+  }
+
+  /* 5 — 상대 이름 */
+  if (st === 4) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 다섯 번째 물음</div>
+      <h2 class="q-title">이제 그 사람 차례야.</h2>
+      <p class="q-sub">부르던 호칭으로 적어도 돼. 그 사람에게는 알림이 가지 않아.</p>
+      <input class="field" id="rbYName" maxlength="12" placeholder="그 사람 이름 (예: 윤지훈)" value="${esc(RB.you.name || "")}" autocomplete="off">
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoYName()">다음</button>`;
+  }
+
+  /* 6 — 상대 성별 */
+  if (st === 5) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 여섯 번째 물음</div>
+      <h2 class="q-title">${esc(RB.you.name || "그 사람")}의 별도<br>같이 놓고 볼게.</h2>
+      <p class="q-sub">${esc(RB.you.name || "그 사람")}${josaEun(RB.you.name || "그 사람")} 여자야, 남자야?</p>
+      <div class="rb-choice2">
+        <button class="opt-card ${RB.you.gender === "female" ? "on" : ""}" onclick="rbSetYGender('female')"><b>여자</b></button>
+        <button class="opt-card ${RB.you.gender === "male" ? "on" : ""}" onclick="rbSetYGender('male')"><b>남자</b></button>
+      </div>
+    </div>`;
+  }
+
+  /* 7 — 상대 생일 */
+  if (st === 6) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 일곱 번째 물음</div>
+      <h2 class="q-title">${esc(RB.you.name || "그 사람")}${josaEun(RB.you.name || "그 사람")} 언제<br>태어났어?</h2>
+      <p class="q-sub">생일만 알아도 명반은 세울 수 있어.</p>
+      ${rbDateFields("you", RB.you)}
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoBirth('you')">다음</button>`;
+  }
+
+  /* 8 — 상대 시지 */
+  if (st === 7) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 여덟 번째 물음</div>
+      <h2 class="q-title">${esc(RB.you.name || "그 사람")}가 태어난 시간,<br>알아?</h2>
+      <p class="q-sub">몰라도 괜찮아. 모르면 오시(낮 12시)로 세울게.</p>
+      <div class="rb-sijin">${RB_SIJIN_OPTS.map(o => `<button class="opt-card ${RB.ans.yhour === o[2] && !RB.ans.yunknown ? "on" : ""}" onclick="rbSetYHour(${o[2]})"><b>${o[0]} · ${o[1]}</b></button>`).join("")}
+        <button class="opt-card ${RB.ans.yunknown ? "on" : ""}" onclick="rbSetYUnknown()"><b>시간은 몰라</b><span>오시(낮 12시)로 세울게</span></button>
+      </div>
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoYHour()">이 시간으로 다음</button>`;
+  }
+
+  /* 9 — 이별 이유 */
+  if (st === 8) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 아홉 번째 물음</div>
+      <h2 class="q-title">이제 아픈 데를<br>물을게.</h2>
+      <p class="q-sub">가까운 걸로 하나만 골라. 명반은 그 자리를 따로 짚어 볼 거야.</p>
+      <div class="rb-sijin">
+        ${[["temper", "성격 차이, 잦은 다툼"], ["bored", "권태기, 식어버린 마음"], ["vanish", "잠수이별, 일방적인 통보"],
+        ["other", "다른 사람이 생겼거나 바람"], ["real", "거리·일·집안, 현실 문제"], ["crush", "썸에서 끝남, 고백 실패"]]
+        .map(o => `<button class="opt-card ${RB.ans.reason === o[0] ? "on" : ""}" onclick="rbSetReason('${o[0]}')"><b>${o[1]}</b></button>`).join("")}
+      </div>
+    </div>`;
+  }
+
+  /* 10 — 누가 먼저 */
+  if (st === 9) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 열 번째 물음</div>
+      <h2 class="q-title">헤어지자는 말은<br>누가 먼저 꺼냈어?</h2>
+      <p class="q-sub">누구 탓을 하려는 게 아니야. 그 말의 무게가 어디 남았는지만 보는 거야.</p>
+      <div class="rb-sijin">
+        ${[["me", "내가 먼저"], ["you", "그 사람이 먼저"], ["both", "서로 어쩌다 보니"]]
+        .map(o => `<button class="opt-card ${RB.ans.initiator === o[0] ? "on" : ""}" onclick="rbSetInit('${o[0]}')"><b>${o[1]}</b></button>`).join("")}
+      </div>
+    </div>`;
+  }
+
+  /* 11 — 헤어진 때 */
+  if (st === 10) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 열한 번째 물음</div>
+      <h2 class="q-title">언제 헤어졌어?</h2>
+      <p class="q-sub">그때 하늘에 떠 있던 별을 봐야 해. 날짜가 기억나지 않으면 해와 달만 골라도 돼.</p>
+      ${rbBreakFields()}
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbGoBreak()">다음</button>`;
+  }
+
+  /* 12 — 지금 걸리는 것 */
+  if (st === 11) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 열두 번째 물음</div>
+      <h2 class="q-title">지금 제일<br>걸리는 게 뭐야?</h2>
+      <p class="q-sub">적어 주면 그 얘기부터 읽을게. 안 적어도 돼.</p>
+      <textarea class="field rb-ta" id="rbWorry" maxlength="200" rows="4" placeholder="예: 차단은 안 했는데 연락이 없어요. 제가 먼저 연락해도 될까요?">${esc(RB.worry)}</textarea>
+      <p class="hint" id="rbWorryCnt" style="text-align:right">${RB.worry.length}/200</p>
+    </div>`;
+    foot = `<button class="btn btn-ghost" onclick="rbGoWorry(true)">따로 없어</button><button class="btn btn-primary" onclick="rbGoWorry(false)">다음</button>`;
+  }
+
+  /* 13 — 메일 */
+  if (st === 12) {
+    inner = `<div class="qwrap">
+      <div class="q-kicker">再會 · 열세 번째 물음</div>
+      <h2 class="q-title">마지막으로,<br>메일 주소를 적어 줘.</h2>
+      <p class="q-sub">다 읽고 나면 여기로도 남겨 둘게. 안 적어도 지금 바로 볼 수 있어.</p>
+      <input class="field" id="rbEmail" type="email" maxlength="60" placeholder="name@example.com" value="${esc(RB.email)}" autocomplete="off">
+      <div class="rb-domains">
+        ${["gmail.com", "naver.com", "daum.net", "kakao.com"].map(d => `<button onclick="rbDomain('${d}')">@${d}</button>`).join("")}
+      </div>
+      <p class="hint">주소는 이 브라우저 안에만 남아. 밖으로 보내지 않아.</p>
+    </div>`;
+    foot = `<button class="btn btn-primary" onclick="rbSubmit()">두 사람의 명반 겹쳐 보기</button>`;
+  }
+
+  body.innerHTML = `
+    <div class="rb-top"><button class="rb-back" onclick="rbBack()">뒤로</button><span class="rb-prog">${st + 1} / ${RB_TOTAL}</span></div>
+    ${inner}
+    ${foot ? `<div class="form-foot">${foot}</div>` : ""}`;
+
+  const t = $("rbWorry");
+  if (t) t.addEventListener("input", () => { RB.worry = t.value.slice(0, 200); $("rbWorryCnt").textContent = RB.worry.length + "/200"; });
+  const inp = $("rbName") || $("rbYName");
+  if (inp) {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); st === 0 ? rbGoName() : rbGoYName(); } });
+  }
+}
+
+function rbBack() { if (RB.step === 0) { if (typeof goHome === "function") goHome(); } else rbNext(RB.step - 1); }
+
+/* ---------- 입력 조각 ---------- */
+function rbDateFields(prefix, val) {
+  const y0 = 2007, y1 = 1945;
+  let ys = "";
+  for (let y = y0; y >= y1; y--) ys += `<option value="${y}" ${val.year === y ? "selected" : ""}>${y}년</option>`;
+  const isL = !!val.isLunar;
+  return `<div class="seg">
+      <button class="${!isL ? "on" : ""}" onclick="rbSetCal('${prefix}',false)">양력</button>
+      <button class="${isL ? "on" : ""}" onclick="rbSetCal('${prefix}',true)">음력</button>
+    </div>
+    <div class="field-row">
+      <select class="field" id="${prefix}Y">${ys}</select>
+      <select class="field" id="${prefix}M">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${val.month === i + 1 ? "selected" : ""}>${i + 1}월</option>`).join("")}</select>
+      <select class="field" id="${prefix}D">${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${val.day === i + 1 ? "selected" : ""}>${i + 1}일</option>`).join("")}</select>
+    </div>`;
+}
+function rbSetCal(prefix, v) {
+  rbReadDate(prefix);
+  if (prefix === "me") RB.me.isLunar = v; else RB.you.isLunar = v;
+  renderRB();
+}
+function rbReadDate(prefix) {
+  const g = id => $(prefix + id);
+  if (!g("Y")) return;
+  const o = { year: +g("Y").value, month: +g("M").value, day: +g("D").value };
+  if (prefix === "me") Object.assign(RB.me, o); else Object.assign(RB.you, o);
+}
+function rbBreakFields() {
+  const y0 = 2026, y1 = 2016;
+  let ys = "";
+  for (let y = y0; y >= y1; y--) ys += `<option value="${y}" ${RB.ans.byear === y ? "selected" : ""}>${y}년</option>`;
+  return `<div class="field-row" style="margin-bottom:10px">
+      <select class="field" id="bY">${ys}</select>
+      <select class="field" id="bM">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${RB.ans.bmonth === i + 1 ? "selected" : ""}>${i + 1}월</option>`).join("")}</select>
+    </div>
+    <button class="opt-card ${RB.ans.bunknown ? "on" : ""}" onclick="rbSetBreakUnknown()"><b>날은 몰라</b><span>해와 달만으로 읽을게</span></button>
+    <div class="rb-days">${Array.from({ length: 31 }, (_, i) => `<button class="${RB.ans.bday === i + 1 ? "on" : ""}" onclick="rbSetBreakDay(${i + 1})">${i + 1}</button>`).join("")}</div>`;
+}
+
+function rbGoName() {
+  const v = ($("rbName").value || "").trim();
+  if (!v) return toast("이름을 적어 줘");
+  RB.me.name = v.slice(0, 12); rbNext(1);
+}
+function rbSetGender(v) { RB.me.gender = v; renderRB(); setTimeout(() => rbNext(2), 180); }
+function rbGoBirth(prefix) {
+  rbReadDate(prefix);
+  const o = prefix === "me" ? RB.me : RB.you;
+  if (!o.year) return toast("생일을 골라 줘");
+  if (o.year > ADULT_YEAR) return toast("만 19세 이상만 볼 수 있어");
+  const dim = new Date(o.year, o.month, 0).getDate();
+  if (o.day > dim) { o.day = dim; }
+  rbNext(prefix === "me" ? 3 : 7);
+}
+function rbSetHour(h) { RB.hourSel = h; RB.me.hour = h; RB.me.unknownTime = false; renderRB(); }
+function rbSetUnknown() { RB.me.unknownTime = true; RB.me.hour = 12; RB.hourSel = null; renderRB(); }
+function rbGoHour() {
+  if (!RB.me.unknownTime && RB.hourSel == null) return toast("시간을 골라 줘. 모르면 ‘모르겠어’를 누르면 돼");
+  if (RB.me.unknownTime) { RB.me.hour = 12; RB.me.minute = 0; }
+  rbNext(4);
+}
+function rbGoYName() {
+  const v = ($("rbYName").value || "").trim();
+  if (!v) return toast("부르던 호칭을 적어 줘");
+  RB.you.name = v.slice(0, 12); rbNext(5);
+}
+function rbSetYGender(v) { RB.you.gender = v; renderRB(); setTimeout(() => rbNext(6), 180); }
+function rbSetYHour(h) { RB.ans.yhour = h; RB.ans.yunknown = false; renderRB(); }
+function rbSetYUnknown() { RB.ans.yunknown = true; RB.ans.yhour = 12; renderRB(); setTimeout(() => rbNext(8), 220); }
+function rbGoYHour() {
+  if (!RB.ans.yunknown && RB.ans.yhour == null) return toast("시간을 골라 줘. 모르면 ‘시간은 몰라’를 눌러");
+  rbNext(8);
+}
+function rbSetReason(v) { RB.ans.reason = v; renderRB(); setTimeout(() => rbNext(9), 180); }
+function rbSetInit(v) { RB.ans.initiator = v; renderRB(); setTimeout(() => rbNext(10), 180); }
+function rbSetBreakDay(d) { RB.ans.bday = d; RB.ans.bunknown = false; renderRB(); }
+function rbSetBreakUnknown() { RB.ans.bunknown = true; renderRB(); }
+function rbGoBreak() {
+  const y = +$("bY").value, m = +$("bM").value;
+  RB.ans.byear = y; RB.ans.bmonth = m;
+  rbNext(11);
+}
+function rbGoWorry(skip) {
+  const t = $("rbWorry");
+  RB.worry = skip ? "" : (t ? t.value.trim().slice(0, 200) : "");
+  rbNext(12);
+}
+function rbDomain(d) {
+  const el = $("rbEmail"); if (!el) return;
+  const v = (el.value || "").trim();
+  const at = v.indexOf("@");
+  el.value = (at > 0 ? v.slice(0, at) : v) + "@" + d;
+  RB.email = el.value;
+}
+
+/* ---------- 제출 → 로딩 → 결과 ---------- */
+function rbSubmit() {
+  const em = $("rbEmail");
+  RB.email = em ? (em.value || "").trim() : "";
+  if (RB.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(RB.email)) return toast("메일 주소를 확인해 줘. 비워 두어도 돼");
+
+  const meIn = {
+    year: RB.me.year, month: RB.me.month, day: RB.me.day,
+    hour: RB.me.unknownTime ? 12 : (RB.me.hour || 12), minute: 0,
+    isLunar: !!RB.me.isLunar, unknownTime: !!RB.me.unknownTime,
+    gender: RB.me.gender || "female", name: RB.me.name
+  };
+  const youIn = {
+    year: RB.you.year, month: RB.you.month, day: RB.you.day,
+    hour: RB.ans.yunknown ? 12 : RB.ans.yhour, minute: 0,
+    isLunar: false, unknownTime: !!RB.ans.yunknown,
+    gender: RB.you.gender || "male", name: RB.you.name
+  };
+
+  try {
+    const cA = computeChart(meIn), cB = computeChart(youIn);
+    RB.me.chart = cA; RB.you.chart = cB;
+    RB.me.zw = zwdsChart(cA); RB.you.zw = zwdsChart(cB);
+    if (!RB.me.zw || !RB.you.zw) throw new Error("명반을 세우지 못했어");
+    RB.out = rbEngine(RB.me, RB.you, RB.ans);
+    rbLoading();
+  } catch (e) {
+    console.error(e);
+    toast("명반 계산에 실패했어: " + e.message);
+  }
+}
+
+function rbLoading() {
+  const body = $("rbBody");
+  const z = RB.me.zw;
+  const cells = ZW_CELL_ORDER.map(i => `<div class="rb-lc">${z.palaces[i].kr}</div>`).join("");
+  body.innerHTML = `<div class="rb-loading">
+    <p class="q-kicker">두 사람의 명반을 겹치는 중</p>
+    <h2 class="rb-load-h">${esc(RB.me.name)}야, 다 읽었어</h2>
+    <div class="rb-load-grid">${cells}</div>
+    <p class="rb-load-sub" id="rbLoadSub">네 명반 열두 궁</p>
+  </div>`;
+  const steps = ["네 명반 열두 궁", `${RB.you.name}의 명반 열두 궁`, "두 판을 포개는 중", "겹친 자리를 읽는 중"];
+  let i = 0;
+  const t = setInterval(() => {
+    i++;
+    const el = $("rbLoadSub");
+    if (el && steps[i]) el.textContent = steps[i];
+    if (i >= steps.length) {
+      clearInterval(t);
+      setTimeout(() => { renderRBResult(); if (typeof goScreen === "function") goScreen("screenReunion"); }, 520);
+    }
+  }, 520);
+}
+
+/* ---------- 결과 ---------- */
+function rbBand(sc) {
+  if (sc >= 80) return { t: "문이 꽤 열려 있어", s: "지금은 닫힌 것처럼 보여도, 명반은 다시 이어질 자리를 남겨 두고 있어" };
+  if (sc >= 65) return { t: "닫히지 않은 문", s: "먼저 움직이는 쪽이 있으면 열릴 수 있는 문이야" };
+  if (sc >= 50) return { t: "반쯤 열린 문", s: "기다리기만 하면 닫히고, 한 번 제대로 말을 걸면 열려" };
+  if (sc >= 35) return { t: "문은 있지만 잠겨 있어", s: "여는 열쇠는 상대가 아니라 두 사람 사이의 그 자리에 있어" };
+  return { t: "지금은 문이 닫혀 있어", s: "다만 닫힌 문과 없어진 문은 달라. 이 별은 아직 자리를 지키고 있어" };
+}
+function rbMgBand(mg) {
+  if (mg >= 80) return "아직 마음이 다 식지 않았어";
+  if (mg >= 60) return "미련이 남아 있어";
+  if (mg >= 40) return "옅게 남아 있어";
+  return "거의 정리된 쪽이야";
+}
+
+function rbChartHTML(z, who, sub) {
+  const cells = ZW_CELL_ORDER.map(i => {
+    const p = z.palaces[i];
+    const key = [0, 2, 10, 7, 8].includes(p.order);
+    const major = p.major.slice(0, 2).map(n => `<div class="st">${n}${rbHuaMark(z, n)}</div>`).join("");
+    const minor = p.minor.slice(0, 1).map(n => `<div class="st mn">${n}</div>`).join("");
+    return `<div class="zw-cell ${p.order === 0 ? "ming" : ""} ${key ? "key" : ""} ${p.order === 2 ? "love" : ""}">
+      <div class="pal">${p.kr}</div>${major || '<div class="st empty">空</div>'}${minor}
+      <div class="pal br">${BRANCHES_KR[p.idx]}</div></div>`;
+  }).join("");
+  return `<div class="rb-chart">
+    <div class="rb-chart-head"><b>${esc(who)}</b><span>${sub}</span></div>
+    <div class="zw-board">${cells}</div>
+  </div>`;
+}
+function rbHuaMark(z, n) {
+  const h = ZW_HUA_KEYS.map(k => z.hua[k]).find(x => x.name === n);
+  return h ? `<i class="zw-hua ${h.key}">${h.mark}</i>` : "";
+}
+
+function rbPalCard(z, order, tag) {
+  const m = rbMajor(z, order);
+  const st = rbZwMajor(z, order);
+  return `<div class="rb-pc">
+    <div class="rb-pc-t">${tag} · ${rbLabel(z, order)}</div>
+    <div class="rb-pc-s">${m.borrowed ? `빈 궁 · 맞은편 ${m.from.kr}궁에서 빌린 ` : ""}${esc(m.stars.join("·") || "별 없음")}</div>
+    <p class="rb-pc-b">${m.stars.length ? rbSay(order === 2 ? st.love : order === 10 ? st.mind : st.core) : "이 자리는 비어 있어. 맞은편 별로 대신 읽어."}</p>
+  </div>`;
+}
+
+function rbSections(E) {
+  const { A, B, me, you, ans, reason, init, toMe, toYou } = E;
+  const nMe = esc(me.name), nYou = esc(you.name);
+  const myMing = rbStarName(A, 0), yrMing = rbStarName(B, 0);
+  const myMingStar = rbStar(A, 0), yrMingStar = rbStar(B, 0);
+  const myLoveStar = rbStar(A, 2), yrLoveStar = rbStar(B, 2);
+
+  const rel = branchRelations(E.myLove.idx, E.yrLove.idx);
+  const relTxt = rel.includes("충") ? "정면으로 부딪히는 축"
+    : rel.includes("육합") ? "서로를 붙잡는 축"
+      : rel.includes("삼합") ? "주변 사람이 이어 주는 축"
+        : rel.includes("형") ? "닮아서 더 아픈 축"
+          : rel.includes("파") ? "한쪽이 먼저 무너지는 축"
+            : rel.includes("해") ? "말이 새어 나가는 축"
+              : "아직 이름이 없는 축";
+
+  const hitHTML = E.toMe.map(h => `<li><b>${h.kr}</b> — ${nYou}의 ${h.star}${josaI(h.star)} 네 <em>${rbPN(h.pal)}</em>에 떨어졌어. ${rbHuaMeaning(h.key, h.pal.order)}</li>`).join("");
+  const backHTML = E.toYou.map(h => `<li><b>${h.kr}</b> — 네 ${h.star}${josaI(h.star)} ${nYou}의 <em>${rbPN(h.pal)}</em>에 앉았어. ${rbHuaMeaning(h.key, h.pal.order, true)}</li>`).join("");
+
+  return `
+  <div class="res-hero"><div class="bg"></div><div class="in">
+    <div class="eyebrow">結 · 再會 紫微</div>
+    <p class="line1">${nMe}야, 왔네.</p>
+    <p class="line2">${nMe}${josaWa(me.name)} <em>${nYou}</em>${josaI(you.name)} 명반,<br>방금 겹쳐 봤어.</p>
+    <div class="rb-duo">
+      <div class="p"><b>${nMe}</b><span>${me.chart.lunar.year}.${me.chart.lunar.month}.${me.chart.lunar.day} 음력 · ${A.bureauKr}${A.assumed ? " · 낮 12시 기준" : ""}</span></div>
+      <div class="x">×</div>
+      <div class="p"><b>${nYou}</b><span>${you.chart.lunar.year}.${you.chart.lunar.month}.${you.chart.lunar.day} 음력 · ${B.bureauKr}${B.assumed ? " · 낮 12시 기준" : ""}</span></div>
+    </div>
+  </div></div>
+
+  <div class="sec rv">
+    <div class="kicker">壹 · 두 사람의 명반</div>
+    <h2 class="sec-title">태어난 순간, 별이 놓인 자리</h2>
+    <p class="body small dim">음력 생일과 시지로 열두 궁을 세웠어. 금테가 명궁, 붉은 테가 부처궁이야. 별 옆의 표시는 사화(化祿·化權·化科·化忌)의 자리.</p>
+    ${rbChartHTML(A, me.name + "의 명반", `${A.lunar.month}월 ${A.lunar.day}일 음력 · ${A.bureauKr}`)}
+    ${rbChartHTML(B, you.name + "의 명반", `${B.lunar.month}월 ${B.lunar.day}일 음력 · ${B.bureauKr}${B.assumed ? " · 낮 12시 기준" : ""}`)}
+  </div>
+
+  <div class="sec rv">
+    <div class="kicker">命 · 夫妻 · 福德</div>
+    <h2 class="sec-title">${nMe}${josaI(me.name)} 사랑할 때 뜨는 별</h2>
+    <div class="rb-pcs">
+      ${rbPalCard(A, 0, "타고난 나")}
+      ${rbPalCard(A, 2, "사랑하는 방식")}
+      ${rbPalCard(A, 10, "혼자 삭이는 마음")}
+    </div>
+    <h2 class="sec-title" style="margin-top:30px">${nYou}${josaI(you.name)} 사랑할 때 뜨는 별</h2>
+    <div class="rb-pcs">
+      ${rbPalCard(B, 0, "타고난 그 사람")}
+      ${rbPalCard(B, 2, "사랑하는 방식")}
+      ${rbPalCard(B, 10, "말 안 하는 마음")}
+    </div>
+  </div>
+
+  <div class="sec rv">
+    <div class="kicker">疊 · 겹쳐 보기</div>
+    <h2 class="sec-title">헤어져도 별은<br>서로의 명반에 남아 있어</h2>
+    <p class="body" style="margin-top:14px"><b>${nYou}의 사화가 네 명반에 떨어진 자리</b></p>
+    <ul class="rb-hits">${hitHTML}</ul>
+    <p class="body" style="margin-top:22px"><b>네 사화가 ${nYou}의 명반에 떨어진 자리</b></p>
+    <ul class="rb-hits">${backHTML}</ul>
+    <div class="rb-hit-note">
+      <div class="k">${nYou}의 명궁 자리</div>
+      <p>${nYou}의 명궁은 네 명반에서 <b>${rbPalAt(A, B.mingPalace.idx).kr}궁</b> 자리에 앉아. ${rbAngleTxt(B.mingPalace.idx, A.mingPalace.idx)}</p>
+      <div class="k" style="margin-top:14px">두 부처궁의 관계</div>
+      <p>네 부처궁은 ${BRANCHES_KR[E.myLove.idx]}(${rbStarName(A, 2)}), ${nYou}의 부처궁은 ${BRANCHES_KR[E.yrLove.idx]}(${rbStarName(B, 2)}). 두 자리는 <b>${relTxt}</b>${josaI(relTxt)}야${rel.length ? " — " + rel.join("·") : ""}. ${rbRelStory(rel)}</p>
+    </div>
+  </div>
+
+  <div class="sec rv">
+    <div class="kicker">數 · 네가 제일 궁금한 셋</div>
+    <h2 class="sec-title">숫자로 먼저<br>뽑아 뒀어</h2>
+    <div class="rb-nums">
+      <div class="rb-num"><span>다시 만날 가능성</span><b>${E.sc}<i>%</i></b><em>${rbBand(E.sc).t}</em></div>
+      <div class="rb-num"><span>${nYou}에게 남은 미련</span><b>${E.mg}<i>%</i></b><em>${rbMgBand(E.mg)}</em></div>
+      <div class="rb-num wide"><span>연락이 오는 날</span><b class="dt">${rbDayStr(E.contactDay.dt)}</b><em>${E.contactSijin} 무렵</em></div>
+    </div>
+    <div class="rb-rise">
+      <span>재회운이 오르기 시작하는 날까지</span>
+      <b>${E.risingIn}일</b>
+      <em>${E.risingDate.getMonth() + 1}월 ${E.risingDate.getDate()}일 (${WEEK_KR[E.risingDate.getDay()]}) 무렵부터</em>
+    </div>
+  </div>
+
+  <div class="sec rv">
+    <div class="kicker">週 · 앞으로 4주</div>
+    <h2 class="sec-title">${nYou}의 마음이<br>움직이는 순서</h2>
+    <div class="rb-weeks">
+      ${E.weeks.map(w => `<div class="rb-week">
+        <div class="rb-wk-h"><b>${w.i}주</b><span>${w.from} ~ ${w.to}</span><em>${w.name}</em></div>
+        <p>${w.hits.length ? `이 주에는 ${nYou}의 ${w.hits.map(h => h.kr).join("·")}이 네 ${w.palace}궁을 스쳐. ${rbHuaMeaning(w.hits[0].key, w.hits[0].order)}` : `이 주에 네 ${w.palace}궁(${esc(w.stars)})은 크게 움직이지 않아. 그만큼 네가 조용히 있을 수 있는 주야.`}</p>
+      </div>`).join("")}
+    </div>
+  </div>
+
+  <div class="sec rv">
+    <div class="kicker">碍 · 두 사람 사이에 낀 별</div>
+    <h2 class="sec-title">${E.block.star}${josaI(E.block.star)}<br>사이에 끼어 있어</h2>
+    <div class="rb-block">
+      <div class="rb-block-star">${E.block.star}<span>${esc(E.block.pal.kr)}궁 · ${BRANCHES_KR[E.block.pal.idx]}</span></div>
+      <p><b>이 별이 하는 짓</b> ${E.block.act}.</p>
+      <p><b>이 별이 약해지는 때</b> ${E.block.weak}.</p>
+      <p><b>누르는 법</b> ${E.block.how}.</p>
+    </div>
+  </div>
+  ${rbReportHTML(E)}`;
+}
+
+function rbAngleTxt(a, b) {
+  const rel = branchRelations(a, b);
+  if (rel.includes("충")) return "정면으로 마주 보는 자리라, 만날 때마다 서로의 다른 점이 먼저 보여.";
+  if (rel.includes("육합")) return "서로를 붙잡는 자리라, 떨어져도 자꾸 다시 당겨.";
+  if (rel.includes("삼합")) return "세 방향이 함께 도는 자리라, 두 사람 사이에 제삼자가 자연스럽게 끼어들어.";
+  if (rel.includes("형")) return "닮은 자리라 편한데, 같은 지점에서 같이 상처받아.";
+  if (rel.includes("파")) return "한쪽이 먼저 무너지는 자리라, 감정이 앞서면 관계가 먼저 흔들려.";
+  if (rel.includes("해")) return "말이 새는 자리라, 안 한 말이 오해로 돌아오기 쉬워.";
+  return "아직 이름이 붙지 않은 자리라, 두 사람이 어떻게 쓰느냐에 따라 달라져.";
+}
+function rbRelStory(rel) {
+  if (rel.includes("충")) return "부딪히는 게 싫어서 피했지만, 이 축은 피한다고 사라지지 않아. 다르다는 걸 인정하는 순간부터 힘이 빠져.";
+  if (rel.includes("육합")) return "끌어당기는 힘이 남아 있다는 뜻이야. 이 힘은 시간이 지나도 잘 안 없어져.";
+  if (rel.includes("삼합")) return "주변 사람이나 같은 일을 통해 다시 이어질 자리가 있어.";
+  if (rel.includes("형")) return "서로를 이해하는 만큼 같은 곳에서 같이 아파. 그래서 조언보다 침묵이 나을 때가 있어.";
+  if (rel.includes("해")) return "한마디가 의도와 다르게 닿는 자리야. 문자보다 목소리가 나아.";
+  return "정해진 관계가 아니라 둘이 만드는 자리야. 지금은 비어 있어서, 무엇을 넣느냐가 그대로 남아.";
+}
+function rbHuaMeaning(key, order, reverse) {
+  const love = order === 2, mind = order === 10, friend = order === 7, work = order === 8;
+  if (key === "lu") return love ? "복이 사랑 자리에 내려앉은 자리야. 네가 주는 방식을 상대가 가장 반기는 지점이야."
+    : mind ? "마음의 그릇에 복이 들었어. 이 사람과 있으면 이상하게 편안해지는 이유가 여기 있어."
+      : friend ? "주변 인연을 통해 작은 도움이 오는 자리야." : "생활의 한 자리에 여유가 생기는 자리야.";
+  if (key === "quan") return love ? "주도권이 이 자리에 실려. 누가 먼저 마음을 정하는지가 여기서 갈려."
+    : mind ? "마음속에서 이 사람에 대한 기준이 세지게 되는 자리야." : "그 자리에서 밀어붙이는 힘이 세져.";
+  if (key === "ke") return love ? "말이 부드럽게 닿는 자리야. 같은 내용도 이 자리를 거치면 덜 아파."
+    : mind ? "혼자 정리하던 마음에 이름이 붙는 자리야." : "이름과 평판이 붙는 자리야.";
+  return love ? "집착이 사랑 자리에 걸린 자리야. 놓고 싶은데 손이 안 떨어지는 이유가 여기 있어."
+    : mind ? "혼자 삭이는 자리에 걸렸어. 말하지 않고 쌓아 두는 쪽으로 가."
+      : friend ? "주변 사람이 오해를 키우는 자리야. 전달은 본인이 하는 게 나아."
+        : "일과 일정이 사람 사이를 밀어내기 쉬운 자리야.";
+}
+
+/* ---------- 4부 19장 ---------- */
+function rbChapters(E) {
+  const { A, B, me, you, ans, reason, init, toMe, toYou } = E;
+  const nMe = esc(me.name), nYou = esc(you.name);
+  const myMing = rbStarName(A, 0), yrMing = rbStarName(B, 0);
+  const z0 = rbZwMajor(A, 0), z1 = rbZwMajor(B, 0);          // 명궁 성격
+  const zl0 = rbZwMajor(A, 2), zl1 = rbZwMajor(B, 2);        // 부처궁
+  const zm0 = rbZwMajor(A, 10), zm1 = rbZwMajor(B, 10);      // 복덕궁
+  const s0 = rbStar(A, 0), s1 = rbStar(B, 0);                // 이별 뒤 말투
+  const l0 = rbStar(A, 2);
+  const l1 = rbStar(B, 2), m1 = rbStar(B, 10);
+  const T = t => rbSay(t);
+  const dot = t => { const v = T(String(t || "")); return v && !/[.!?]$/.test(v) ? v + "." : v; };
+
+  const luMe = toMe.find(h => h.key === "lu"), jiMe = toMe.find(h => h.key === "ji");
+  const luYou = toYou.find(h => h.key === "lu"), jiYou = toYou.find(h => h.key === "ji");
+  const nowY = new Date().getFullYear();
+  const nowStem = ((nowY - 4) % 10 + 10) % 10;
+  const nowNames = ZW_HUA_TABLE[nowStem];
+  const nowJi = nowNames[3], nowJiPal = rbPalAt(B, B.pos[nowJi]);
+  const nowLuPal = rbPalAt(B, B.pos[nowNames[0]]);
+  const breakJi = E.breakHua ? E.breakHua.find(h => h.key === "ji") : null;
+
+  const ch = [];
+  const P = (...ps) => ps.filter(Boolean).map(p => `<p class="body">${p}</p>`).join("");
+
+  /* 1 */
+  ch.push({
+    no: 1, part: 1, title: `${nMe}의 명반, 사랑할 때 뜨는 별`,
+    sub: `명궁의 ${myMing} · 부처궁, ${nMe}${josaEun(me.name)} 사랑하는 방식 · 복덕궁, 혼자 삭이는 마음`,
+    html: P(
+      `네 명궁에 앉은 건 <b>${myMing}</b>. ${dot(z0.core)}`,
+      `${dot(z0.way)} 이 결은 사랑에서도 그대로 나와. ${dot(z0.love)}`,
+      `사랑하는 방식은 부처궁이 정해. 네 부처궁에 앉은 <b>${rbStarName(A, 2)}</b>${josaEun(rbStarName(A, 2))} 이렇게 말해. ${dot(zl0.love)} <b>${l0.tone}</b>이라, 좋아할수록 그 방식이 진해져.`,
+      `혼자 삭이는 마음은 복덕궁에 있어. <b>${rbStarName(A, 10)}</b>. ${dot(zm0.mind)}`,
+      `그늘도 같이 봐야 해. ${dot(z0.shadow)} 상대가 이 그늘을 알면 오해가 줄고, 모르면 같은 자리에서 또 다쳐.`
+    )
+  });
+
+  /* 2 */
+  ch.push({
+    no: 2, part: 1, title: `${nYou}의 명반, 사랑할 때 뜨는 별`,
+    sub: `명궁의 ${yrMing} · 부처궁, ${nYou}${josaEun(you.name)} 사랑하는 방식 · 복덕궁, 말 안 하는 마음`,
+    html: P(
+      `${nYou}의 명궁에 앉은 건 <b>${yrMing}</b>. ${dot(z1.core)}`,
+      `${dot(z1.way)} 그래서 이별 뒤에도 겉으로는 크게 흔들리지 않는 것처럼 보여. ${dot(z1.shadow)}`,
+      `${nYou}의 부처궁은 <b>${rbStarName(B, 2)}</b>. ${dot(zl1.love)} <b>${l1.tone}</b>이라, 마음을 여는 데 시간이 걸리고 한 번 열면 오래가.`,
+      `복덕궁의 <b>${rbStarName(B, 10)}</b>${josaEun(rbStarName(B, 10))} 말 안 하는 마음을 맡아. ${dot(zm1.mind)}`,
+      `그래서 ${nYou}의 미련은 티가 잘 안 나. ${dot(s1.now)} 그래서 네게는 오히려 아무렇지 않은 것처럼 보였을 거야.`
+    )
+  });
+
+  /* 3 */
+  ch.push({
+    no: 3, part: 1, title: "끌어당긴 축, 금이 간 축",
+    sub: "두 사람을 붙여 놓은 축 · 금이 가기 쉬운 축 · 두 축이 같이 돌 때 생기는 일",
+    html: P(
+      `두 사람을 붙여 놓은 건 ${nYou}의 <b>${luMe.kr}</b>이야. ${nYou}의 ${luMe.star}에서 나온 복이 네 <b>${rbPN(luMe.pal)}</b>에 떨어졌어. ${rbHuaMeaning("lu", luMe.order)} 이 자리가 두 사람이 편하게 가까워진 이유야.`,
+      `반대쪽도 있어. 네 <b>${luYou.kr}</b>이 ${nYou}의 <b>${rbPN(luYou.pal)}</b>에 앉아. ${rbHuaMeaning("lu", luYou.order, true)} 한쪽만 좋았던 게 아니라, 서로에게 뭔가를 주고 있었어.`,
+      `금이 간 축은 부처궁끼리의 관계에서 먼저 드러나. ${E.relStory}`,
+      `두 축이 같이 돌면 이런 일이 생겨. 좋을 때는 상대가 내 빈자리를 아주 정확히 채워 주고, 나쁠 때는 그 정확함이 아프게 꽂혀. 그래서 이 사이는 '그냥 친구'도 '그냥 남'도 되기 어려워.`,
+      `${nMe}의 그늘을 다시 보면, ${dot(z0.shadow)} 이 그늘이 상대의 침묵과 만나면 네 안에서 결론을 먼저 만들어. 그 결론이 실제 이별 사유보다 더 세게 남았을 수 있어.`
+    )
+  });
+
+  /* 4 */
+  const ch4 = [`${E.breakHua ? `헤어진 해(${ans.byear})의 간지는 ${STEMS_KR[((ans.byear - 4) % 10 + 10) % 10]}의 해였어. 그 해의 사화가 네 명반에 이렇게 들어왔어.` : "헤어진 때를 몰라도, 지금 네 명반에 걸린 자리로 짚을 수 있어."}`];
+  if (breakJi && breakJi.pal) {
+    ch4.push(`그해의 <b>화기</b>${josaEun("화기")} ${breakJi.star}${josaI(breakJi.star)} 끌고 네 <b>${rbPN(breakJi.pal)}</b>에 들어왔어. ${rbHuaMeaning("ji", breakJi.pal.order)} 그 자리가 그 무렵 가장 피곤했던 곳이야.`);
+  }
+  ch4.push(`이별의 시작은 <b>${reason.label}</b> — ${reason.line}. 이건 명반의 한 자리만으로 설명되지 않아. 두 사람의 부처궁이 ${E.relTxt}이라, 그 자리가 흔들릴 때 감정이 더 크게 부딪혔어.`);
+  ch4.push(`누구 탓도 아닌 것: ${nYou}의 명궁 별이 가진 그늘부터 보자. ${dot(z1.shadow)} 이건 상대를 미워해서가 아니라, 스스로를 지키는 방식이었어.`);
+  ch4.push(`누구 몫인 것: ${dot(init.line)} 이건 명반이 아니라 두 사람이 정할 수 있는 부분이야.`);
+  ch.push({
+    no: 4, part: 1, title: "헤어짐을 부른 자리",
+    sub: "그때 부딪힌 궁 · 그해 사화가 건드린 곳 · 누구 탓도 아닌 것, 누구 몫인 것",
+    html: P(...ch4)
+  });
+
+  /* 5 */
+  ch.push({
+    no: 5, part: 1, title: "재회를 막는 별 하나",
+    sub: "두 사람 사이에 낀 별 · 이 별이 하는 짓 · 이 별이 약해지는 때",
+    html: P(
+      `두 사람 사이에 낀 건 <b>${E.block.star}</b>${josaI(E.block.star)}야. 네 <b>${rbPN(E.block.pal)}</b>(${BRANCHES_KR[E.block.pal.idx]})에서 ${E.block.from === "you" ? `${nYou} 쪽 교우궁에서 건너온 ` : ""}이 자리를 차지하고 있어.`,
+      `${dot(E.block.act)} 이 별이 두 사람 사이를 자꾸 어긋나게 해. 둘 다 나쁜 의도가 없는데도 결과가 나빠지는 건 이 별 때문이야.`,
+      `이 별이 약해지는 때는 <b>${E.weakMonth}월 무렵</b>. ${E.block.weak}. 그 시기를 피해서 말을 거는 게 좋아.`,
+      `누르는 법은 <b>${E.block.how}</b> 이건 재회를 위한 기술이기 전에, 네 마음을 덜 지치게 하는 방법이야.`
+    )
+  });
+
+  /* 6 */
+  ch.push({
+    no: 6, part: 2, title: `헤어지던 날, ${nYou}의 속마음`,
+    sub: "겉으로 한 말 · 속으로 삼킨 말 · 그날 놓친 것",
+    html: P(
+      `겉으로 한 말은 아마 <b>${s1.tone}</b> 쪽이었을 거야. ${nYou}의 명궁 ${yrMing}${josaEun(yrMing)} 감정을 그 자리에서 다 꺼내지 않아. ${dot(z1.core)}`,
+      `속으로 삼킨 말: ${dot(zl1.love)} 그 말을 꺼내지 못한 이유는 그늘에 있어. ${dot(z1.shadow)}`,
+      `${dot(init.line)} ${init.label === "그 사람이 먼저" ? "먼저 꺼낸 쪽은 보통 미안함을 오래 안고 살아." : "먼저 꺼낸 쪽의 말은, 그 뒤로도 상대의 기억에 남아."}`,
+      `그날 ${nYou}${josaI(you.name)} 놓친 건 결론이 아니라 <b>확인</b>이었어. ${reason.label === "잠수이별, 일방적인 통보" ? "설명을 미루는 동안, 네 머릿속에서 더 나쁜 이유가 자리를 잡았어." : "서로 다른 이유를 따로 만들었고, 그 이유가 나중에 진짜처럼 굳었어."}`
+    )
+  });
+
+  /* 7 */
+  ch.push({
+    no: 7, part: 2, title: `지금, ${nYou}${josaI(you.name)} ${nMe}${josaEul(me.name)} 떠올릴 때`,
+    sub: `요즘 ${nYou}의 하루 · ${nMe}${josaI(me.name)} 떠오르는 순간 · 지금 마음 한 줄`,
+    html: P(
+      `${nYou}의 복덕궁 ${rbStarName(B, 10)}${josaEun(rbStarName(B, 10))} 마음의 상태를 보여 줘. ${dot(zm1.mind)} 그래서 요즘 하루는 이렇게 흘러. ${dot(s1.now)}`,
+      `올해(${nowY})의 사화는 ${nYou}의 명반에서 <b>${rbPN(nowLuPal)}</b>과 <b>${rbPN(nowJiPal)}</b>을 건드려. 특히 화기 ${nowJi}${josaI(nowJi)} 들어온 ${rbPN(nowJiPal)}은 올해 ${nYou}${josaI(you.name)} 가장 예민한 자리야. ${rbHuaMeaning("ji", nowJiPal.order)}`,
+      `${nMe}${josaI(me.name)} 떠오르는 순간은 그 자리에서 파생돼. 혼자 있는 밤, 익숙한 음식, 누군가 네 이름을 꺼낼 때 — 그때 ${nYou}${josaEun(you.name)} 지우고 싶은 기억을 억지로 덮어.`,
+      `지금 마음 한 줄: <b>${dot(s1.now)}</b>`
+    )
+  });
+
+  /* 8 */
+  ch.push({
+    no: 8, part: 2, title: `${nYou}에게 남은 미련`,
+    sub: "미련의 크기 · 미련이 붙은 자리 · 줄어드는 조건, 커지는 조건",
+    html: P(
+      `남은 미련은 <b>${E.mg}%</b>. ${rbMgBand(E.mg)}.`,
+      `미련이 붙은 자리는 <b>${rbPN(E.myLove)}</b>이야. ${E.toMe.filter(h => h.key === "ji").map(h => `${nYou}의 화기(${h.star})${josaI("기")} 네 ${rbPN(h.pal)}에 걸렸어`).join(", ") || "화기 자리는 아니지만, 명궁의 별이 그 자리를 지키고 있어"}.`,
+      `${nYou}의 복덕궁 ${rbStarName(B, 10)}${josaEun(rbStarName(B, 10))} 정리하는 방식이야. ${dot(zm1.mind)} 그래서 미련은 '보고 싶다'로는 잘 안 나타나고, '아직 끝나지 않았다'는 느낌으로 남아.`,
+      `미련이 커지는 조건: 이별 사유를 다시 들춰내는 말, 옛날 사진, 주변 사람의 전언. 미련이 줄어드는 조건: 결론 없는 안부, 상대가 이미 정리된 사람처럼 대하는 태도.`
+    )
+  });
+
+  /* 9 */
+  ch.push({
+    no: 9, part: 2, title: `${nYou}${josaI(you.name)} 후회하는 한 가지`,
+    sub: "가장 걸려 있는 장면 · 그걸 말 못 하는 까닭 · 네가 알아 둘 것",
+    html: P(
+      `가장 걸려 있는 장면은 이거야. <b>${dot(l1.regret)}</b>`,
+      `그걸 말 못 하는 까닭은 명궁의 그늘에 있어. ${dot(z1.shadow)}`,
+      `${nYou}의 화기${josaEun("화기")} ${jiYou.star} — ${rbPN(jiYou.pal)}에 있어. 이 자리가 후회의 방향을 정해. ${rbHuaMeaning("ji", jiYou.order)}`,
+      `네가 알아 둘 것: 이 후회는 사과로 다 풀리지 않아. ${nYou}${josaEun(you.name)} 결론보다 '아직 미안해하고 있다'는 걸 확인하고 싶어 해.`
+    )
+  });
+
+  /* 10 */
+  ch.push({
+    no: 10, part: 2, title: `앞으로 4주, ${nYou}의 마음 흐름`,
+    sub: "1주·2주 · 3주·4주 · 흐름을 타는 법",
+    html: E.weeks.map(w => `<p class="body"><b>${w.i}주 (${w.from}~${w.to}) · ${w.name}</b> — ${w.hits.length
+      ? `${nYou}의 ${w.hits.map(h => h.kr).join("·")}${josaI("록")} 네 ${w.palace}궁을 스쳐. ${rbHuaMeaning(w.hits[0].key, w.hits[0].order)}`
+      : `네 ${w.palace}궁(${w.stars})은 크게 움직이지 않아. 그만큼 네가 조용히 있을 수 있는 주야.`}</p>`).join("")
+      + P(`흐름을 타는 법은 하나야. 3주째보다 4주째에 한 번 더 강하게 움직여. 그래서 그 전에 마음을 정리해 두는 게 좋아.`)
+  });
+
+  /* 11 */
+  ch.push({
+    no: 11, part: 3, title: "다시 만날 가능성",
+    sub: "별이 말하는 숫자 · 가능성을 올리는 것 · 가능성을 깎는 것",
+    html: P(
+      `<b>${E.sc}%</b> — ${rbBand(E.sc).t}. ${rbBand(E.sc).s}.`,
+      `이 숫자는 확률이 아니라 온도야. 두 명반이 지금 서로에게 얼마나 열려 있는지를 읽은 값이지, 정해진 결과가 아니야.`,
+      `가능성을 올리는 것: 네 ${rbPN(luMe.pal)}의 복을 건드리는 것 — ${rbHuaMeaning("lu", luMe.order)} 그래서 연락은 결론을 담지 않고, 그 자리에 어울리는 말로 시작하는 게 좋아.`,
+      `가능성을 깎는 것: ${reason.sc < 0 ? `${reason.label}의 기억을 다시 꺼내는 것` : "과거의 다툼을 세세히 복기하는 것"}, 그리고 상대를 시험하는 연락. ${dot(E.block.act)} 이걸 반복하면 문이 먼저 닫혀.`
+    )
+  });
+
+  /* 12 */
+  ch.push({
+    no: 12, part: 3, title: "연락이 오는 날",
+    sub: "가장 힘이 실린 날 · 그다음 날들 · 그날 전에 해 둘 것",
+    html: P(
+      `가장 힘이 실린 날은 <b>${rbDayStr(E.contactDay.dt)}</b>, ${E.contactSijin} 무렵이야. ${nYou}의 명궁 자리(${BRANCHES_KR[B.mingPalace.idx]})에 일진이 닿는 날로 잡았어.`,
+      `그다음 날들도 남아 있어. ${rbDayStr(rbDateAdd(E.contactDay.dt, 1))}과 ${rbDayStr(rbDateAdd(E.contactDay.dt, 2))}까지가 같은 결이야. 이 사흘 안에 움직임이 없으면, 다음 자리는 재회운이 오르는 ${E.risingDate.getMonth() + 1}월 ${E.risingDate.getDate()}일 무렵이야.`,
+      `그날 전에 해 둘 것: 네 ${rbPN(E.myLove)}(사랑 자리)을 비워 두는 것. 이별 이야기, 확인 요구, 과거 사진 — 이 셋을 그날만큼은 꺼내지 마.`,
+      `연락이 왔을 때 첫 대답은 짧게. ${nYou}의 부처궁 ${rbStarName(B, 2)}${josaEun(rbStarName(B, 2))} 길게 말하는 쪽을 부담스러워해.`
+    )
+  });
+
+  /* 13 */
+  ch.push({
+    no: 13, part: 3, title: "온다면, 이런 말로",
+    sub: `${nYou}${josaI(you.name)} 말을 거는 방식 · 첫 메시지 예상 · 그 말에 답하는 법`,
+    html: P(
+      `${nYou}${josaI(you.name)} 말을 거는 방식: <b>${s1.contact}</b>. 명궁 ${yrMing}의 결이 그래.`,
+      `온다면 첫 마디는 이런 쪽이야.`
+    ) + `<div class="rb-msg">“${esc(s1.first)}”<span>이런 말투가 가장 자연스러워</span></div>
+      <div class="rb-msg">“${esc(rbFirstAlt(s1))}”<span>용건을 만들어 거는 쪽</span></div>
+      <div class="rb-msg">“${esc(rbFirstAlt2(s1, l1))}”<span>밤에 짧게 남기는 쪽</span></div>`
+      + P(`그 말에 답하는 법: 바로 길게 답하지 마. 하루 안에, 두 줄로, 질문 하나를 남겨. ${dot(l1.minute)}`)
+  });
+
+  /* 14 */
+  ch.push({
+    no: 14, part: 3, title: "먼저 연락한다면 이날",
+    sub: "보내기 좋은 날 · 피할 날 · 첫 문장",
+    html: P(
+      `네가 먼저 보낸다면 <b>${rbDayStr(E.goodDay.dt)}</b>이 좋아. ${nYou}의 부처궁 자리에 일진이 부드럽게 닿는 날이야.`,
+      `피할 날은 <b>${rbDayStr(E.badDay.dt)}</b>. 이 날은 네 부처궁과 일진이 부딪혀, 같은 말도 세게 닿아.`,
+      `첫 문장은 이렇게. “${esc(rbMyFirst(l1, nYou))}” — 용건은 하나만, 질문은 하나만.`,
+      `보내고 나서 사흘은 기다려. 이 사흘을 못 견디고 다시 보내는 게, 재회에서 가장 흔한 실수야.`
+    )
+  });
+
+  /* 15 */
+  ch.push({
+    no: 15, part: 3, title: "다시 만난 뒤, 또 헤어질 위험",
+    sub: "위험의 크기 · 다시 걸려 넘어질 자리 · 이번엔 다르게 하는 법",
+    html: P(
+      `위험은 <b>${E.risk}%</b>. 다시 만나도 같은 자리에서 걸려 넘어질 가능성이야.`,
+      `걸려 넘어질 자리는 <b>${reason.word}</b>${josaI(reason.word)}야. ${reason.line}. 이건 명반의 ${E.relTxt}${josaWa(E.relTxt)} 겹쳐서, 평소엔 참다가 한 번에 터지는 모양으로 나와.`,
+      `${nMe} 쪽에서 조심할 건 ${dot(z0.shadow)} ${nYou} 쪽은 ${dot(z1.shadow)} 두 그늘이 같은 순간에 올라오면, 대화가 아니라 방어가 돼.`,
+      `이번엔 다르게 하는 법: 싸움이 시작되면 30분을 멈춰. 그 30분에 결론을 만들지 말고, 다시 앉았을 때 <b>한 가지</b>만 말해.`
+    )
+  });
+
+  /* 16 */
+  ch.push({
+    no: 16, part: 4, title: `지금 ${nMe}${josaI(me.name)} 가질 태도`,
+    sub: "버릴 마음 · 지킬 마음 · 오늘부터 할 것",
+    html: P(
+      `버릴 마음: ${nYou}${josaI(you.name)} 나를 다시 선택할지 시험하는 마음. ${dot(E.block.act)} 이걸 반복하게 만드는 게 바로 이 마음이야.`,
+      `지킬 마음: 네 명궁 ${myMing}의 ${z0.kw}. ${dot(z0.way)} 재회에서도 이 중심을 잃지 마.`,
+      `오늘부터 할 것: ${E.elInfo.act}. 그리고 ${nYou}에 대한 이야기를 아무에게도 새로 꺼내지 않기. 전언은 ${E.block.star}${josaEul(E.block.star)} 키워.`,
+      `태도는 결과보다 먼저 보여. 네가 정리된 사람처럼 보이는 순간, 상대의 ${rbPN(E.myLove)}이 열려.`
+    )
+  });
+
+  /* 17 */
+  ch.push({
+    no: 17, part: 4, title: "방해별 다루는 법",
+    sub: "이 별이 세지는 순간 · 이 별을 누르는 행동 · 상대 쪽 방해별이 움직일 때",
+    html: P(
+      `${E.block.star}${josaI(E.block.star)} 세지는 순간은 ${E.block.weak}. 그때는 아무 결정도 하지 마.`,
+      `이 별을 누르는 행동: ${E.block.how}`,
+      `상대 쪽에도 방해별이 있어. ${nYou}의 교우궁 ${rbStarName(B, 7)}${josaI(rbStarName(B, 7))} 그 자리를 맡아. 그래서 ${nYou} 주변 사람의 말이 두 사람 사이를 흔들 수 있어.`,
+      `그러니 확인하지 않은 이야기를 근거로 움직이지 마. 직접 들은 것만 사실로 두면, 이 별은 힘을 잃어.`
+    )
+  });
+
+  /* 18 */
+  ch.push({
+    no: 18, part: 4, title: "연락을 부르는 개운법",
+    sub: "때와 방향 · 몸에 지닐 것, 곁에 둘 것 · 하루 한 가지",
+    html: P(
+      `네 명궁의 별 ${myMing}${josaEun(myMing)} <b>${E.el}</b>의 기운이야. 그래서 개운의 방향도 ${E.el} 쪽으로 잡아.`,
+      `때와 방향: ${E.elInfo.time}, ${E.elInfo.dir}. 그 시간에 보내는 메시지가 가장 덜 어긋나.`,
+      `몸에 지닐 것: ${E.elInfo.item}. ${E.elInfo.color} 계열이 좋아.`,
+      `하루 한 가지: ${E.elInfo.act}. 개운법은 상대를 움직이는 기술이 아니라, 네 마음을 제자리에 두는 일이야.`
+    )
+  });
+
+  /* 19 */
+  ch.push({
+    no: 19, part: 4, title: `${nYou}에게 통하는 말, 안 통하는 말`,
+    sub: "통하는 말 · 안 통하는 말 · 만났을 때 첫 10분",
+    html: P(
+      `통하는 말: ${dot(l1.words)} ${nYou}의 부처궁이 이 방향으로 열려 있어.`,
+      `안 통하는 말: ${dot(l1.nope)} 이 말은 ${E.block.star}${josaEul(E.block.star)} 자극해.`,
+      `만났을 때 첫 10분: ${dot(l1.minute)} 그리고 처음 10분 동안 이별 이야기는 꺼내지 마. 그 뒤에 물어도 늦지 않아.`,
+      `마지막으로. ${nMe}의 명궁 ${myMing}${josaEun(myMing)} 중심이 단단한 별이야. 상대의 대답이 늦어도 네가 무너지지 않게, 오늘의 네 하루를 먼저 채워.`
+    )
+  });
+
+  return ch;
+}
+
+function rbFirstAlt(s) {
+  const m = { 자미: "그때 그 일, 아직도 생각나", 천기: "하나만 물어봐도 돼?", 태양: "좋은 일 있었어? 알려 줄까 해서", 무곡: "네가 맡았던 일, 잘 끝났어", 천동: "밥은 먹었어", 염정: "그때 내가 너무했지", 천부: "정리하고 나서 연락해", 태음: "자고 있었으면 내일 답해", 탐랑: "요즘 뭐 하고 지내", 거문: "할 말이 있어서", 천상: "시간 괜찮으면 잠깐", 천량: "무리하지는 않아?", 칠살: "한 번만 보자", 파군: "새로 시작할 얘기가 있어" };
+  return m[Object.keys(RB_STAR).find(k => RB_STAR[k] === s) || "천기"] || "요즘 어떻게 지내";
+}
+function rbFirstAlt2(s) {
+  return s === RB_STAR.태음 ? "늦은 시간인데, 한 번 생각났어" : s === RB_STAR.자미 ? "이거 네가 좋아하던 거야" : "그냥, 문득 생각나서";
+}
+function rbMyFirst(l1, nYou) {
+  const m = { 자미: "그때 내가 세게 말했어. 미안해", 천기: "네가 어떻게 지냈는지 궁금했어", 태양: "좋은 소식이 있어서 네게 먼저 말하고 싶었어", 무곡: "지난번 일, 내가 정확히 말하지 못했어", 천동: "밥 한 번 먹을 수 있을까", 염정: "그날 내 말이 심했어. 그건 내 잘못이야", 천부: "정리하고 나서, 네게 할 말이 생겼어", 태음: "늦은 시간에 미안. 한 가지만 물어도 될까", 탐랑: "네가 좋아하던 곳 생겼어. 같이 가 볼래", 거문: "하고 싶은 말이 있어서. 짧게 하면 돼", 천상: "시간 될 때 잠깐 이야기하고 싶어", 천량: "요즘 어떻게 지내는지 궁금해서", 칠살: "한 번만 만나서 이야기하고 싶어", 파군: "다시 시작하고 싶다는 말은 아니고, 미안하다는 말을 하고 싶었어" };
+  return m[Object.keys(RB_STAR).find(k => RB_STAR[k] === l1) || "천기"] || "그냥, 문득 생각나서";
+}
+
+function rbReportHTML(E) {
+  const chs = rbChapters(E);
+  const toc = RB_PARTS.map(p => `<div class="rb-toc-part">
+      <div class="rb-toc-h"><b>${p.no}부</b> ${p.title}</div>
+      ${p.chs.map(n => { const c = chs.find(x => x.no === n); return `<div class="rb-toc-li"><span>${String(n).padStart(2, "0")}</span>${esc(c.title)}</div>`; }).join("")}
+    </div>`).join("");
+  const body = RB_PARTS.map(p => `
+    <div class="rb-part-head"><span>${p.no}부</span><b>${p.title}</b></div>
+    ${p.chs.map(n => {
+    const c = chs.find(x => x.no === n);
+    return `<div class="rb-ch" id="rbch${c.no}">
+        <div class="rb-ch-h"><span>${String(c.no).padStart(2, "0")}</span><b>${esc(c.title)}</b></div>
+        <div class="rb-ch-sub">${esc(c.sub)}</div>
+        ${c.html}
+      </div>`;
+  }).join("")}`).join("");
+
+  return `<div class="sec rv">
+    <div class="kicker">冊 · 4부 19장</div>
+    <h2 class="sec-title">두 사람 이야기를<br>19장에 다 적었어</h2>
+    <p class="body small dim" style="margin-top:10px">${esc(E.me.name)}와 ${esc(E.you.name)}의 명반을 겹쳐서 쓴 리포트야. 유료로 잠근 장은 없어. 전부 여기 열려 있어.</p>
+    <div class="rb-toc">${toc}</div>
+  </div>
+  <div class="sec-tight">${body}</div>
+  <div class="sec rv">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="startReunion()">처음부터 다시</button>
+      <button class="btn btn-ghost" onclick="startInput('ziwei')">내 자미두수</button>
+      <button class="btn btn-ghost" onclick="startInput('compat')">궁합 보기</button>
+    </div>
+    <div class="notice">재회 자미두수는 두 사람의 음력 생일과 시지로 세운 열두 궁을 겹쳐 읽는 풀이야. 숫자는 확률이 아니라 지금의 온도를 옮긴 값이고, 어떤 문장도 상대의 마음을 대신 정하지 않아. 상대의 동의 없는 확인·감시·연락 강요는 이 풀이의 뜻이 아니야. 만 19세 이상.</div>
+  </div>`;
+}
+
+function renderRBResult() {
+  const E = RB.out;
+  if (!E) return;
+  $("rbBody").innerHTML = rbSections(E);
+  if (typeof observeReveal === "function") observeReveal();
+}
+
+/* =====================================================================
    결(GYEOL) · 29금 사주 — 화면과 흐름
    ===================================================================== */
 
@@ -3358,8 +4817,38 @@ function goScreen(id) {
   $(id).classList.add("on");
   window.scrollTo(0, 0);
   const cta = $("stickyCta"); if (cta) cta.classList.remove("show");
+  paintModeTabs(id);
 }
 function goHome() { goScreen("screenIntro"); }
+
+/* 모드 전환 탭 */
+const MODE_TABS = [
+  { id: "personal", t: "개인 사주" },
+  { id: "compat", t: "궁합·속궁합" },
+  { id: "ziwei", t: "자미두수" },
+  { id: "reunion", t: "재회 자미두수" }
+];
+function modeTabsHTML(active) {
+  return MODE_TABS.map(m => `<button class="${m.id === active ? "on" : ""}" onclick="pickMode('${m.id}')">${m.t}</button>`).join("");
+}
+function paintModeTabs(screenId) {
+  const map = { screenInput: "mtabsInput", screenResult: "mtabsResult", screenCompat: "mtabsCompat", screenZiwei: "mtabsZiwei", screenReunion: "mtabsReunion" };
+  const active = screenId === "screenResult" ? "personal"
+    : screenId === "screenCompat" ? "compat"
+      : screenId === "screenZiwei" ? "ziwei"
+        : screenId === "screenReunion" ? "reunion" : (S.mode || "personal");
+  Object.keys(map).forEach(k => {
+    const el = $(map[k]);
+    if (el) el.innerHTML = modeTabsHTML(k === screenId ? active : (k === "screenInput" ? (S.mode || "personal") : active));
+  });
+  const nav = $("drawerNav");
+  if (nav) Array.from(nav.children).forEach((b, i) => b.classList.toggle("on", MODE_TABS[i] && MODE_TABS[i].id === active));
+}
+function pickMode(mode) {
+  if (typeof closeDrawer === "function") closeDrawer();
+  if (mode === "reunion") return startReunion();
+  startInput(mode);
+}
 
 /* ---------------- 인트로 ---------------- */
 let introTimer = null;
@@ -3396,6 +4885,7 @@ function skipIntro() { if (introTimer) { clearInterval(introTimer); introTimer =
 /* ---------------- 입력 마법사 ---------------- */
 function startInput(mode) {
   if (introTimer) { clearInterval(introTimer); introTimer = null; }
+  if (mode === "reunion") { startReunion(); return; }
   S.mode = mode || "personal";
   S.step = 0;
   S.person = {};
