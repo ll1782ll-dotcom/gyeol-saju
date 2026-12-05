@@ -2799,6 +2799,139 @@ function termTimeStr(t) { return t && t.k != null ? kstString(t.k) : ""; }
 
 
 /* =====================================================================
+   29금 사주 — 각 장을 깊게 파는 보강 문단
+   ===================================================================== */
+function nightDeepen(ch, D) {
+  const { c, ans, nm, sin, dm, db, ilju, iljuKr, pct, water, fire, wood, earth, metal, dh, hy, hg, sanggwan, pyeonin, jeongin, bigeop, sik, jae, gwan, type, typeKey, lead, kink, now, latent, topNow, topLatent, bloomYears, crossYear, face, rxDir, rxWhen, rxWho } = D;
+  const hidden = (c.pillars[1].hidden || []).map(h => `${STEMS[h]}(${tenGod(c.dayStem, h)})`);
+  const stage = c.pillars[1].stage || "양";
+  const season = db.season;
+  const yearsTxt = c.seun ? `${c.seun.year}년 ${gapjaName(((c.seun.year - 4) % 60 + 60) % 60)}` : "2026년";
+  const g = k => c.group[k] || 0;
+  const E = i => ELEMENTS[i];
+  const genderWord = (c.input && c.input.gender === "male") ? "여자" : "남자";
+  const partnerLabel = (c.input && c.input.gender === "male") ? "재성" : "관성";
+
+  const add = (no, arr) => {
+    const t = ch.find(x => x.no === no);
+    if (t && arr && arr.length) t.paras = t.paras.concat(arr.filter(Boolean));
+  };
+
+  /* 1 */
+  add(1, [
+    `왜 이 사주가 겉으로 안 보이느냐. 월령이 ${db.kr}(${db.season})이고 일간 ${dm.kr}이 그 위에 앉아 있어서, 네 기운은 <b>계절을 거스르는 쪽</b>이야. ${c.strength === "신약" ? "추운 계절에 작은 불이 놓인 형국 — 그래서 평소엔 조용하고, 대신 한 번 붙으면 주변의 시선을 다 끌어." : c.strength === "신강" ? "계절의 힘을 등지고도 버티는 형국 — 겉은 부드러운데 속은 단단해. 사람들이 네 단단함을 늦게 알아." : "계절과 불의 균형이 맞는 형국 — 그래서 사람마다 너를 다르게 기억해."}`,
+    `색기를 숫자로 다시 풀어 볼게. 수(水) ${water}자리, 화(火) ${fire}자리, 목(木) ${wood}자리, 금(金) ${metal}자리, 토(土) ${earth}자리. ${water >= 3 ? "물이 많다는 건 감정이 깊고, 그 감정이 몸의 감각과 붙어 있다는 뜻이야. 차가운 것에 예민하고, 한 번 젖으면 오래 젖어." : "물이 많지 않다는 건 감정을 빨리 정리하는 쪽이라는 뜻이야. 대신 정리한 감정이 몸에 남아."} ${fire >= 2 ? "불이 살아 있어서 표현할 줄 알아. 좋아하는 게 얼굴에 먼저 나와." : "불이 세지 않아서 표현이 늦어. 그래서 상대가 네 마음을 계속 확인하려 해."}`,
+    `색기를 끌어올리는 스위치도 알려 줄게. 네 사주에서 ${dh + hy === 0 ? "도화·홍염이 아직 자고 있으니, 스위치는 ‘온도’야. 몸이 따뜻해지고, 목소리가 낮아지고, 공간이 좁아지는 순간 — 그 세 가지가 겹치면 잠든 색기가 깨어나." : "도화·홍염이 이미 깨어 있으니 스위치는 ‘거리’야. 가까이 오는 사람에게 한 걸음 물러나면, 그 한 걸음이 오히려 상대를 더 가까이 오게 해."} 이건 억지로 만드는 게 아니라 조건을 맞추는 거야.`
+  ]);
+
+  /* 2 */
+  add(2, [
+    `일지 ${db.kr}의 속을 들여다보면 ${hidden.length ? hidden.join(" · ") : "숨은 기운이 단순한"}이 깔려 있어. 겉으로 보이는 성격과 안쪽의 감각이 다르게 움직이는 이유가 여기야. ${hidden.length >= 2 ? "안쪽에 두 개의 기운이 겹쳐 있어서, 편해지면 사람이 확 달라 보여." : "안쪽 기운이 하나라 취향이 선명해. 대신 한 번 상하면 오래 가."}`,
+    `그릇의 크기는 나이로도 변해. ${stage === "장생" || stage === "목욕" ? "지금은 시작과 설렘의 자리 — 아직 안 열린 문이 많아. 서른 후반부터가 진짜야." : stage === "관대" || stage === "임관" || stage === "제왕" ? "지금이 한창 — 몸도 마음도 자기 것을 쥐고 있어. 이 시기를 그냥 보내면 아까워." : stage === "쇠" || stage === "병" ? "한 번 크게 탄 자리 — 이제는 양이 아니라 질이야. 한 사람에게 깊어지는 쪽." : "안으로 갈무리하는 자리 — 겉으로 안 보여도 안쪽이 익어 가. 늦게 피는 쪽이야."}`,
+    `${c.hourBranch != null ? `시지 ${N_BRANCH[c.hourBranch].kr}의 결은 네가 잠들기 직전에 제일 선명해져. ${N_BRANCH[c.hourBranch].off} 같은 자리, ${N_BRANCH[c.hourBranch].taste} 취향 — 이건 네가 스스로도 잘 모르는 부분이야.` : "태어난 시간을 몰라도 일지가 그 자리를 대신해. 다만 시지를 알면 밤의 뒷면이 훨씬 또렷해져."} 그릇은 타고나는 게 아니라, 어디서 쓰느냐로 완성돼.`
+  ]);
+
+  /* 3 */
+  add(3, [
+    `첫인상은 두 겹이야. 겉으로 보이는 겉결과, 3초 뒤에 남는 속결. 네 겉결은 ${dm.img} — ${dm.heat}. 속결은 ${db.img} — ${db.taste}. 이 둘이 다르기 때문에 사람들은 너를 ‘두 번 봐’. 한 번은 눈으로, 한 번은 기억으로.`,
+    `${typeKey === "mask" ? "가면형의 첫인상은 ‘얌전한데 뭔가 있다’. 이걸 굳이 깨지 마. 가면은 약점이 아니라 유인 장치야. 다만 가면이 두꺼우면 상대가 지쳐서 포기해. 한 번씩 틈을 보여 줘 — 그 틈이 사람을 붙잡아." : typeKey === "sleep" ? "잠든 도화형의 첫인상은 ‘차갑다’야. 차갑다는 건 아직 안 데워졌다는 뜻이고, 상대는 그걸 본능으로 알아. 문제는 네가 먼저 데우려는 사람을 만나야 한다는 거지." : typeKey === "skilled" ? "요물형의 첫인상은 ‘알아서 하는 사람’. 상대는 편하면서도 긴장해. 그 긴장을 오래 유지하면 네가 판을 잡아." : "만개형의 첫인상은 ‘사건이 일어날 것 같은 사람’. 이건 관리가 필요해 — 아무 데나 불을 붙이면 네가 먼저 타."}`,
+    `첫 3초에 하지 말아야 할 것도 있어. ${dh + hy > 0 ? "네 색기가 이미 보이니까, 첫 만남에서 다 보여 주면 다음이 없어. 한 가지만 감춰." : "아직 색기가 안 보이니까, 첫 만남에서 너무 조용하면 ‘관심 없음’으로 읽혀. 한 번은 먼저 웃어."} 상대의 기억은 정확하지 않아. 그래서 네가 남기는 한 장면이 전부가 돼.`
+  ]);
+
+  /* 4 */
+  add(4, [
+    `무기 서열을 명리로 다시 매기면 이래. 1순위 ${water >= 3 ? "목소리" : fire >= 2 ? "눈빛" : metal >= 2 ? "손끝" : "허리선"} — ${water >= 3 ? "수(水)가 많은 사주는 소리에 먼저 반응하고, 소리로 먼저 상대를 데워." : fire >= 2 ? "화(火)가 살아 있으면 시선이 먼저야. 눈을 맞추는 시간이 길수록 상대는 네 쪽으로 와." : metal >= 2 ? "금(金)의 사주는 정확한 동작에 강해. 천천히, 한 번만, 제대로." : "중심이 잡힌 사주는 몸의 선이 무기야. 걷는 모습, 서 있는 자세."}`,
+    `2순위는 ${db.kr}지의 결 — ${db.off} 같은 자리에서 두 배가 돼. 3순위는 ${stage}의 자리. ${stage === "제왕" || stage === "관대" ? "기세가 살아 있어 먼저 움직일 때 힘이 실려." : "기다릴 때 세지는 결이라, 먼저 움직이면 오히려 약해져."}`,
+    `무기를 숨기는 법도 알아. 좋은 무기는 자랑하지 않아. ${ans.point === "hip" ? "허리선은 옷으로 드러내는 게 아니라 움직임으로 드러내. 서 있을 때보다 돌아설 때." : ans.point === "eyes" ? "눈빛은 오래 보는 게 아니라, 한 번 보고 피했다가 다시 보는 것." : "손은 말할 때보다 가만히 있을 때 더 세."} 이 차이를 알면 같은 무기도 두 배가 돼.`
+  ]);
+
+  /* 5 */
+  add(5, [
+    `리드 ${lead}%의 근거를 풀어 볼게. 비겁 ${bigeop}자리, 식상 ${sik}자리, 재성 ${jae}자리, 관성 ${gwan}자리, 인성 ${(c.group["인성"] || 0)}자리. ${bigeop >= 2 ? "비겁이 있어서 내 것을 지키려는 힘이 세. 시작도 내가 하고 싶어 해." : "비겁이 많지 않아서 먼저 나서는 데 부담을 느껴."} ${sik >= 2 ? "식상이 있어서 표현하고 싶은 욕구가 커. 리드가 자연스러워." : "식상이 적어서 표현보다 반응을 먼저 봐."}`,
+    `${lead >= 60 ? "네가 리드할 때 좋은 점은 상대가 편해진다는 거야. 문제는 네가 지칠 때. 리드가 습관이 되면 상대는 아무것도 안 하게 돼. 중간에 한 번 손을 놓아 봐." : lead <= 42 ? "끌려가는 쪽이 편하다고 해서 결정을 다 넘기면 안 돼. 네가 원하는 걸 말하지 않으면, 상대는 자기 방식으로만 너를 데워. 한 번은 네가 ‘이렇게’라고 말해." : "반반인 사주는 상대에 따라 완전히 달라져. 그래서 사람을 고르는 게 제일 중요해. 너를 리드할 수 있는 사람과, 네가 리드할 수 있는 사람을 구분해."}`,
+    `리드와 서브는 밤에만 쓰는 게 아니야. 낮의 관계에서도 같은 비율로 나와. ${lead >= 55 ? "회의에서도 먼저 말하고, 약속도 먼저 잡지." : "상대가 정해 주면 편하고, 대신 답답할 때가 있어."} 그게 네 결이니 바꾸려 하지 말고, 상대만 잘 골라.`
+  ]);
+
+  /* 6 */
+  add(6, [
+    `취향의 결은 ${pyeonin >= 1 ? "편인(偏印)" : sanggwan >= 1 ? "상관(傷官)" : "식신(食神)"}에서 나와. ${pyeonin >= 1 ? "편인은 남들이 안 보는 걸 보는 힘이야. 설명해 주는 말, 상황을 그려 주는 말에 약해." : sanggwan >= 1 ? "상관은 말의 온도에 약해. 정확하게 짚어 주는 한마디가 몸보다 먼저 와닿아." : "식신은 감각에 정직해. 맛, 향, 온도 — 이 세 가지가 맞으면 마음이 먼저 열려."} ${hg > 0 ? "여기에 화개가 겹치면 혼자만의 상상이 깊어져서, 현실에서 그 상상을 찾게 돼." : "화개는 없어서 상상보다 경험으로 알아가는 쪽이야."}`,
+    `${kink >= 70 ? "지수가 높다는 건 네가 이미 알고 있다는 뜻이야. 문제는 말하지 않는다는 것. 상대가 눈치로 맞히길 기다리면 계속 어긋나. 편한 사람에게 한 번은 말로 꺼내 봐. 그게 관계의 질을 바꿔." : "지수가 높지 않다는 건 취향이 단순하다는 뜻이 아니라, 아직 안 열렸다는 뜻이야. 안전한 사람 앞에서 천천히 열려."}`,
+    `한 가지 선은 분명히 해 둘게. 어떤 취향이든 <b>상대의 동의</b>가 먼저야. 네 사주가 세다고 해서 상대를 밀어붙이는 건 매력이 아니라 침범이야. 네 색기는 상대가 ‘네 쪽으로 오고 싶어 하는’ 상태에서만 진짜 힘을 가져.`
+  ]);
+
+  /* 7 */
+  add(7, [
+    `지속력은 ${water >= 3 ? "길고 느린 쪽" : "짧고 집중되는 쪽"}. 집중력은 ${sik + sanggwan >= 2 ? "높아 — 한 사람에게 꽂히면 다른 게 안 보여" : "중간 — 흐름을 타야 올라가"}. 회복력은 ${fire >= 2 ? "빠른 편" : "느린 편"}. 이 셋을 알면 무리하는 법을 알 수 있어.`,
+    `${c.strength === "신약" ? "신약한 사주는 밤에 무리하면 다음 날이 없어. 잠, 수분, 온도 — 이 세 가지를 먼저 챙겨. 몸이 회복되지 않으면 색기도 같이 꺼져." : "기운이 넉넉한 사주는 회복이 빨라서 무리해도 티가 안 나. 그래서 더 조심해야 해. 몸은 기억하고 나중에 청구해."} 오늘 밤의 운세는 아래에 따로 적어 뒀어.`,
+    `그릇을 키우는 법은 의외로 단순해. ${E(c.weakest)} 기운을 생활에 넣어. ${["아침 햇빛, 산책, 초록", "따뜻한 물, 향, 촛불", "흙을 만지는 일, 요리, 정리", "단단한 것, 규칙, 수면", "물, 소리, 긴 호흡"][c.weakest]} — 이게 네 몸의 빈 곳을 채워.`
+  ]);
+
+  /* 8 */
+  add(8, [
+    `${bloomYears[0].year}년은 ${bloomYears[0].god}의 해야. ${bloomYears[0].god === "편관" || bloomYears[0].god === "정관" ? "관성의 해는 남자의 사건이 먼저 와. 누가 들어오는데, 네가 문을 열어 본 적 없는 사람이야." : bloomYears[0].god === "상관" || bloomYears[0].god === "식신" ? "식상의 해는 표현이 터져. 말, 몸, 취향 — 숨겨 둔 게 밖으로 나와." : bloomYears[0].god === "편재" || bloomYears[0].god === "정재" ? "재성의 해는 욕망이 현실로 와. 갖고 싶은 것, 하고 싶은 것이 눈앞에 나타나." : "인성의 해는 안쪽에서 문이 열려. 오래 참은 게 모양을 갖춰."}`,
+    `${bloomYears[1].year}년은 ${bloomYears[1].kr} — ${bloomYears[1].god}의 해. 두 번째 문은 첫 문에서 연 것을 굳히는 자리야. ${bloomYears[1].rel.length ? bloomYears[1].rel.map(r => `${r.label}와 ${r.r.join("·")}`).join(", ") + "가 겹쳐서" : "원국과 조용히 맞물려서"} 선택이 굵어져.`,
+    `준비는 그 전 해에 해. ${bloomYears[0].year - 1}년에 몸을 만들고, ${bloomYears[0].year - 1}년 겨울에 마음을 정리해. 그해가 되면 결정은 이미 되어 있어야 해. 사주는 준비한 사람에게 문을 열어.`
+  ]);
+
+  /* 9 */
+  add(9, [
+    `상대의 얼굴을 더 그려 보면 — ${face.look}. 키는 ${["보통보다 큰 편", "보통", "작은 편"][c.dayBranch % 3]}, 목소리는 ${["낮고 느린 쪽", "중간", "조용한 쪽"][c.dayStem % 3]}. ${genderWord} 중에서도 ${face.job} 쪽에 있을 확률이 높아. 이유는 네 ${partnerLabel}의 오행이 그 방향이라서야.`,
+    `만나는 장면은 이래. ${face.where} — 처음엔 별생각 없이 마주쳐. 두 번째 만남에서 ‘어? 또’가 되고, 세 번째에서 네가 먼저 그 사람을 찾게 돼. 사주에서 인연은 늘 세 번의 만남으로 와.`,
+    `주의할 건, 네가 그리는 이상형과 실제로 오는 사람은 다를 수 있어. 네 사주는 ${water >= 3 ? "분위기에 끌리는 쪽이라, 얼굴보다 공기에 먼저 반응해." : "정확한 사람에게 끌리는 쪽이라, 첫인상이 깔끔해야 마음이 열려."} 이상형을 좁히면 인연을 놓쳐.`
+  ]);
+
+  /* 10 */
+  add(10, [
+    `각인은 보통 세 장면에서 생겨. 첫 장면은 ${db.off}, 두 번째는 ${["어두운 곳에서 눈을 마주친 순간", "손이 먼저 닿은 순간", "웃다가 갑자기 조용해진 순간"][c.dayBranch % 3]}, 세 번째는 헤어지기 직전의 한마디. 이 세 장면이 겹치면 몇 해를 가.`,
+    `${water >= 3 ? "물의 사주는 ‘분위기’에 각인돼. 그날의 음악, 온도, 향이 나중에 그 사람을 불러와." : fire >= 2 ? "불의 사주는 ‘표정’에 각인돼. 상대가 너를 볼 때의 눈빛이 오래 남아." : "흙·금의 사주는 ‘정확함’에 각인돼. 말과 행동이 같은 사람이 오래 남아."}`,
+    `잊히지 않게 하는 건 상대가 아니라 네가 남기는 여운이야. ${ans.bed === "lead" ? "네가 먼저 시작했다면, 끝은 상대에게 맡겨. 그게 여운을 남겨." : "상대가 먼저 왔다면, 마지막에 네가 한 문장을 남겨."}`
+  ]);
+
+  /* 11 */
+  add(11, [
+    `위험한 인연의 신호를 더 구체적으로. ${["연락은 뜸한데 만나면 뜨겁다", "너의 취향은 다 아는데 자기 취향은 안 보여 준다", "칭찬하다가 한 번씩 급소를 찌른다", "헤어지면 사라지고, 다시 오면 다정하다"][c.dayBranch % 4]} — 이 네 가지 중 두 개 이상이면 그 관계는 너를 태우는 쪽이야.`,
+    `스스로 확인하는 질문 세 개. 첫째, 그 사람을 만나고 나서 네가 더 작아지는가. 둘째, 네가 원하는 걸 말했을 때 기억하는가. 셋째, 거절했을 때 관계가 유지되는가. 셋 중 하나라도 ‘아니오’면 그건 사랑이 아니라 소모야.`,
+    `${crossYear.year}년에 그 관계에 변화가 와. 그때는 이미 늦지 않게 정리할 수 있어. 정리는 이별이 아니라 <b>선을 다시 긋는 일</b>이야.`
+  ]);
+
+  /* 12 */
+  add(12, [
+    `주도권은 두 사람 사이의 온도 배분이야. ${lead >= 55 ? "네가 6, 상대가 4 정도가 네가 편한 비율. 8 대 2가 되면 상대가 숨이 차고, 4 대 6이 되면 네가 불안해져." : lead <= 45 ? "상대가 6, 네가 4 — 이 비율에서 네가 제일 뜨거워. 네가 7 이상 잡으면 오히려 흥이 식어." : "5 대 5가 이상적이야. 그날그날 뒤집히는 것도 괜찮아."}`,
+    `위에 서는 상대의 조건은 ${["결정을 미루는 사람", "말이 느린 사람", "눈을 오래 보는 사람"][c.dayBranch % 3]}, 무릎 꿇는 상대의 조건은 ${["확실하게 말하는 사람", "먼저 손을 내미는 사람", "웃으면서 물러나지 않는 사람"][c.dayStem % 3]}. 이 두 사람을 만나면 네 행동이 완전히 달라져 — 그 차이를 기억해.`
+  ]);
+
+  /* 13 */
+  add(13, [
+    `시간을 더 좁히면, 네 몸이 가장 먼저 반응하는 건 ${c.hourBranch != null ? ["자정을 넘긴 시간", "해가 지고 한 시간", "한낮의 햇빛", "새벽 네 시"][c.hourBranch % 4] : "해 질 무렵"}. 그 시간에 만나면 같은 대화도 두 배로 깊어져.`,
+    `장소의 조건은 ${db.off}. 여기에 ${water >= 3 ? "물소리나 낮은 음악" : fire >= 2 ? "촛불이나 붉은 조명" : "정돈된 공간과 좋은 향"}을 더하면 완벽해. 반대로 ${["사람이 많은 곳", "밝고 건조한 곳", "정신없는 곳"][c.dayStem % 3]}에서는 네 몸이 닫혀.`,
+    `오늘 밤 바로 쓸 수 있는 것 하나. ${rxDir}`
+  ]);
+
+  /* 14 */
+  add(14, [
+    `첫 30분은 대화야. ${water >= 3 ? "질문을 많이 하지 말고, 한 번 깊게 물어. 그 질문이 상대를 열어." : "가볍게 웃고, 한 번은 조용해져. 그 침묵이 상대를 긴장시켜."} 그다음 30분은 거리야. 한 뼘 가까이, 한 뼘 멀리.`,
+    `중반에는 말보다 호흡이야. ${c.strength === "신약" ? "네가 먼저 숨을 고르면 상대도 따라와." : "상대의 호흡을 먼저 들어 봐. 그 리듬에 맞추면 네가 리드해도 편해."}`,
+    `마무리는 반드시 확인이야. ‘이대로 괜찮아?’ 한마디가 분위기를 깨는 게 아니라, 오히려 상대를 더 열어. 동의는 매번 새로 받는 거야. 그게 네 색기를 오래 쓰는 방법이야.`
+  ]);
+
+  /* 15 */
+  add(15, [
+    `${crossYear.year}년에 일어날 수 있는 일을 더 구체적으로. ${crossYear.god === "편관" || crossYear.god === "정관" ? "관성의 해라 인연 쪽 사건이 커. 누군가와의 사이가 갑자기 달라지거나, 새 사람이 들어와." : crossYear.god === "상관" || crossYear.god === "식신" ? "식상의 해라 말과 표현이 터져. 참았던 것을 말하게 돼." : crossYear.god === "편재" || crossYear.god === "정재" ? "재성의 해라 욕망이 구체화돼. 갖고 싶은 것, 하고 싶은 것이 분명해져." : "인성의 해라 안쪽이 흔들려. 오래 참은 게 모양을 갖춰."}`,
+    `미리 고르는 법은 세 가지야. 첫째, 그해에 결정을 미루지 마. 둘째, 그 사람이 네 문을 두드릴 때 도망가지 마. 셋째, 몸이 먼저 반응하는 쪽을 믿어. 사주는 몸으로 먼저 말해.`,
+    `이 해를 지나면 네 밤은 이전으로 못 돌아가. 그게 무섭다면 지금부터 준비해. 준비한 사람에게는 문이 아니라 길이 열려.`
+  ]);
+
+  /* 16 */
+  add(16, [
+    `처방을 한 달 단위로 바꿔 볼게. 이번 달은 ${E(c.weakest)} 채우기 — ${["아침 햇빛 20분, 초록을 곁에", "따뜻한 물, 촛불, 좋은 향", "요리와 정리, 흙을 만지는 일", "규칙적인 수면과 단단한 것", "물을 자주 마시고 긴 호흡"][c.weakest]}. 다음 달은 몸 만들기 — 잠과 온도. 그다음 달은 사람 — ${rxWho.split("—")[0].trim()}.`,
+    `일 년 계획은 이래. ${crossYear.year - 1}년까지 준비하고, ${bloomYears[0].year}년에 문을 열어. 그사이에 네가 할 일은 딱 하나 — <b>원하는 것을 말하는 연습</b>.`,
+    `마지막으로. 네 사주는 ${type.night}. 이 말이 부담이 아니라 허락이었으면 좋겠어. 네가 얌전한 게 아니라, 아직 안 건드린 거야.`
+  ]);
+
+  return ch;
+}
+
+/* =====================================================================
    결(GYEOL) · 29금 사주 — 밤의 명리 콘텐츠 엔진
    사주 원국(만세력)과 밤 질문 답변으로 결정형(deterministic) 리딩을 만든다.
    ===================================================================== */
@@ -2904,8 +3037,8 @@ function buildNight(c, ans, name) {
   now = nClamp(Math.round(now), 38, 96);
   let latent = now + (water + fire) * 3 + dh * 4 + (ans.bed ? 4 : 0) + (c.strength === "신약" ? 4 : 0);
   latent = nClamp(Math.round(latent), now + 3, 97);
-  const topNow = nClamp(100 - now, 3, 42);
-  const topLatent = nClamp(100 - latent, 1, 20);
+  const topNow = nClamp(101 - now, 3, 58);
+  const topLatent = nClamp(101 - latent, 1, 28);
 
   /* --- 밤 유형 --- */
   let typeKey;
@@ -2934,7 +3067,7 @@ function buildNight(c, ans, name) {
 
   /* --- 밤의 상대 초상 (관성 = 남자/여자 인연) --- */
   const gwanStems = c.pillars.filter(p => p.stemTenGod === "정관" || p.stemTenGod === "편관").map(p => p.stem);
-  const partnerStem = gwanStems.length ? gwanStems[mHash(name || ilju) % gwanStems.length] : (c.dayStem + 5) % 10;
+  const partnerStem = gwanStems.length ? gwanStems[nHash(name || ilju) % gwanStems.length] : (c.dayStem + 5) % 10;
   const partnerEl = STEM_EL[partnerStem];
   const partnerW = [
     { look: "어깨가 넓고 목소리가 낮은 쪽", job: "사람을 상대하는 일", where: "일이 끝난 뒤의 저녁 자리" },
@@ -2987,8 +3120,28 @@ function buildNight(c, ans, name) {
     return { age: ageBase, trait: trait[0], note: trait[1], place };
   });
 
+  /* --- 재물·욕망 --- */
+  const jaeCount = c.group["재성"] || 0;
+  const pyeonjae = c.godCount["편재"] || 0, jeongjae = c.godCount["정재"] || 0;
+  let desire = 42 + jaeCount * 9 + fire * 4 + (pyeonjae ? 6 : 0) + (ans.status === "burning" ? 4 : 0);
+  desire = nClamp(Math.round(desire), 38, 96);
+  const moneyType = pyeonjae > jeongjae ? "편재형" : jeongjae > pyeonjae ? "정재형" : jaeCount === 0 ? "무재형" : "균형형";
+  const moneyText = {
+    편재형: "큰돈이 한 번에 들어오는 쪽. 벌 때 확 벌고 쓸 때도 확 써. 통장에 안 쌓이는 게 흠이야.",
+    정재형: "작게 자주 들어오는 쪽. 안정적이고 새는 돈이 없어. 대신 큰 판을 스스로 안 벌여.",
+    무재형: "돈이 ‘내 편’이 아니라 ‘지나가는 사람’ 같아. 버는 재주보다 쓰는 재주가 먼저 와. 재성을 쓰는 법을 배우면 확 달라져.",
+    균형형: "버는 쪽과 지키는 쪽이 반반. 재물운이 흔들리지 않는 대신, 판을 키우려면 결단이 필요해."
+  }[moneyType];
+  const desireParas = [
+    `재물의 그릇은 재성 ${jaeCount}자리 — ${moneyType}. ${moneyText} ${desire >= 70 ? "욕망 지수도 높아서, 갖고 싶은 게 생기면 잠을 못 자. 그 에너지가 네 밤의 추진력이야." : "욕망은 세지 않은 편이야. 대신 한 번 탐이 나면 오래 가."}`,
+    `욕망의 방향은 ${["사람", "공간", "경험", "소유", "인정"][(c.dayStem + c.dayBranch) % 5]} 쪽으로 열려 있어. ${["사람에게 쓰는 돈이 아깝지 않아", "집과 공간에 돈을 써", "여행·음식·공연 같은 경험에 써", "갖고 싶은 물건이 생기면 참기 어려워", "인정받는 자리에는 얼마든 써"][(c.dayStem + c.dayBranch) % 5]}. 이걸 알면 네 소비가 욕망이 아니라 투자가 돼.`,
+    `밤과 돈은 연결돼 있어. ${c.group["재성"] >= 2 ? "재성이 넉넉한 사주는 대접받을 때 몸이 열려. 값비싼 것보다 ‘나를 위해 준비한 시간’에 약해." : "재성이 많지 않은 사주는 값보다 분위기야. 비싼 자리보다 조용한 자리에서 마음이 열려."} 네가 돈을 쓰는 방식이 곧 너를 흥분시키는 방식이야.`
+  ];
+  const desireKey = `욕망 ${desire}% · ${moneyType} — ${["사람", "공간", "경험", "소유", "인정"][(c.dayStem + c.dayBranch) % 5]}에 쓰는 돈이 너를 살린다.`;
+
   return {
     name: nm, c, sin, type, typeKey, ilju, iljuKr, dm, db, pct,
+    desire, moneyType, desireParas, desireKey,
     score: { now, latent, topNow, topLatent },
     lead, sub: 100 - lead, kink,
     chapters, face, dests, bloomYears, crossYear, bestYears, rxDir, rxWhen, rxWho, today,
@@ -3168,7 +3321,7 @@ function buildNightChapters(D) {
     `방향 · 시기 · 사람. 셋이 맞으면 색기는 무기가 돼.`,
     [["방향", rxDir.slice(0, 18) + "…"], ["시기", rxWhen], ["사람", rxWho.split("—")[0].trim()], ["빈자리", lackEl]]);
 
-  return ch;
+  return nightDeepen(ch, D);
 }
 
 function netStrengthWord(c) {
@@ -3543,7 +3696,7 @@ function renderResult() {
   parts.push(`<div class="sec rv">
     <div class="kicker">相對 · 네 실 끝에 이만큼 걸렸어</div>
     <h2 class="sec-title">이제 네 옆에 올 사람들 얘기<br><span class="dim" style="font-size:14px;font-family:var(--sans);font-weight:400">아무나였으면 말도 안 꺼냈어</span></h2>
-    <div class="dest-grid">${N.dests.map(d => `<div class="dest-card"><div class="ico">${d.age}</div><div><div class="tt">${d.place} ${d.age}세 · ${d.trait}</div><div class="dd">${d.note}</div></div></div>`).join("")}</div>
+    <div class="dest-grid">${N.dests.map((d, i) => `<div class="dest-card" ${i === 0 ? 'style="border-color:rgba(230,184,125,.55);background:linear-gradient(120deg,rgba(122,31,31,.4),rgba(20,6,9,.4))"' : ""}><div class="ico">${d.age}</div><div><div class="tt">${d.place} ${d.age}세 · ${d.trait}${i === 0 ? ' <span style="font-size:10px;color:#E6B87D;border:1px solid rgba(230,184,125,.4);padding:1px 5px;margin-left:4px">가장 세게 걸린 사람</span>' : ""}</div><div class="dd">${d.note}</div></div></div>`).join("")}</div>
     <div class="face-card">
       <div class="hd">${esc(N.name)}님의 밤의 상대</div>
       <div class="sub">얼굴·시기·장소까지, 이미 다 그려 놨어</div>
@@ -3572,11 +3725,30 @@ function renderResult() {
     <p class="body">${kinkPreview(S.ans, N)}</p>
     <div class="note-box">아래 16장은 하나도 숨기지 않았어. 스크롤을 내려서 천천히 읽어. 19세 이상만.</div>
   </div>`);
+  /* 9-2. 흔들리는 밤 */
+  parts.push(`<div class="sec rv">
+    <div class="kicker">動 · 네 밤이 이렇게 흔들려</div>
+    <h2 class="sec-title">그날이 오면<br>네 몸이 먼저 알아</h2>
+    <p class="body">${N.bloomYears[0].year}년 ${N.bloomYears[0].kr}이 들어오면 ${N.bloomYears[0].god}의 기운이 네 사주를 건드려. 그때부터 잠이 얕아지고, 익숙한 게 시시해지고, 누군가의 목소리가 유난히 신경 쓰여. 이건 사고가 아니라 예약된 변화야.</p>
+    <p class="body">${N.crossYear.year}년 ${N.crossYear.kr}에는 그 변화가 결정이 돼. ${N.crossYear.rel.length ? N.crossYear.rel.map(r => `${r.label}의 ${r.r.join("·")}`).join(", ") + "가 겹치면서" : "원국의 균형이 흔들리면서"} 참아 온 것이 한 번에 올라와. 미리 알면 넘을 문을 고를 수 있어 — 이게 이 리포트를 읽는 이유야.</p>
+  </div>`);
   /* 10. 신살 */
   parts.push(`<div class="sec rv">
     <div class="kicker">神煞 · 사주가 숨긴 세 개의 살</div>
     <h2 class="sec-title">도화 · 홍염 · 함지</h2>
     <div class="sinsal-3">${sinsalRows(c)}</div>
+  </div>`);
+  /* 10-2. 욕망·재물 */
+  parts.push(`<div class="sec rv">
+    <div class="kicker">欲望 · 재물과 욕망의 공식</div>
+    <h2 class="sec-title">돈을 쓰는 방식이<br>곧 너를 흥분시키는 방식</h2>
+    <div class="score-hero" style="margin-bottom:14px">
+      <div class="lbl">욕망 지수</div>
+      <div class="num" style="font-size:46px">${N.desire}<span>%</span></div>
+      <div class="cap">${N.moneyType} · ${esc(N.desireKey.split("—")[1] || "")}</div>
+    </div>
+    ${N.desireParas.map(p => `<p class="body">${p}</p>`).join("")}
+    <div class="key-line">${N.desireKey}</div>
   </div>`);
   /* 11. 목차 */
   parts.push(`<div class="sec rv">
