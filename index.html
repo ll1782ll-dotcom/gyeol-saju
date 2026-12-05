@@ -3667,6 +3667,7 @@ const RB_INIT = {
 };
 
 /* ---------- 작은 도우미 ---------- */
+function RB_MAIL() { try { return localStorage.getItem("gyeol_rb_mail") || ""; } catch (e) { return ""; } }
 function rbClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function rbPal(z, order) { return z.palaces.find(p => p.order === ((order % 12) + 12) % 12); }
 function rbPalAt(z, branch) { return z.palaces.find(p => p.idx === ((branch % 12) + 12) % 12); }
@@ -3902,7 +3903,7 @@ function rbEngine(me, you, ans) {
               : "정해진 관계가 아니라 둘이 만드는 자리야. 지금은 비어 있어서, 무엇을 넣느냐가 그대로 남아.";
 
   return {
-    A, B, me, you, ans, rel, relTxt, relStory,
+    A, B, me, you, ans, email: (me.email || you.email || RB_MAIL()), rel, relTxt, relStory,
     myLove, myMind, myFriend, myWork, mingPalace: A.mingPalace,
     yrLove, yrMind, yrFriend, yrWork,
     toMe, toYou, loveHits, sameLoveStar, mingToLove, loveToMing, sameMind,
@@ -4109,7 +4110,7 @@ function renderRB() {
     inner = `<div class="qwrap">
       <div class="q-kicker">再會 · 열세 번째 물음</div>
       <h2 class="q-title">마지막으로,<br>메일 주소를 적어 줘.</h2>
-      <p class="q-sub">다 읽고 나면 여기로도 남겨 둘게. 안 적어도 지금 바로 볼 수 있어.</p>
+      <p class="q-sub">밖으로 보내지는 않아. 적어 두면 이 브라우저에 표시로만 남겨 둘게. 안 적어도 지금 바로 볼 수 있어.</p>
       <input class="field" id="rbEmail" type="email" maxlength="60" placeholder="name@example.com" value="${esc(RB.email)}" autocomplete="off">
       <div class="rb-domains">
         ${["gmail.com", "naver.com", "daum.net", "kakao.com"].map(d => `<button onclick="rbDomain('${d}')">@${d}</button>`).join("")}
@@ -4233,6 +4234,7 @@ function rbDomain(d) {
 function rbSubmit() {
   const em = $("rbEmail");
   RB.email = em ? (em.value || "").trim() : "";
+  try { if (RB.email) localStorage.setItem("gyeol_rb_mail", RB.email); } catch (e) { }
   if (RB.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(RB.email)) return toast("메일 주소를 확인해 줘. 비워 두어도 돼");
 
   const meIn = {
@@ -4782,6 +4784,7 @@ function rbReportHTML(E) {
       <button class="btn btn-ghost" onclick="startInput('ziwei')">내 자미두수</button>
       <button class="btn btn-ghost" onclick="startInput('compat')">궁합 보기</button>
     </div>
+    ${E.email ? `<p class="body small dim" style="margin-top:18px">이 리포트는 이 브라우저에 <b>${esc(E.email)}</b> 표시로 남겨 뒀어.</p>` : ""}
     <div class="notice">재회 자미두수는 두 사람의 음력 생일과 시지로 세운 열두 궁을 겹쳐 읽는 풀이야. 숫자는 확률이 아니라 지금의 온도를 옮긴 값이고, 어떤 문장도 상대의 마음을 대신 정하지 않아. 상대의 동의 없는 확인·감시·연락 강요는 이 풀이의 뜻이 아니야. 만 19세 이상.</div>
   </div>`;
 }
