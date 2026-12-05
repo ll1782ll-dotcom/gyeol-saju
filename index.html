@@ -3241,7 +3241,7 @@ function buildNightChapters(D) {
   /* 9 */
   push("相對", "相對", 9, "밤의 상대 — 네 몸이 기억하게 될 그 사람",
     [
-      `네 사주에서 인연을 보는 자리는 관성. 관성 ${gwan}자리, ${gwan >= 3 ? "넉넉해. 인연이 끊이지 않는 대신, 누가 진짜인지 고르는 게 어려워." : gwan === 0 ? "관성이 비어 있어 — 스스로 고르는 쪽. 기다리면 안 와." : "관성이 한두 자리 — 인연이 드물지 않게, 그러나 깊게 와."} 그중에서도 네 일지 ${db.kr}와 맞물리는 쪽이 진짜야.`,
+      `네 사주에서 인연을 보는 자리는 관성, 그중 ${gwan}자리 — ${gwan >= 3 ? "넉넉해. 인연이 끊이지 않는 대신, 누가 진짜인지 고르는 게 어려워." : gwan === 0 ? "관성이 비어 있어 — 스스로 고르는 쪽. 기다리면 안 와." : "관성이 한두 자리 — 인연이 드물지 않게, 그러나 깊게 와."} 그중에서도 네 일지 ${db.kr}와 맞물리는 쪽이 진짜야.`,
       `그 사람은 이래. <b>${face.look}</b>. ${face.age}, ${face.personality}. 하는 일은 ${face.job} 쪽이고, 처음 만나는 자리는 ${face.where}. 만나는 시기는 ${face.when} — 그때 네 사주에 문이 열려.`,
       `${face.type} — 이게 네가 ‘왜 저 사람인지 모르겠는데 계속 보게 되는’ 이유야. ${water >= 3 ? "물의 사주는 설명이 안 되는 끌림에 약해. 논리로 납득되면 오히려 식어." : "네 사주는 설명이 붙는 순간 흥이 식는 자리가 있어. 그러니 다 알려고 하지 마."}`
     ],
@@ -3738,7 +3738,7 @@ function renderResult() {
     <div class="year-big">${N.crossYear.year}<span>년</span></div>
     <p class="body" style="text-align:center">${N.crossYear.kr} — ${N.crossYear.rel.length ? N.crossYear.rel.map(r => `${r.label}의 ${r.r.join("·")}`).join(", ") : "원국의 균형이 흔들리는 해"}</p>
     <div class="timing-list">
-      ${N.bloomYears.map((y, i) => `<div class="timing-row"><div class="y">${y.year}</div><div><b>${i === 0 ? "색이 만개하는 해" : "두 번째 문"}</b><br>${y.god}의 기운, 지지 ${["자","축","인","묘","진","사","오","미","신","유","술","해"][y.branch]} — ${y.rel.length ? y.rel.map(r => r.r.join("·")).join(", ") : "조용한 변화"}</div></div>`).join("")}
+      ${N.bloomYears.map((y, i) => `<div class="timing-row"><div class="y">${y.year}</div><div><b>${i === 0 ? "색이 만개하는 해" : "두 번째 문"}</b><br>${y.god}의 기운, · 지지 ${["자","축","인","묘","진","사","오","미","신","유","술","해"][y.branch]} — ${y.rel.length ? y.rel.map(r => r.r.join("·")).join(", ") : "조용한 변화"}</div></div>`).join("")}
     </div>
   </div>`);
   /* 9. 본능 프리뷰 */
