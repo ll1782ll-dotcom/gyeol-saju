@@ -5793,7 +5793,7 @@ function renderMD() {
     inner = `<div class="qwrap">
       <div class="q-kicker">心 · 열 번째 물음</div>
       <div class="md-reveal">${mdTarotSVG(MD.draws[0].idx, MD.draws[0].rev, "big")}</div>
-      <p class="q-title" style="font-size:21px;text-align:center">마음 자리에 <b style="color:#E6B87D">‘${c.n}’</b>${MD.draws[0].rev ? "이 뒤집혀 나왔어." : josaI(c.n) + " 나왔어."}<br>보고 있으면 뭐가 먼저 떠올라?</p>
+      <p class="q-title" style="font-size:21px;text-align:center">마음 자리에 <b style="color:#E6B87D">‘${c.n}’</b>${MD.draws[0].rev ? josaI(c.n) + " 뒤집혀 나왔어." : josaI(c.n) + " 나왔어."}<br>보고 있으면 뭐가 먼저 떠올라?</p>
       <p class="q-sub" style="text-align:center;margin-top:6px">${esc(c.m[MD.draws[0].rev ? 1 : 0])}</p>
       <div class="rb-sijin">
         ${[["doubt", "그 사람은 나만큼 진심인 걸까"], ["tired", "나만 애쓰는 것 같을 때가 많아"], ["pause", "이쯤에서 확실히 해야 하나 싶어"]]
