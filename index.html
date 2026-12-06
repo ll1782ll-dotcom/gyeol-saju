@@ -5186,10 +5186,11 @@ function mdTarotSVG(idx, rev, cls) {
   <rect x="3.6" y="3.6" width="92.8" height="152.8" rx="2" fill="none" stroke="rgba(230,184,125,.72)" stroke-width=".8"/>
   <rect x="6.6" y="6.6" width="86.8" height="146.8" fill="none" stroke="rgba(230,184,125,.22)" stroke-width=".5"/>
   <text x="50" y="17.5" text-anchor="middle" font-size="6.4" fill="#E6B87D" letter-spacing="1.4" font-family="Noto Serif KR,serif">${c.no}</text>
-  <g transform="translate(50 78) rotate(${rev ? 180 : 0})">${mdEmblem(c.sym)}</g>
+  <g transform="translate(50 78) rotate(${rev ? 180 : 0}) scale(1.3)">${mdEmblem(c.sym)}</g>
+  <path d="M32 129 H68" stroke="rgba(230,184,125,.34)" stroke-width=".45"/>
   <text x="50" y="139" text-anchor="middle" font-size="7.2" fill="#F5F0E6" letter-spacing=".4" font-family="Noto Serif KR,serif">${esc(c.n)}</text>
-  <text x="50" y="148" text-anchor="middle" font-size="3.5" fill="rgba(230,184,125,.62)" letter-spacing=".6" font-family="Noto Serif KR,serif">${c.en}</text>
-  ${rev ? `<g><rect x="69" y="9.4" width="16" height="7.6" rx="1" fill="rgba(10,4,6,.7)" stroke="rgba(224,36,58,.65)" stroke-width=".4"/><text x="77" y="14.8" text-anchor="middle" font-size="4.6" fill="#E2555F" font-family="Noto Serif KR,serif">역</text></g>` : ""}
+  <text x="50" y="148.5" text-anchor="middle" font-size="3.4" fill="rgba(230,184,125,.62)" letter-spacing=".6" font-family="Noto Serif KR,serif">${c.en}</text>
+  ${rev ? `<text x="50" y="25.6" text-anchor="middle" font-size="3.8" fill="#E2555F" letter-spacing="1" font-family="Noto Serif KR,serif">역방향</text>` : ""}
 </svg>`;
 }
 
@@ -5433,7 +5434,7 @@ function mdChapters(E) {
   /* ── 01 ───────────────────────────────────────────── */
   ch.push({
     no: 1, title: "첫 장 · 그 사람의 지금 마음",
-    sub: `마음 자리의 「${cM.card.n}」${ori(cM)} · ${E.band.label}`,
+    sub: `마음 자리의 「${cM.card.n}」 ${ori(cM)} · ${E.band.label}`,
     paras: P(
       `${nY}의 마음 자리에 <b>「${cM.card.n}」</b>${josaI(cM.card.n)} ${ori(cM)}으로 앉았어. ${pick(cM, "m")}`,
       `이 사람의 명궁에는 <b>${E.ym.name}</b>${yI} 있어. ${mdDot(E.ym.core)} 마음이 움직이는 방식도 같은 결이야. ${E.ym.love ? mdDot(E.ym.love) : ""}`,
@@ -5448,7 +5449,7 @@ function mdChapters(E) {
   /* ── 02 ───────────────────────────────────────────── */
   ch.push({
     no: 2, title: "둘째 장 · 그 사람이 곧 할 행동",
-    sub: `행동 자리의 「${cA.card.n}」${ori(cA)} · ${mdDayStr(E.nextDay)} 무렵`,
+    sub: `행동 자리의 「${cA.card.n}」 ${ori(cA)} · ${mdDayStr(E.nextDay)} 무렵`,
     paras: P(
       `행동 자리에는 <b>「${cA.card.n}」</b>${josaI(cA.card.n)} ${ori(cA)}으로 놓였어. ${pick(cA, "a")}`,
       `이 사람의 명궁 <b>${E.ym.name}</b>${yE} 움직일 때는 이런 방식이야. ${E.ym.way ? mdDot(E.ym.way) : ""} 그래서 행동이 말보다 늦거나, 반대로 말 없이 먼저 움직일 수 있어.`,
@@ -5463,7 +5464,7 @@ function mdChapters(E) {
   /* ── 03 ───────────────────────────────────────────── */
   ch.push({
     no: 3, title: "셋째 장 · 두 사람의 앞날",
-    sub: `앞날 자리의 「${cF.card.n}」${ori(cF)} · 맞물린 자리 ${E.matched} / 어긋난 자리 ${E.missed}`,
+    sub: `앞날 자리의 「${cF.card.n}」 ${ori(cF)} · 맞물린 자리 ${E.matched} / 어긋난 자리 ${E.missed}`,
     paras: P(
       `앞날 자리에는 <b>「${cF.card.n}」</b>${josaI(cF.card.n)} ${ori(cF)}으로 앉았어. ${pick(cF, "f")}`,
       `두 사람 별판에서 사화(化祿·化權·化科·化忌) 여덟 자리를 세어 보면 <b>맞물린 자리 ${E.matched}곳, 어긋난 자리 ${E.missed}곳</b>이야. 맞물린 자리는 명궁·부처궁·복덕궁·교우궁에 떨어진 것만 세었어. ${E.matched >= 4 ? "절반 넘게 맞물렸다는 건, 두 사람이 서로의 생활 자리에 이미 들어와 있다는 뜻이야." : E.matched >= 2 ? "맞물린 자리가 두 곳 이상이라는 건, 관계를 이어 줄 실이 적어도 하나는 있다는 뜻이야." : "맞물린 자리가 적다는 건, 지금의 거리가 구조에서 온 거라는 뜻이야. 애정이 없어서가 아니야."}`,
@@ -5480,7 +5481,7 @@ function mdChapters(E) {
     no: 4, title: "그 마음이 시작된 자리",
     sub: `복덕궁 ${E.yMindName} · 시작의 실마리`,
     paras: P(
-      `${nY}의 복덕궁에는 <b>${E.yMindName}</b>${yI} 앉아 있어. 복덕궁은 마음이 쉬는 자리야. ${E.yMind.mind ? mdDot(E.yMind.mind) : ""}`,
+      `${nY}의 복덕궁에는 <b>${E.yMindName}</b>${yI} 앉아 있어. 복덕궁은 마음이 쉬는 자리야. ${E.yMind.core ? mdDot(E.yMind.core) : ""}`,
       `마음이 시작된 자리는 대개 이 자리에서 나와. 이 사람은 ${E.yMindName.split("·")[0]}의 결대로 마음이 움직여서, 좋아한다는 걸 스스로 알아차리기까지 시간이 걸려. ${pick(cM, "m").split(".")[0]}.`,
       matchHit ? `${nY}의 <b>${matchHit.kr}</b>${josaI(matchHit.kr)} 네 <b>${matchHit.krPal}</b>에 떨어졌어. ${huaStory(matchHit)} 그 자리가 두 사람이 처음 가까워진 이유야.` : `사화가 네 명궁 쪽에 직접 떨어지진 않았어. 그래서 이 마음은 사건보다 분위기에서 시작됐어.`,
       `지금 ${nY}${yE} ${E.daeYou.from}~${E.daeYou.to}세 대운으로 <b>${E.daeYou.palace.kr}(${E.daeYou.star})</b> 자리를 지나고 있어. 이 흐름이 마음의 크기를 정해. 대운이 바뀌면 같은 사람도 다르게 느껴져.`
@@ -5494,7 +5495,7 @@ function mdChapters(E) {
     no: 5, title: "그 사람이 너를 떠올리는 순간",
     sub: `${E.yMindName}의 결 · ${RB_SIJIN[(E.yrLove.idx + 12) % 12] || ""}`,
     paras: P(
-      `${nY}${yI} 너를 떠올리는 순간은 하루 중 아주 좁아. 복덕궁 <b>${E.yMindName}</b>${yE} 마음을 쉬게 하는 때가 그때야. ${E.yMind.mind ? mdDot(E.yMind.mind) : ""}`,
+      `${nY}${yI} 너를 떠올리는 순간은 하루 중 아주 좁아. 복덕궁 <b>${E.yMindName}</b>${josaI(E.yMindName)} 마음을 쉬게 하는 때가 그때야. ${E.yMind.mind ? mdDot(E.yMind.mind) : ""}`,
       `시간으로 치면 <b>${RB_SIJIN[(E.yrLove.idx + 12) % 12] || "밤 늦은 시간"}</b> 무렵이야. 이 사람은 그 시간에 혼자 있으면서, 낮에 스쳐 간 것들을 다시 꺼내. 그중에 네가 있어.`,
       `떠올리는 장면은 거창하지 않아. 네가 웃던 얼굴, 네가 하던 말 한마디, 갑자기 조용해지던 순간. ${pick(cM, "m").split(".")[0]}.`,
       `그러니 그 시간대에 온 연락은 즉흥이 아니야. 하루 동안 쌓인 걸 그때 꺼내는 거야. 답장이 늦다고 마음이 없는 게 아니야.`
@@ -5511,7 +5512,7 @@ function mdChapters(E) {
       `${nY}의 부처궁에는 <b>${E.yLoveName}</b>${yI} 앉아 있어. 이 자리는 이 사람이 누군가를 좋아할 때의 방식을 정해. ${E.yLove.love ? mdDot(E.yLove.love) : ""}`,
       yLoveRB.tone ? `그래서 좋아하면 <b>${yLoveRB.tone}</b>이 돼. ${mdDot(yLoveRB.now)}` : `그래서 좋아해도 겉으로는 잘 안 드러나.`,
       yLoveRB.words ? `이 사람이 마음을 여는 말은 <b>${yLoveRB.words}</b>${josaI(yLoveRB.words)}야. 반대로 <b>${yLoveRB.nope}</b>에는 문을 닫아.` : `마음을 여는 데 시간이 걸리고, 한 번 열면 오래가.`,
-      `좋아하는 순서도 정해져 있어. 먼저 <b>${yLoveRB.first ? "“" + yLoveRB.first + "”처럼 작게" : "작은 안부로"}</b> 시작하고, 그다음에 <b>${yLoveRB.minute || "네 이야기를 끝까지 듣는 것"}</b>으로 이어가. 이 순서를 건너뛰면 이 사람은 다시 물러서.`
+      `좋아하는 순서도 정해져 있어. 먼저 <b>${yLoveRB.first ? "“" + yLoveRB.first + "”처럼 작게" : "작은 안부로"}</b> 시작하고, 그다음에 <b>${yLoveRB.minute || "네 이야기를 끝까지 듣는 것"}</b> 하는 쪽으로 이어가. 이 순서를 건너뛰면 이 사람은 다시 물러서.`
     ),
     key: `이 사람은 좋아해도 말보다 태도로 먼저 보여. 그 태도를 놓치면 마음이 없는 것처럼 보여.`,
     stats: [["부처궁", E.yLoveName], ["마음 여는 말", yLoveRB.words || "작은 안부"]]
@@ -5538,7 +5539,7 @@ function mdChapters(E) {
     paras: P(
       `${nY}의 쪽에서 마음이 닫히는 자리는 <b>${E.block.star}</b>${josaI(E.block.star)} 만드는 자리야. ${E.block.pal ? `${E.block.pal.kr}궁(${BRANCHES_KR[E.block.pal.idx]})에 앉아 있어.` : ""}`,
       `이 별이 하는 짓은 <b>${E.block.act}</b>이야. 이게 나오면 이 사람은 마음을 접는 게 아니라, 접은 척하면서 거리를 둬.`,
-      `약해지는 때는 <b>${E.block.weak}</b>. 그때는 이 사람이 스스로 물러서니까, 네가 붙잡으면 오히려 더 멀어져.`,
+      `약해지는 때는 <b>${E.block.weak}</b>이야. 그때는 이 사람이 스스로 물러서니까, 네가 붙잡으면 오히려 더 멀어져.`,
       jiHit ? `한 가지 더. ${nY}의 <b>${jiHit.kr}</b>${josaI(jiHit.kr)} 네 <b>${jiHit.krPal}</b>에 걸려 있어. ${huaStory(jiHit)} 이 자리가 건드려지면 이 사람은 확인하고 싶어 하면서도 말을 못 해.` : `이 사람의 화기(化忌)는 네 명궁 쪽에 직접 닿지 않았어. 그래서 마음이 닫히는 이유는 네 쪽 문제가 아니라 이 사람의 습관이야.`,
       `누르는 법은 <b>${E.block.how}</b>. 이 한 가지만 지켜도 같은 자리에서 다시 다치지 않아.`
     ),
@@ -5549,10 +5550,10 @@ function mdChapters(E) {
   /* ── 09 ───────────────────────────────────────────── */
   ch.push({
     no: 9, title: "신호는 이런 모양으로 와",
-    sub: `${E.ym.name}의 방식 · 「${cA.card.n}」${ori(cA)}`,
+    sub: `${E.ym.name}의 방식 · 「${cA.card.n}」 ${ori(cA)}`,
     paras: P(
       `${nY}${yI} 신호를 보내는 방식은 <b>${E.ym.name}</b>의 결을 따라. ${ymRB.contact ? mdDot(ymRB.contact) : mdDot(E.ym.way)}`,
-      `행동 카드 「${cA.card.n}」${ori(cA)}${yE} 그 위에 겹쳐. ${pick(cA, "a")}`,
+      `행동 카드 「${cA.card.n}」 ${ori(cA)}${yE} 그 위에 겹쳐. ${pick(cA, "a")}`,
       `그래서 다음 신호는 이런 모양일 가능성이 커. <b>${ymRB.first ? "“" + ymRB.first + "”" : "가벼운 안부"}</b>로 시작해서, 답이 오면 <b>${ymRB.minute || "한 가지만 더 묻는 것"}</b>으로 이어지는 흐름.`,
       `네가 놓치기 쉬운 건 크게 오는 신호가 아니라 작게 오는 신호야. ${cA.rev ? "특히 이 카드가 뒤집혀 있으니, 이 사람은 말을 하다 말고 멈출 수 있어. 그 멈춤을 거절로 읽지 마." : "이 카드는 앞을 보고 있으니, 이 사람은 생각보다 분명하게 올 거야."}`,
       `신호를 세는 기준은 하나면 충분해. <b>먼저 온 쪽이 이 사람인가</b>. 그게 맞다면 이 사람의 마음은 아직 움직이고 있어.`
@@ -5568,8 +5569,8 @@ function mdChapters(E) {
     paras: P(
       `가장 먼저 움직이는 때는 <b>${mdDayStr(E.nextDay)}</b> 무렵이야. 그날 일진 <b>${gapjaKR(E.nextPillar.idx)}일</b>${josaI("일")} ${nY}의 부처궁(${BRANCHES_KR[E.yrLove.idx]})과 ${branchRelations(E.nextPillar.branch, E.yrLove.idx).join("·") || "같은 기운"}으로 만나.`,
       `그 뒤로도 두 번의 문이 더 있어. ${mdDayStr(mdDateAdd(new Date(), E.windowDays[1]))} 무렵, ${mdDayStr(mdDateAdd(new Date(), E.windowDays[2]))} 무렵. 이 세 구간이 이 사람이 결심을 꺼내는 창이야.`,
-      `네 쪽 흐름도 같이 봐. 이번 주는 <b>${E.weeks[0].palace}(${E.weeks[0].stars})</b> — ${E.weeks[0].move}. 다음 주 <b>${E.weeks[1].palace}</b>는 ${E.weeks[1].move}, 그다음 <b>${E.weeks[2].palace}</b>는 ${E.weeks[2].move}, 마지막 <b>${E.weeks[3].palace}</b>는 ${E.weeks[3].move}.`,
-      `지금 ${nY}${yE} ${E.daeYou.from}~${E.daeYou.to}세 대운으로 <b>${E.daeYou.palace.kr}(${E.daeYou.star})</b>을 지나. 이 대운이 끝나기 전에 정해지지 않으면, 다음 흐름에서는 같은 사람이어도 온도가 달라져.`,
+      `네 쪽 흐름도 같이 봐. 이번 주는 <b>${E.weeks[0].palace}(${E.weeks[0].stars})</b> — ${E.weeks[0].move}. 다음 주 <b>${E.weeks[1].palace}</b>${josaEun(E.weeks[1].palace)} ${E.weeks[1].move}, 그다음 <b>${E.weeks[2].palace}</b>${josaEun(E.weeks[2].palace)} ${E.weeks[2].move}, 마지막 <b>${E.weeks[3].palace}</b>${josaEun(E.weeks[3].palace)} ${E.weeks[3].move}.`,
+      `지금 ${nY}${yE} ${E.daeYou.from}~${E.daeYou.to}세 대운으로 <b>${E.daeYou.palace.kr}(${E.daeYou.star})</b> 자리를 지나. 이 대운이 끝나기 전에 정해지지 않으면, 다음 흐름에서는 같은 사람이어도 온도가 달라져.`,
       `그러니 기다림에도 기한을 두는 게 좋아. ${mdDayStr(mdDateAdd(new Date(), E.windowDays[2]))}까지가 이 사람이 스스로 말할 수 있는 구간이야.`
     ),
     key: `${mdDayStr(E.nextDay)}부터 ${mdDayStr(mdDateAdd(new Date(), E.windowDays[2]))}까지가 이 사람의 결심 구간이야.`,
@@ -5594,7 +5595,7 @@ function mdChapters(E) {
   /* ── 12 ───────────────────────────────────────────── */
   ch.push({
     no: 12, title: "지금 두 사람 사이, 그 사람이 할 법한 것",
-    sub: `「${cA.card.n}」${ori(cA)} · ${E.ym.name}`,
+    sub: `「${cA.card.n}」 ${ori(cA)} · ${E.ym.name}`,
     paras: P(
       `지금 이 사이에서 ${nY}${yI} 먼저 할 법한 건 <b>${cA.rev ? "멈춰서 지켜보는 일" : "작게 말을 거는 일"}</b>이야. ${pick(cA, "a")}`,
       cA.rev ? `구체적으로는 답장을 늦게 하거나, 대화 중간에 말을 줄이거나, 만남을 다음으로 미룰 수 있어. 하지만 완전히 끊지는 않아. 그게 이 카드의 애매함이야.` : `구체적으로는 안부를 먼저 묻거나, 핑계가 될 만한 것 하나를 공유하거나, 짧게 만나자는 말을 꺼낼 수 있어.`,
@@ -5625,7 +5626,7 @@ function mdChapters(E) {
     sub: Q ? `“${Q.slice(0, 40)}${Q.length > 40 ? "…" : ""}”` : "그 사람에게 제일 궁금한 것",
     paras: P(
       Q ? `네가 남긴 물음은 이거였어. <b>“${Q}”</b>` : `네가 물음을 비워 뒀어도, 이 장은 네가 가장 많이 들여다본 자리로 답할게.`,
-      E.reaction === "doubt" ? `카드에 남긴 네 반응도 같이 읽었어. ‘그 사람은 나만큼 진심인 걸까’ — 이 물음은 상대의 마음을 재고 싶은 게 아니라, 내가 덜 사랑받고 있다는 느낌을 확인하고 싶은 거야. 그 느낌은 마음 카드 「${cM.card.n}」${ori(cM)}에서 와.`
+      E.reaction === "doubt" ? `카드에 남긴 네 반응도 같이 읽었어. ‘그 사람은 나만큼 진심인 걸까’ — 이 물음은 상대의 마음을 재고 싶은 게 아니라, 내가 덜 사랑받고 있다는 느낌을 확인하고 싶은 거야. 그 느낌은 마음 카드 「${cM.card.n}」 ${ori(cM)}에서 와.`
         : E.reaction === "tired" ? `네가 남긴 반응은 ‘나만 애쓰는 것 같다’였어. 그 느낌은 맞아. 다만 애쓰는 방향이 달라. 이 사람은 <b>${E.yLoveName.split("·")[0]}</b>의 방식으로 애쓰고 있어서 네 방식과 겹치지 않는 거야.`
           : E.reaction === "pause" ? `네 반응은 ‘이쯤에서 확실히 해야 하나’였어. 그 판단은 틀리지 않았어. 다만 확실히 하는 시기가 지금이 아니라 <b>${mdDayStr(E.nextDay)}</b> 무렵이야.`
             : `네가 반응을 남기지 않아도 카드는 답을 알고 있어.`,
@@ -5664,16 +5665,18 @@ const MD_TOTAL = 12;
 function mdBackSVG(cls) {
   return `<svg class="md-csvg ${cls || ""}" viewBox="0 0 100 160" aria-hidden="true">
     <defs><linearGradient id="mdb${++MD_SVG_N}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#241017"/><stop offset=".5" stop-color="#100609"/><stop offset="1" stop-color="#2A0E15"/></linearGradient></defs>
+      <stop offset="0" stop-color="#3C1222"/><stop offset=".5" stop-color="#1B080F"/><stop offset="1" stop-color="#37101C"/></linearGradient>
+      <radialGradient id="mdbr${MD_SVG_N}" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="rgba(200,40,56,.32)"/><stop offset="1" stop-color="rgba(200,40,56,0)"/></radialGradient></defs>
     <rect width="100" height="160" rx="3" fill="url(#mdb${MD_SVG_N})"/>
-    <rect x="4" y="4" width="92" height="152" rx="2" fill="none" stroke="rgba(230,184,125,.5)" stroke-width=".7"/>
-    <rect x="7" y="7" width="86" height="146" fill="none" stroke="rgba(230,184,125,.18)" stroke-width=".4"/>
-    <circle cx="50" cy="80" r="24" fill="none" stroke="rgba(230,184,125,.5)" stroke-width=".7"/>
-    <circle cx="50" cy="80" r="17" fill="none" stroke="rgba(230,184,125,.28)" stroke-width=".5"/>
-    <path d="M50 56 L54 72 L70 76 L58 86 L61 102 L50 93 L39 102 L42 86 L30 76 L46 72 Z" fill="none" stroke="rgba(230,184,125,.6)" stroke-width=".6"/>
-    <circle cx="50" cy="80" r="2.4" fill="#E6B87D" opacity=".8"/>
-    <path d="M14 24 l4 4 m-4 0 l4 -4 M86 24 l-4 4 m4 0 l-4 -4" stroke="rgba(230,184,125,.5)" stroke-width=".5"/>
-    <path d="M14 136 l4 4 m-4 0 l4 -4 M86 136 l-4 4 m4 0 l-4 -4" stroke="rgba(230,184,125,.5)" stroke-width=".5"/>
+    <rect width="100" height="160" rx="3" fill="url(#mdbr${MD_SVG_N})"/>
+    <rect x="4" y="4" width="92" height="152" rx="2" fill="none" stroke="rgba(230,184,125,.9)" stroke-width=".85"/>
+    <rect x="7" y="7" width="86" height="146" fill="none" stroke="rgba(230,184,125,.4)" stroke-width=".45"/>
+    <circle cx="50" cy="80" r="24" fill="none" stroke="rgba(230,184,125,.78)" stroke-width=".8"/>
+    <circle cx="50" cy="80" r="17" fill="none" stroke="rgba(230,184,125,.45)" stroke-width=".5"/>
+    <path d="M50 56 L54 72 L70 76 L58 86 L61 102 L50 93 L39 102 L42 86 L30 76 L46 72 Z" fill="rgba(230,184,125,.1)" stroke="rgba(240,205,150,.9)" stroke-width=".7"/>
+    <circle cx="50" cy="80" r="2.6" fill="#E6B87D" opacity=".95"/>
+    <path d="M14 24 l4 4 m-4 0 l4 -4 M86 24 l-4 4 m4 0 l-4 -4" stroke="rgba(230,184,125,.75)" stroke-width=".6"/>
+    <path d="M14 136 l4 4 m-4 0 l4 -4 M86 136 l-4 4 m4 0 l-4 -4" stroke="rgba(230,184,125,.75)" stroke-width=".6"/>
   </svg>`;
 }
 
@@ -5790,7 +5793,7 @@ function renderMD() {
     inner = `<div class="qwrap">
       <div class="q-kicker">心 · 열 번째 물음</div>
       <div class="md-reveal">${mdTarotSVG(MD.draws[0].idx, MD.draws[0].rev, "big")}</div>
-      <p class="q-title" style="font-size:21px;text-align:center">마음 자리에 <b style="color:#E6B87D">‘${c.n}’</b>${MD.draws[0].rev ? "이 뒤집혀" : ""} 나왔어.<br>보고 있으면 뭐가 먼저 떠올라?</p>
+      <p class="q-title" style="font-size:21px;text-align:center">마음 자리에 <b style="color:#E6B87D">‘${c.n}’</b>${MD.draws[0].rev ? "이 뒤집혀 나왔어." : josaI(c.n) + " 나왔어."}<br>보고 있으면 뭐가 먼저 떠올라?</p>
       <p class="q-sub" style="text-align:center;margin-top:6px">${esc(c.m[MD.draws[0].rev ? 1 : 0])}</p>
       <div class="rb-sijin">
         ${[["doubt", "그 사람은 나만큼 진심인 걸까"], ["tired", "나만 애쓰는 것 같을 때가 많아"], ["pause", "이쯤에서 확실히 해야 하나 싶어"]]
@@ -6009,14 +6012,14 @@ function mdPalRow(z, order, tag, field) {
   const info = mdStarInfo(z, order);
   const txt = info[field || "core"] || info.core || "";
   return `<div class="rb-pc">
-    <div class="rb-pc-t">${tag} · ${p.kr}궁 <span style="opacity:.6">${BRANCHES_KR[p.idx]}</span></div>
+    <div class="rb-pc-t">${tag} · ${p.kr.endsWith("궁") ? p.kr : p.kr + "궁"} <span style="opacity:.6">${BRANCHES_KR[p.idx]}</span></div>
     <div class="rb-pc-s">${m.borrowed ? "빈 궁 · 맞은편에서 빌린 " : ""}${esc(m.stars.join("·") || "별 없음")}</div>
     <p class="rb-pc-b">${txt ? mdDot(txt) : "이 자리는 비어 있어. 맞은편 별로 대신 읽어."}</p>
   </div>`;
 }
 
 function mdBipanHTML(E) {
-  const hitRows = (list, who, mine) => list.map(h => `<li><b>${h.kr}</b> — ${who}의 ${h.star}${josaI(h.star)} ${mine ? "네" : "그 사람의"} <em>${h.krPal}</em>에 떨어졌어. ${[0, 2, 10, 7].includes(h.order) ? "맞물린 자리야." : "어긋난 자리야."}</li>`).join("");
+  const hitRows = (list, who, mine) => list.map(h => `<li><b>${h.kr}</b> — ${mine ? `${who}의 ${h.star}${josaI(h.star)} 네 <em>${h.krPal}</em>에` : `네 ${h.star}${josaI(h.star)} ${who}의 <em>${h.krPal}</em>에`} 떨어졌어. ${[0, 2, 10, 7].includes(h.order) ? "맞물린 자리야." : "어긋난 자리야."}</li>`).join("");
   return `<div class="md-bipan">
     <div class="md-bipan-lead">
       <p class="body">카드는 지금의 결을 보여줬어. 이 마음이 어디서 오는지는 별이 말해 줘. 두 사람 별판에서 중요한 자리만 추려왔어.</p>
