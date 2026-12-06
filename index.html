@@ -582,7 +582,7 @@ p.body .hl{color:var(--red-soft)}
 
 /* 모드 탭 — 5개를 390px 폭에 균등 배치 */
 .modetabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 14px 10px;overflow:visible}
-.modetabs button{width:100%;padding:8px 2px;font-size:clamp(9px,2.55vw,11px);letter-spacing:-.03em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modetabs button{width:100%;padding:8px 1px;font-size:clamp(9px,2.5vw,11px);letter-spacing:-.01em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drawer-nav .span2{grid-column:1 / -1}
 
 @media (max-width:400px){
@@ -5482,7 +5482,7 @@ function mdChapters(E) {
     sub: `복덕궁 ${E.yMindName} · 시작의 실마리`,
     paras: P(
       `${nY}의 복덕궁에는 <b>${E.yMindName}</b>${yI} 앉아 있어. 복덕궁은 마음이 쉬는 자리야. ${E.yMind.core ? mdDot(E.yMind.core) : ""}`,
-      `마음이 시작된 자리는 대개 이 자리에서 나와. 이 사람은 ${E.yMindName.split("·")[0]}의 결대로 마음이 움직여서, 좋아한다는 걸 스스로 알아차리기까지 시간이 걸려. ${pick(cM, "m").split(".")[0]}.`,
+      `마음이 시작된 자리는 대개 이 자리에서 나와. 이 사람은 ${E.yMindName.split("·")[0]}의 결대로 마음이 움직여서, 좋아한다는 걸 스스로 알아차리기까지 시간이 걸려.`,
       matchHit ? `${nY}의 <b>${matchHit.kr}</b>${josaI(matchHit.kr)} 네 <b>${matchHit.krPal}</b>에 떨어졌어. ${huaStory(matchHit)} 그 자리가 두 사람이 처음 가까워진 이유야.` : `사화가 네 명궁 쪽에 직접 떨어지진 않았어. 그래서 이 마음은 사건보다 분위기에서 시작됐어.`,
       `지금 ${nY}${yE} ${E.daeYou.from}~${E.daeYou.to}세 대운으로 <b>${E.daeYou.palace.kr}(${E.daeYou.star})</b> 자리를 지나고 있어. 이 흐름이 마음의 크기를 정해. 대운이 바뀌면 같은 사람도 다르게 느껴져.`
     ),
@@ -5497,7 +5497,7 @@ function mdChapters(E) {
     paras: P(
       `${nY}${yI} 너를 떠올리는 순간은 하루 중 아주 좁아. 복덕궁 <b>${E.yMindName}</b>${josaI(E.yMindName)} 마음을 쉬게 하는 때가 그때야. ${E.yMind.mind ? mdDot(E.yMind.mind) : ""}`,
       `시간으로 치면 <b>${RB_SIJIN[(E.yrLove.idx + 12) % 12] || "밤 늦은 시간"}</b> 무렵이야. 이 사람은 그 시간에 혼자 있으면서, 낮에 스쳐 간 것들을 다시 꺼내. 그중에 네가 있어.`,
-      `떠올리는 장면은 거창하지 않아. 네가 웃던 얼굴, 네가 하던 말 한마디, 갑자기 조용해지던 순간. ${pick(cM, "m").split(".")[0]}.`,
+      `떠올리는 장면은 거창하지 않아. 네가 웃던 얼굴, 네가 하던 말 한마디, 갑자기 조용해지던 순간.`,
       `그러니 그 시간대에 온 연락은 즉흥이 아니야. 하루 동안 쌓인 걸 그때 꺼내는 거야. 답장이 늦다고 마음이 없는 게 아니야.`
     ),
     key: `그 사람은 ${RB_SIJIN[(E.yrLove.idx + 12) % 12] || "밤 늦은 시간"} 무렵에 너를 꺼내. 그 시간의 연락은 오래 참은 쪽이야.`,
@@ -5597,13 +5597,13 @@ function mdChapters(E) {
     no: 12, title: "지금 두 사람 사이, 그 사람이 할 법한 것",
     sub: `「${cA.card.n}」 ${ori(cA)} · ${E.ym.name}`,
     paras: P(
-      `지금 이 사이에서 ${nY}${yI} 먼저 할 법한 건 <b>${cA.rev ? "멈춰서 지켜보는 일" : "작게 말을 거는 일"}</b>이야. ${pick(cA, "a")}`,
+      `지금 이 사이에서 ${nY}${yI} 먼저 할 법한 건 <b>${cA.rev ? "멈춰서 지켜보는 일" : "말을 꺼내는 일"}</b>이야. ${pick(cA, "a")}`,
       cA.rev ? `구체적으로는 답장을 늦게 하거나, 대화 중간에 말을 줄이거나, 만남을 다음으로 미룰 수 있어. 하지만 완전히 끊지는 않아. 그게 이 카드의 애매함이야.` : `구체적으로는 안부를 먼저 묻거나, 핑계가 될 만한 것 하나를 공유하거나, 짧게 만나자는 말을 꺼낼 수 있어.`,
       `${nY}의 명궁 <b>${E.ym.name}</b>${yE} 결국 자기 방식으로 움직여. ${E.ym.shadow ? mdDot(E.ym.shadow) : ""} 그래서 네가 너무 앞서가면 이 사람은 물러서고, 반 발짝 비워 두면 그 비워진 자리로 들어와.`,
       `하지 않을 일도 분명해. <b>${yLoveRB.nope || "답을 재촉하는 말"}</b>은 이 사람을 닫히게 해. 지금은 확인보다 여유가 더 세게 들어와.`
     ),
-    key: cA.rev ? `${nY}${josaEun(you.name)} 지금 멈춰서 지켜봐. 그 멈춤이 마음이 없는 건 아니야.` : `${nY}${josaEun(you.name)} 작게 말을 걸어. 그 작은 신호가 이 사람이 할 수 있는 최선이야.`,
-    stats: [["할 법한 것", cA.rev ? "지켜보며 미루기" : "작게 말 걸기"], ["하지 않을 것", yLoveRB.nope || "답 재촉"]]
+    key: cA.rev ? `${nY}${josaEun(you.name)} 지금 멈춰서 지켜봐. 그 멈춤이 마음이 없는 건 아니야.` : `${nY}${josaEun(you.name)} 먼저 말을 꺼내. 그 한마디가 이 사람이 할 수 있는 최선이야.`,
+    stats: [["할 법한 것", cA.rev ? "지켜보며 미루기" : "먼저 말 꺼내기"], ["하지 않을 것", yLoveRB.nope || "답 재촉"]]
   });
 
   /* ── 13 ───────────────────────────────────────────── */
@@ -5643,7 +5643,7 @@ function mdChapters(E) {
     no: 15, title: "촛불을 끄기 전에",
     sub: `${E.headline} · ${E.band.label}`,
     paras: P(
-      `이 이야기를 다 읽고 나면 네 손에 남는 건 <b>「${E.headline}」</b>이라는 진단과, <b>${E.band.label}</b>이라는 위치야. 이 두 개만 기억해도 충분해.`,
+      `이 이야기를 다 읽고 나면 네 손에 남는 건 <b>「${E.headline}」</b>라는 진단과, <b>${E.band.label}</b>이라는 위치야. 이 두 개만 기억해도 충분해.`,
       `세 장을 한 줄씩 다시 옮겨 볼게. 마음은 <b>${cM.card.kw || cM.card.n}</b> — ${cM.rev ? "아직 말로 나오지 못했어" : "이미 너를 향해 있어"}. 행동은 <b>${cA.card.kw || cA.card.n}</b> — ${cA.rev ? "멈춰서 재고 있어" : "곧 움직일 거야"}. 앞날은 <b>${cF.card.kw || cF.card.n}</b> — ${cF.rev ? "매듭이 아직 안 지어졌어" : "방향이 정해졌어"}.`,
       `오늘 할 일은 하나야. ${cM.card.tip || "먼저 다가가는 쪽이 되기."} 그거 하나만 해. 나머지는 ${mdDayStr(E.nextDay)} 이후에 생각해도 늦지 않아.`,
       `마지막으로. 이 리포트는 카드와 명반을 읽은 결과지, 그 사람의 마음을 정한 판결이 아니야. 상대의 마음을 움직이는 건 결국 두 사람의 대화야. 촛불을 끄기 전에, 네가 하고 싶은 말을 한 번 소리 내어 읽어 봐.`
@@ -6092,7 +6092,7 @@ function mdRenderResult() {
     <div class="kicker">心幕 · 첫 마디</div>
     <div class="md-first-say">
       <p class="body">${E.q ? `‘${esc(E.q)}’ — ${nm}${josaEun(E.me.name)} 이걸 묻고 있어. ` : ""}지금 두 사람은 끊어진 사이가 아니라, <b>${E.band.label}</b>이야. ${E.band.sub}.</p>
-      <p class="body">마음 자리엔 <b>「${E.cM.card.n}」${E.cM.rev ? " 역방향" : ""}</b>, 행동 자리엔 <b>「${E.cA.card.n}」${E.cA.rev ? " 역방향" : ""}</b>, 앞날 자리엔 <b>「${E.cF.card.n}」${E.cF.rev ? " 역방향" : ""}</b>${josaI(E.cF.card.n)} 앉았어. ${E.cM.rev ? "마음의 저울이 한쪽으로 기운 채 멈춰 있어." : "마음은 이미 너 쪽을 보고 있어."} 그래서 이 판은 ‘좋아하냐’가 아니라 <b>‘언제, 어떤 말로 확인하느냐’</b>의 판이야.</p>
+      <p class="body">마음 자리엔 <b>「${E.cM.card.n}」${E.cM.rev ? " 역방향" : ""}</b>, 행동 자리엔 <b>「${E.cA.card.n}」${E.cA.rev ? " 역방향" : ""}</b>, 앞날 자리엔 <b>「${E.cF.card.n}」${E.cF.rev ? " 역방향" : ""}</b>${josaI(E.cF.card.n + (E.cF.rev ? " 역방향" : ""))} 앉았어. ${E.cM.rev ? "마음의 저울이 한쪽으로 기운 채 멈춰 있어." : "마음은 이미 너 쪽을 보고 있어."} 그래서 이 판은 ‘좋아하냐’가 아니라 <b>‘언제, 어떤 말로 확인하느냐’</b>의 판이야.</p>
       <p class="body small dim">${ny}의 부처궁 ${E.yLoveName} · 네 명궁 ${E.mMingName} · 맞물린 자리 ${E.matched}곳 / 어긋난 자리 ${E.missed}곳</p>
     </div>
   </div>
