@@ -76,14 +76,15 @@ b,strong{font-weight:700;}
 /* ------------------------------------------------------------ petals */
 .petals{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   max-width:430px;left:50%;transform:translateX(-50%);}
-.petal{position:absolute;top:-6%;width:11px;height:11px;opacity:0;
-  background:radial-gradient(circle at 30% 30%, #FFD7E2, #E88AA4 62%, #B84A6C);
+.petal{position:absolute;top:-6%;width:8px;height:8px;opacity:0;
+  background:radial-gradient(circle at 32% 30%, rgba(255,226,235,.95), rgba(232,138,164,.85) 58%, rgba(184,74,108,.55));
   border-radius:60% 10% 60% 10%;
+  filter:blur(.3px);
   animation:fall linear infinite;}
 @keyframes fall{
   0%{opacity:0; transform:translate3d(0,-10vh,0) rotate(0deg) scale(.9)}
-  8%{opacity:.55}
-  60%{opacity:.42}
+  8%{opacity:.34}
+  60%{opacity:.24}
   100%{opacity:0; transform:translate3d(var(--dx,24px),108vh,0) rotate(420deg) scale(1.05)}
 }
 @media (prefers-reduced-motion: reduce){ .petal{display:none} }
@@ -103,7 +104,7 @@ b,strong{font-weight:700;}
 
 /* -------------------------------------------------------------- intro */
 #screen-intro{position:relative;z-index:2;}
-.hero{position:relative;margin:0 0 -34px;height:58dvh;min-height:330px;max-height:520px;overflow:hidden;}
+.hero{position:relative;margin:0 0 -30px;height:50dvh;min-height:290px;max-height:430px;overflow:hidden;}
 .hero .ph{position:absolute;inset:0;
   background-image:var(--hero);background-size:cover;background-position:52% 22%;background-repeat:no-repeat;
   filter:saturate(.94) contrast(1.02);}
@@ -114,7 +115,7 @@ b,strong{font-weight:700;}
       rgba(11,8,14,.55) 72%, var(--ink1) 97%),
     linear-gradient(90deg, rgba(8,6,11,.34), transparent 40%, transparent 62%, rgba(8,6,11,.30));
 }
-.intro-copy{position:relative;z-index:2;padding:0 24px 40px;}
+.intro-copy{position:relative;z-index:2;padding:0 24px calc(18px + env(safe-area-inset-bottom));}
 .kicker{
   display:inline-flex;align-items:center;gap:7px;
   font-size:11px;letter-spacing:.18em;color:var(--plum2);
@@ -123,14 +124,14 @@ b,strong{font-weight:700;}
 }
 .kicker i{width:4px;height:4px;border-radius:50%;background:var(--plum);display:block;}
 #screen-intro h1{
-  font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.32;
+  font-family:var(--serif); font-weight:400; font-size:32px; line-height:1.32;
   letter-spacing:-.03em; margin:0 0 14px;
   background:linear-gradient(180deg,#FFF6F8 30%,#E9C6D0 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 #screen-intro h1 em{font-style:normal;color:transparent;
   background:linear-gradient(180deg,#F6A9BC,#E35C7F);-webkit-background-clip:text;background-clip:text;}
-.lead{font-size:14.5px;line-height:1.8;color:var(--txt2);margin-bottom:26px;}
+.lead{font-size:14px;line-height:1.78;color:var(--txt2);margin-bottom:22px;}
 .lead b{color:#F6DFE6;font-weight:600;}
 
 .cta{
@@ -166,7 +167,13 @@ b,strong{font-weight:700;}
 .qnum{font-size:11px;letter-spacing:.22em;color:var(--plum2);margin-bottom:10px;}
 .qh{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.42;letter-spacing:-.035em;color:#FBF3F5;}
 .qsub{margin-top:9px;font-size:13px;color:var(--txt3);line-height:1.7;}
-.qbody{margin-top:26px;flex:1 1 auto;}
+.qbody{margin-top:26px;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;}
+.qsay{margin-top:auto;padding:26px 0 4px;display:flex;gap:10px;align-items:flex-start;}
+.qsay .qav{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  background-image:var(--hero);background-size:290%;background-position:56% 10%;
+  border:1px solid var(--plum-line);opacity:.92;}
+.qsay p{font-size:12.5px;line-height:1.72;color:var(--txt3);padding-top:4px;}
+.qsay p b{color:rgba(243,234,238,.6);font-weight:600;}
 .qfoot{padding:14px 24px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(8,6,11,.86) 34%);}
 
 .field{
@@ -413,6 +420,13 @@ b,strong{font-weight:700;}
 }
 .ch-say .bub::before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;background:#fff;
   border-left:1px solid rgba(59,45,37,.14);border-bottom:1px solid rgba(59,45,37,.14);transform:rotate(45deg);}
+
+.savednote{
+  border-left:2px solid var(--plum-line);padding:2px 0 2px 12px;
+  font-family:var(--serif);font-size:14px;line-height:1.7;color:rgba(243,234,238,.82);
+}
+.savednote em{display:block;font-style:normal;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;
+  color:var(--txt3);margin-bottom:5px;}
 
 /* 근거 */
 .basis{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:rgba(255,255,255,.025);}
@@ -1448,7 +1462,7 @@ function mwCh_WhyLeft(L) {
 
 /* 3-2 이별 이후의 그 사람 */
 function mwCh_After(L) {
-  const B = L.B;
+  const B = L.B, A = L.A;
   const pb = mwPersona(B);
   return [
     "헤어지고 나서 " + B.name + "은 " + (B.strength === "신강" ? "자기 하루를 먼저 회복했어. 바쁘게 살아요 라고 말했겠지만, 실제로는 '내가 주인이 되는 일'로 마음을 덮었어." : "지운 게 아니라 미뤄 둔 거야. 정리가 안 된 채로 시간이 쌓이면 사람은 그걸 익숙함으로 착각해.") + " " + pb.b.tip + ".",
@@ -1740,19 +1754,29 @@ const S = {
 
 /* ------------------------------------------------------- 스텝 정의 */
 const STEPS = [
-  { id: "name", q: "이름을 알려줘", sub: "명식에 넣을 이름이야. 별명이어도 돼.", type: "name" },
-  { id: "birth", q: "언제 태어났어?", sub: "양력이면 그대로, 음력이면 눌러줘.", type: "date" },
-  { id: "time", q: "태어난 시간도 알려줘", sub: "시간을 모르면 그냥 넘어가도 돼. 대신 정확도가 조금 떨어져.", type: "time" },
-  { id: "pname", q: "그 사람 이름은?", sub: "여기 적는 이름은 너만 봐.", type: "pname" },
-  { id: "pbirth", q: "그 사람은 언제 태어났어?", sub: "정확하지 않으면 아는 만큼만.", type: "pdate" },
-  { id: "ptime", q: "그 사람 태어난 시간", sub: "모르면 모른다고 해. 그게 더 정확해.", type: "ptime" },
+  { id: "name", q: "이름을 알려줘", sub: "명식에 넣을 이름이야. 별명이어도 돼.", type: "name",
+    say: "본명 아니어도 돼. 네가 부르는 이름으로 할게." },
+  { id: "birth", q: "언제 태어났어?", sub: "양력이면 그대로, 음력이면 눌러줘.", type: "date",
+    say: "양력인지 헷갈리면 그냥 양력으로 둬. 대부분 맞아." },
+  { id: "time", q: "태어난 시간도 알려줘", sub: "시간을 모르면 그냥 넘어가도 돼. 대신 정확도가 조금 떨어져.", type: "time",
+    say: "시간을 모르면 시주를 빼고 봐. 세 기둥으로도 충분히 읽혀." },
+  { id: "pname", q: "그 사람 이름은?", sub: "여기 적는 이름은 너만 봐.", type: "pname",
+    say: "여기 적는 건 나만 봐. 어디에도 안 남아." },
+  { id: "pbirth", q: "그 사람은 언제 태어났어?", sub: "정확하지 않으면 아는 만큼만.", type: "pdate",
+    say: "정확하지 않아도 돼. 아는 만큼이면 충분해." },
+  { id: "ptime", q: "그 사람 태어난 시간", sub: "모르면 모른다고 해. 그게 더 정확해.", type: "ptime",
+    say: "모르면 모른다고 해. 억지로 넣으면 오히려 틀려." },
   { id: "dur", q: "얼마나 만났어?", sub: "짧았을수록 미련이 오래가.", type: "choice",
+    say: "짧게 만났으면 미련이 오래가. 그건 네 잘못이 아니야.",
     opts: [["0-3m", "0~3개월"], ["3m-1y", "3개월~1년"], ["1-3y", "1년~3년"], ["3-5y", "3~5년"], ["5-10y", "5년~10년"], ["10y+", "10년 이상"]] },
   { id: "reason", q: "헤어진 이유는?", sub: "숨기지 마. 여기서 갈려.", type: "choice",
+    say: "여기서 솔직하지 않으면, 내 풀이도 솔직하지 못해.",
     opts: [["성격차이", "성격차이"], ["이성문제", "이성문제"], ["잠수", "잠수·통보"], ["권태기", "권태기"], ["상황", "상황적인 문제"]] },
   { id: "who", q: "누가 먼저 정리했어?", sub: "먼저 손 놓은 쪽이야.", type: "choice",
+    say: "먼저 손 놓은 쪽보다, 아직 손 놓지 못한 쪽이 더 오래 아파.",
     opts: [["나", "나"], ["상대", "상대"]], two: true },
-  { id: "note", q: "마지막으로, 더 묻고 싶은 게 있어?", sub: "하고 싶은 말이 있으면 적어둬. 리포트 맨 위에 한 번 더 짚어줄게.", type: "note" }
+  { id: "note", q: "마지막으로, 더 묻고 싶은 게 있어?", sub: "하고 싶은 말이 있으면 적어둬. 리포트 맨 위에서 한 번 더 짚어줄게.", type: "note",
+    say: "적어두면 그 말부터 짚어줄게. 안 적어도 돼." }
 ];
 
 /* ------------------------------------------------------ 화면 전환 */
@@ -1926,6 +1950,12 @@ function renderStep() {
     next.disabled = true;
   }
 
+  if (st.say) {
+    var qs = el("div", "qsay");
+    qs.innerHTML = '<span class="qav"></span><p>' + st.say + "</p>";
+    body.appendChild(qs);
+  }
+
   if (st.type === "note") {
     const wrap = el("div");
     wrap.innerHTML = '<div class="field"><textarea id="inNote" maxlength="200" placeholder="예) 그 사람이 지금 다른 사람을 만나고 있는지 궁금해"></textarea></div>' +
@@ -2055,6 +2085,13 @@ function renderResult(R, L) {
     '<div class="arch"><div class="ph"></div></div>' +
     '<div class="res-copy"><p class="res-greet">' + esc(R.head.greet1) + "<br>" + esc(R.head.greet2) + "</p>" +
     "<h1>" + esc(A.name) + "와 " + esc(B.name) + ",<br><em>" + esc(R.head.hook2) + "</em></h1></div>"));
+
+  /* 네가 남긴 말 */
+  if (R.saved) {
+    const sn = el("div", "sect");
+    sn.appendChild(el("div", "savednote", "<em>네가 남긴 말</em>“" + esc(R.saved) + "”"));
+    root.appendChild(sn);
+  }
 
   /* 명식 */
   const s1 = el("div", "sect");
