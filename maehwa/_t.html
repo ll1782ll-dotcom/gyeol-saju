@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>harness</title>
+<style>html,body{margin:0;background:#222;font-family:sans-serif;color:#eee}
+.wrap{display:flex;gap:16px;padding:12px}
+iframe{border:1px solid #555;background:#000;display:block}
+#out{padding:8px 12px;font-size:12px;white-space:pre-wrap;color:#9f9}</style></head>
+<body>
+<div class="wrap">
+  <iframe id="f" src="./index.html" width="390" height="844"></iframe>
+</div>
+<div id="out"></div>
+<script>
+window.probe = function(){
+  const f = document.getElementById('f');
+  const d = f.contentDocument, w = f.contentWindow;
+  const de = d.documentElement;
+  return JSON.stringify({
+    err: (w.__ERR||[]).slice(0,10),
+    sw: de.scrollWidth, cw: de.clientWidth, sh: de.scrollHeight,
+    over: de.scrollWidth - de.clientWidth,
+    screen: (d.querySelector('.screen.on')||{}).id
+  });
+};
+window.probeWide = function(){
+  const f = document.getElementById('f');
+  const d = f.contentDocument, w = f.contentWindow;
+  const de = d.documentElement;
+  const bad = [];
+  d.querySelectorAll('body *').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if (r.right > de.clientWidth + 1.5 || r.left < -1.5) bad.push(el.tagName+'.'+(el.className||'').toString().slice(0,40)+' ['+Math.round(r.left)+','+Math.round(r.right)+']');
+  });
+  return JSON.stringify({sw: de.scrollWidth, cw: de.clientWidth, bad: bad.slice(0,15)});
+};
+document.getElementById('f').addEventListener('load',()=>{document.getElementById('out').textContent='loaded';});
+</script>
+</body></html>
