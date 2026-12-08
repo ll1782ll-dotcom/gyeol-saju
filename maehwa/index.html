@@ -79,15 +79,15 @@ b,strong{font-weight:700;}
   -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 78px,#000 150px);
   mask-image:linear-gradient(180deg,transparent 0,transparent 78px,#000 150px);}
 #app[data-screen="screen-result"] .petals{opacity:0;}
-.petal{position:absolute;top:-6%;width:8px;height:8px;opacity:0;
+.petal{position:absolute;top:-6%;width:6px;height:6px;opacity:0;
   background:radial-gradient(circle at 32% 30%, rgba(255,226,235,.95), rgba(232,138,164,.85) 58%, rgba(184,74,108,.55));
   border-radius:60% 10% 60% 10%;
   filter:blur(.3px);
   animation:fall linear infinite;}
 @keyframes fall{
   0%{opacity:0; transform:translate3d(0,-10vh,0) rotate(0deg) scale(.9)}
-  8%{opacity:.26}
-  60%{opacity:.18}
+  8%{opacity:.16}
+  60%{opacity:.11}
   100%{opacity:0; transform:translate3d(var(--dx,24px),108vh,0) rotate(420deg) scale(1.05)}
 }
 @media (prefers-reduced-motion: reduce){ .petal{display:none} }
@@ -1853,7 +1853,7 @@ function show(id) {
   for (let i = 0; i < n; i++) {
     const p = document.createElement("i");
     p.className = "petal";
-    const sz = 7 + Math.random() * 8;
+    const sz = 6 + Math.random() * 5;
     p.style.left = (Math.random() * 100).toFixed(1) + "%";
     p.style.width = sz.toFixed(1) + "px";
     p.style.height = sz.toFixed(1) + "px";
