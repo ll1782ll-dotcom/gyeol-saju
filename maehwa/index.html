@@ -1474,7 +1474,7 @@ function mwCh_Good(L) {
   if (L.stemType === "합") out.push("천간이 합이라 눈이 맞는 속도가 빨라. 처음 좋아질 때 그 속도는 원래 이렇게 빠른 게 아니야.");
   if (L.stemType === "생" || L.stemType === "역생") out.push("일간이 서로를 살려. " + (L.stemType === "생" ? "네가 그 사람을 편하게 해줬고, 그 사람은 그게 고마웠어." : "그 사람이 네게 없던 걸 채워줬어. 네가 그 사람에게 기댄 이유야."));
   if (L.fill.me) out.push("오행이 비어 있는 자리를 그 사람이 메워. " + L.fill.names.join("·") + " 기운이 그 사람에게서 올 때 네가 스스로 달라지는 걸 느꼈을 거야.");
-  if (L.gods.starHit) out.push("그 사람 일간이 네게 " + L.gods.ofB + "야. 배우자 자리에 오는 별이니, 관계로 보는 그 사람이 맞아.");
+  if (L.gods.starHit) out.push("그 사람 일간이 네게 " + josa(L.gods.ofB, ["이야", "야"]) + ". 배우자 자리에 오는 별이니, 관계로 보는 그 사람이 맞아.");
   return out;
 }
 
@@ -1613,7 +1613,7 @@ function mwCh_AgainHow(L) {
   return [
     "다시 만난다면 <b>" + a + "점</b>. " + line,
     "그 이유는 " + (L.fill.me ? "네 원국에 없는 " + josa(L.fill.names.join("·"), ["을", "를"]) + " 그 사람이 채워주기 때문이야. 채워주는 관계는 강한데, 그 사람이 지치면 한꺼번에 끊겨." : "서로 채워주는 자리가 없어서야. 좋을 때는 함께 있고, 힘들 때 각자 혼자가 돼."),
-    "특히 " + (L.branch.r.indexOf("충") >= 0
+    (L.branch.r.length ? "특히 " : "") + (L.branch.r.indexOf("충") >= 0
       ? "일지 충이 커서 싸울 때 회복이 오래 걸려. 다시 만나면 이별할 때의 그 말은 절대 다시 꺼내지 마. 그 말은 관계의 정리말이 아니라 그 사람에게는 선언이야."
       : (L.branch.r.indexOf("형") >= 0 || L.branch.r.indexOf("해") >= 0)
         ? "일지에 형해가 걸려 있어서 같은 실수를 다른 얼굴로 반복해. 그 실수는 아래에 따로 적어줄게."
