@@ -69,6 +69,8 @@ b,strong{font-weight:700;}
 
 .screen{display:none;}
 .screen.on{display:block; animation:scrIn .42s cubic-bezier(.2,.8,.2,1) both;}
+#screen-form.on{display:flex;}
+#screen-calc.on{display:flex;}
 @keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ------------------------------------------------------------ petals */
@@ -148,7 +150,7 @@ b,strong{font-weight:700;}
 .intro-foot{margin-top:14px;font-size:11.5px;color:var(--txt3);text-align:center;letter-spacing:.02em;}
 
 /* --------------------------------------------------------------- form */
-#screen-form{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);}
+#screen-form{position:relative;z-index:2;flex-direction:column;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);}
 .topbar{display:flex;align-items:center;gap:12px;padding:16px 18px 0;}
 .iconbtn{
   width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -212,7 +214,7 @@ b,strong{font-weight:700;}
 .opts.two{display:grid;grid-template-columns:1fr 1fr;}
 
 /* --------------------------------------------------------------- calc */
-#screen-calc{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;
+#screen-calc{position:relative;z-index:2;min-height:100dvh;flex-direction:column;
   align-items:center;justify-content:center;padding:40px 24px;text-align:center;}
 .calc-h{font-family:var(--serif);font-size:23px;line-height:1.55;letter-spacing:-.03em;color:#FBF3F5;}
 .calc-h span{color:var(--plum2);}
@@ -426,6 +428,7 @@ b,strong{font-weight:700;}
   background:linear-gradient(180deg,rgba(8,6,11,0),rgba(8,6,11,.92) 42%);
   display:flex;gap:9px;align-items:center;
 }
+.dock[hidden]{display:none;}
 .dock .mini{
   height:46px;border-radius:11px;border:1px solid var(--line2);background:rgba(20,14,24,.86);
   color:var(--txt2);font-size:13px;flex:1 1 auto;backdrop-filter:blur(8px);min-width:0;
