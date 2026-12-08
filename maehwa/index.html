@@ -210,6 +210,14 @@ b,strong{font-weight:700;}
 }
 .chipbtn.on{border-color:var(--plum);color:#FFE3EA;background:rgba(227,92,127,.14);}
 
+textarea{
+  width:100%; min-height:118px; resize:none; background:rgba(255,255,255,.03);
+  border:1px solid var(--line); border-radius:12px; padding:14px;
+  color:var(--txt); font-family:var(--sans); font-size:14.5px; line-height:1.7; outline:none;
+}
+textarea::placeholder{color:rgba(243,234,238,.28);}
+textarea:focus{border-color:var(--plum-line);}
+
 /* 성별 토글 */
 .seg{display:flex;gap:8px;margin-top:18px;}
 .seg button{
@@ -1544,7 +1552,7 @@ function mwScoreBreakdown(L) {
   const parts = [];
   parts.push("일간이 " + ({ "합": "합", "생": "상생", "역생": "상생", "동": "같은 오행", "극": "상극", "역극": "상극" }[L.stemType]) + "이라 " + (L.stemScore >= 0 ? "+" + L.stemScore : L.stemScore));
   parts.push("일지가 " + (L.branch.r.length ? L.branch.r.join("·") : "무관") + "이라 " + (L.branch.s * 2.4 >= 0 ? "+" + mwInt(L.branch.s * 2.4) : mwInt(L.branch.s * 2.4)));
-  parts.push("오행을 " + L.fill.me + "개 채워줘서 +" + mwInt(L.fill.score));
+  parts.push("오행이 " + L.fill.me + "개 / " + L.fill.you + "개로 맞물려 +" + mwInt(L.fill.score));
   parts.push("배우자성이 " + (L.gods.starHit ? "서 있고" : "서 있지 않고") + " " + (L.gods.starHit ? "+" : "") + (L.gods.starHit ? 6 : 0));
   parts.push("강약 조합이 " + L.A.strength + "·" + L.B.strength + "이라 +" + L.strength.adj);
   return parts.join(", ") + ".";
@@ -1576,7 +1584,7 @@ function mwCh_Move(L) {
 function mwCh_Contact(L) {
   const c = L.contact;
   return [
-    "연락은 <b>" + c.d + "일 뒤 " + c.date.m + "월 " + c.date.d + "일(" + c.wd + ")</b>. 그날 일진이 " + STEMS[c.dayStem] + BRANCHES[c.dayBranch] + "이라 " + L.B.name + "의 일지 " + BRANCHES[L.B.dayBranch] + "에 " + (c.rel.length ? c.rel.join("·") + "으로 닿아." : "무리 없이 닿아.") + " 방해가 없는 날이야.",
+    "연락은 <b>" + c.d + "일 뒤 " + c.date.m + "월 " + c.date.d + "일(" + c.wd + ")</b>. 그날 일진이 " + josa(STEMS[c.dayStem] + BRANCHES[c.dayBranch], ["이라", "라"]) + " " + L.B.name + "의 일지 " + BRANCHES[L.B.dayBranch] + "에 " + (c.rel.length ? c.rel.join("·") + "으로 닿아." : "무리 없이 닿아.") + " 방해가 없는 날이야.",
     "시간대는 " + c.hour + ". 이 시간에 보내면 그 사람 하루 중 방어가 제일 얕아져.",
     "그리고 한 가지만 약속해. 보내고 <b>세 시간은 확인하지 마</b>. 답이 바로 안 오는 게 정상이야. 그 사람 기준으로는 이게 오랜만의 연락이니까, 한 번에 다 답하려고 하면 오히려 미뤄."
   ];
@@ -1732,7 +1740,7 @@ function maehwaReport(L) {
 /* 이 리포트가 계산한 근거 */
 function mwBasis(L) {
   const A = L.A, B = L.B;
-  const fmt = (c) => c.pillars.map(p => (p.stem == null ? "?" : STEMS[p.stem]) + (p.branch == null ? "?" : BRANCHES[p.branch])).join(" ");
+  const fmt = (c) => c.pillars.map(p => (p.stem == null ? "시 모름" : STEMS[p.stem] + BRANCHES[p.branch])).join(" ");
   return [
     { k: A.name + " 원국", v: fmt(A) + " · " + A.strength },
     { k: B.name + " 원국", v: fmt(B) + " · " + B.strength },
@@ -2002,8 +2010,7 @@ function renderStep() {
 
   if (st.type === "note") {
     const wrap = el("div");
-    wrap.innerHTML = '<div class="field"><textarea id="inNote" maxlength="200" placeholder="예) 그 사람이 지금 다른 사람을 만나고 있는지 궁금해"></textarea></div>' +
-      '';
+    wrap.innerHTML = '<textarea id="inNote" maxlength="200" placeholder="예) 그 사람이 지금 다른 사람을 만나고 있는지 궁금해"></textarea>';
     body.appendChild(wrap);
     const ta = $("#inNote", wrap);
     ta.value = S.note || "";
@@ -2134,7 +2141,7 @@ function renderResult(R, L) {
   root.appendChild(el("div", "res-hero",
     '<div class="arch"><div class="ph"></div></div>' +
     '<div class="res-copy"><p class="res-greet">' + esc(R.head.greet1) + "<br>" + esc(R.head.greet2) + "</p>" +
-    "<h1>" + esc(A.name) + "와 " + esc(B.name) + ",<br><em>" + esc(R.head.hook2) + "</em></h1></div>"));
+    "<h1>" + esc(R.head.hook1).replace(",", "") + ",<br><em>" + esc(R.head.hook2) + "</em></h1></div>"));
 
   /* 네가 남긴 말 */
   if (R.saved) {
