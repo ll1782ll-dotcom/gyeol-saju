@@ -5,7 +5,7 @@ iframe{border:1px solid #555;background:#000;display:block}
 #out{padding:8px 12px;font-size:12px;white-space:pre-wrap;color:#9f9}</style></head>
 <body>
 <div class="wrap">
-  <iframe id="f" src="./index.html" width="390" height="844"></iframe>
+  <iframe id="f" src="about:blank" width="390" height="844"></iframe>
 </div>
 <div id="out"></div>
 <script>
@@ -31,6 +31,8 @@ window.probeWide = function(){
   });
   return JSON.stringify({sw: de.scrollWidth, cw: de.clientWidth, bad: bad.slice(0,15)});
 };
-document.getElementById('f').addEventListener('load',()=>{document.getElementById('out').textContent='loaded';});
+const fr=document.getElementById('f');
+fr.addEventListener('load',()=>{document.getElementById('out').textContent='loaded '+(fr.contentWindow.__ERR||[]).join('|');});
+fr.src='./index.html?v='+Date.now();
 </script>
 </body></html>
