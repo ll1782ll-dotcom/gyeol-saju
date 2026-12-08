@@ -75,7 +75,8 @@ b,strong{font-weight:700;}
 
 /* ------------------------------------------------------------ petals */
 .petals{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  max-width:430px;left:50%;transform:translateX(-50%);}
+  max-width:430px;left:50%;transform:translateX(-50%);transition:opacity .5s ease;}
+#app[data-screen="screen-result"] .petals{opacity:0;}
 .petal{position:absolute;top:-6%;width:8px;height:8px;opacity:0;
   background:radial-gradient(circle at 32% 30%, rgba(255,226,235,.95), rgba(232,138,164,.85) 58%, rgba(184,74,108,.55));
   border-radius:60% 10% 60% 10%;
@@ -1217,7 +1218,7 @@ function mwFindContactDay(A, B, ans) {
     const be = mwStemEl(B.dayStem);
     for (const b of HOUR_OK) { if (mwSang(mwBranchEl(b), be)) { hourBranch = b; hourWhy = "그 사람 기운을 살려주는 시간"; break; } }
   }
-  if (hourBranch < 0) hourBranch = 6;
+  if (hourBranch < 0) { hourBranch = 6; hourWhy = "그 사람 방어가 제일 얕아지는 시간"; }
   const HB = ["자시(밤 11시~새벽 1시)", "축시(새벽 1~3시)", "인시(새벽 3~5시)", "묘시(새벽 5~7시)",
               "진시(오전 7~9시)", "사시(오전 9~11시)", "오시(오전 11시~오후 1시)", "미시(오후 1~3시)",
               "신시(오후 3~5시)", "유시(오후 5~7시)", "술시(오후 7~9시)", "해시(오후 9~11시)"];
@@ -1287,25 +1288,41 @@ function mwNewLove(A, B) {
   else if (A.gender === "M") { wantEl = (myEl + 2) % 5; labelStar = "재성"; }
   else { wantEl = (myEl + 2) % 5; labelStar = "배우자성"; }
 
-  const cand = [];
-  for (let y = 2026; y <= 2036; y++) {
+  const stemYears = [], branchYears = [];
+  for (let y = 2026; y <= 2038; y++) {
     const idx = ((y - 4) % 60 + 60) % 60;
-    const st = idx % 10;
-    if (mwStemEl(st) === wantEl) cand.push(y);
+    if (mwStemEl(idx % 10) === wantEl) stemYears.push(y);
+    if (mwBranchEl(idx % 12) === wantEl) branchYears.push(y);
   }
-  const year = cand[0] || 2028;
-  const month = ((A.dayBranch * 2 + 3) % 12) + 1;
+  const near = stemYears.filter(y => y <= 2031)[0];
+  const year = near || stemYears[0] || branchYears[0] || 2029;
+  const via = (year === near || stemYears.indexOf(year) >= 0) ? "천간" : "지지";
+  let month = ((A.dayBranch * 2 + 3) % 12) + 1;
+  for (let m = 1; m <= 12; m++) {
+    const mg = mwMonthGanji(year, m);
+    if (mwBranchEl(mg.branch) === wantEl) { month = m; break; }
+  }
+  const nowY = new Date().getFullYear(), nowM = new Date().getMonth() + 1;
+  let finalYear = year, finalMonth = month;
+  if (finalYear < nowY || (finalYear === nowY && finalMonth <= nowM)) {
+    finalYear = nowY + 1;
+    finalMonth = ((A.dayBranch * 2 + 3) % 12) + 1;
+    for (let m = 1; m <= 12; m++) {
+      const mg = mwMonthGanji(finalYear, m);
+      if (mwBranchEl(mg.branch) === wantEl) { finalMonth = m; break; }
+    }
+  }
 
   const el = wantEl;
   const p = MW_ELPROP[el];
   const lookIdx = (A.dayBranch + el) % 12;
   return {
-    year, month, star: labelStar, el: MW_EL[el],
+    year: finalYear, month: finalMonth, star: labelStar, el: MW_EL[el], via,
     job: p.jobf,
     look: p.look + ", " + (el % 2 === 0 ? "목소리가 낮은 편" : "말이 빠르고 표정이 많은 편"),
     person: p.like + " 쪽에 마음이 있는 사람",
     place: mwPick([p.place, "네가 자주 가는 그 길", "일이 인연이 되는 자리", "친구가 소개하는 자리"], A.dayBranch + el),
-    when: year + "년 " + month + "월 전후"
+    when: finalYear + "년 " + finalMonth + "월"
   };
 }
 
@@ -1378,7 +1395,7 @@ function mwCh_TheirTrait(B) {
     "인성": "생각이 많고 결정을 오래 미뤄"
   }[top] || "";
   return [
-    B.name + "의 일간은 " + p.s.kr + "(" + STEMS[B.dayStem] + "). " + p.s.core + "야. " + p.s.trait,
+    B.name + "의 일간은 " + p.s.kr + "(" + STEMS[B.dayStem] + "). " + josa(p.s.core, ["이야", "야"]) + ". " + p.s.trait,
     "이 사람은 " + grpWord + ". " + (B.strength === "신강" ? "기운이 센 편이라 자기가 눌리는 걸 못 견뎌." : B.strength === "신약" ? "기운이 여린 편이라 압박을 받으면 먼저 숨는 쪽이야." : "기운이 고른 편이라 밀고 당기면 결국 자기 자리로 돌아와."),
     "일지는 " + BRANCHES[B.dayBranch] + "(" + p.b.core + "). " + p.b.heart + ". " + p.b.tip + "."
   ];
@@ -1465,8 +1482,8 @@ function mwCh_After(L) {
   const B = L.B, A = L.A;
   const pb = mwPersona(B);
   return [
-    "헤어지고 나서 " + B.name + "은 " + (B.strength === "신강" ? "자기 하루를 먼저 회복했어. 바쁘게 살아요 라고 말했겠지만, 실제로는 '내가 주인이 되는 일'로 마음을 덮었어." : "지운 게 아니라 미뤄 둔 거야. 정리가 안 된 채로 시간이 쌓이면 사람은 그걸 익숙함으로 착각해.") + " " + pb.b.tip + ".",
-    B.name + " 원국에 " + (B.godCount["정인"] + B.godCount["편인"]) + "개 인성, " + (B.godCount["식신"] + B.godCount["상관"]) + "개 식상이 있어. " + ((B.godCount["정인"] + B.godCount["편인"]) >= 2 ? "인성이 많은 사람은 혼자 있는 시간이 길어도 고립을 잘 못 느껴. 그래서 네가 생각하는 만큼 자주 널 떠올리진 않아." : "식상이 있으면 감정이 밖으로 나와. 아이러니하게도 연애 상대에게는 그게 안 나오고 친구에게 쏟아져."),
+    "헤어지고 나서 " + B.name + "은 " + (B.strength === "신강" ? "자기 하루를 먼저 회복했어. ‘바쁘게 살아’라고 말했겠지만, 실제로는 '내가 주인이 되는 일'로 마음을 덮었어." : "지운 게 아니라 미뤄 둔 거야. 정리가 안 된 채로 시간이 쌓이면 사람은 그걸 익숙함으로 착각해.") + " " + pb.b.tip + ".",
+    B.name + " 원국에는 인성 " + (B.godCount["정인"] + B.godCount["편인"]) + "개, 식상 " + (B.godCount["식신"] + B.godCount["상관"]) + "개가 있어. " + ((B.godCount["정인"] + B.godCount["편인"]) >= 2 ? "인성이 많은 사람은 혼자 있는 시간이 길어도 고립을 잘 못 느껴. 그래서 네가 생각하는 만큼 자주 널 떠올리진 않아." : "식상이 있으면 감정이 밖으로 나와. 아이러니하게도 연애 상대에게는 그게 안 나오고 친구에게 쏟아져."),
     "그리고 숫자 하나만 짚을게. " + B.name + " 원국 안에 네 일간 " + STEMS[A.dayStem] + "과 네 일지 " + BRANCHES[A.dayBranch] + "이 " + (L.echo > 0 ? L.echo + "번 겹쳐 있어. 원래 남의 사주에 내 기운이 들어가 있는 건 흔한 일이 아니야. " + (L.echo >= 2 ? "그래서 그 사람이 널 '잊었다'고 말해도 완전히 지운 건 아니야." : "한 번은 남아 있다는 뜻이야. 그 한 번이 크냐 작냐는 그 사람이 정해.") : "한 번도 안 겹쳐 있어. 이건 차갑다는 뜻이 아니라, 그 사람이 널 자기 인생의 재료로 안 썼다는 뜻이야. 잊는 속도가 빠를 수밖에 없어.")
   ];
 }
@@ -1486,9 +1503,9 @@ function mwCh_MindNow(L) {
 function mwCh_Score(L) {
   const s = L.score;
   let head;
-  if (s >= 78) head = "이 정도면 지금 드문 자리야. 문이 열려 있을 확률이 아니라, 열려 있는 문이 네 쪽으로 조금 기울어 있다는 뜻이야.";
-  else if (s >= 62) head = "나쁘지 않아. 지금 <b>할 수도 있고 안 할 수도</b> 있는 어중간한 자리가 아니라, 조건을 맞추면 돌아올 수 있는 자리야.";
-  else if (s >= 46) head = "지금은 반반이야. 되느냐가 아니라 <b>어떻게 하느냐</b>에 달린 점수야. 그래서 아래 방법이 더 중요해.";
+  if (s >= 76) head = "이 정도면 지금 드문 자리야. 문이 열려 있을 확률이 아니라, 열려 있는 문이 네 쪽으로 조금 기울어 있다는 뜻이야.";
+  else if (L.verdict.key === "open") head = "문이 닫힌 게 아니야. 조건을 맞추면 돌아올 수 있는 자리야. 순서만 지키면 돼.";
+  else if (L.verdict.key === "half") head = "지금은 반반이야. 되느냐가 아니라 <b>어떻게 하느냐</b>에 달린 점수야. 그래서 아래 방법이 더 중요해.";
   else if (s >= 32) head = "낮아. 이건 네가 부족해서 나온 점수가 아니고, 두 원국이 지금 서로를 밀어내는 자리에 있어서 나온 점수야.";
   else head = "아주 낮아. 하지만 낮은 점수의 이유를 알면, 이 사람을 붙잡는 데 시간을 쓸지 아닐지를 네가 정할 수 있어.";
   return [
@@ -1524,7 +1541,7 @@ function mwCh_Move(L) {
   const B = L.B;
   const ps = MW_STEM[B.dayStem];
   return [
-    "폭력적인 방식이 아니라 <b>정확한 방식</b>으로 가야 해. " + B.name + "은 " + ps.core + "야. " + ps.move,
+    "폭력적인 방식이 아니라 <b>정확한 방식</b>으로 가야 해. " + B.name + "은 " + josa(ps.core, ["이야", "야"]) + ". " + ps.move,
     "그 사람 성향을 하나만 더 짚을게. " + (B.strength === "신강" ? "기운이 센 사람은 설득되지 않고 <b>정복</b>당해. 약한 모습을 보여도 그 사람은 부탁으로 안 들어. 그 사람이 먼저 손 내밀게 만들어야 해." : "기운이 여린 사람은 부탁에 약해. 무게를 실어서 말할수록 도망가. 가볍게, 짧게, 반복해서가 통하는 방식이야."),
     "그래서 순서는 이거야. ① 관계를 다시 정의하는 말을 먼저 하지 마. ② 용건 하나로 짧게 닿아. ③ 답이 없으면 한 번 더 두고, 그 뒤로는 안 돼. 이 세 가지가 전부야."
   ];
@@ -1546,7 +1563,7 @@ function mwCh_Message(L) {
   return [
     "문자는 짧아야 해. 지금 그 사람에게 가면 안 되는 문장이 딱 두 종류야. <b>용서를 구하는 긴 글</b>, 그리고 <b>다시 만나자는 말</b>. 둘 다 보내지 마.",
     "이렇게 보내봐. → <b>" + ps.text + "</b>",
-    "이유는 가볍게 닿고 무겁게 끝내기 위해서야. 이 문장은 부담을 안 주고, 답장의 문을 아주 얇게 열어 둬. 상대가 읽고 지나가도 이상하지 않고, 답하면 이상하지 않아. 그게 가장 안전한 시작이야. " + ps.nope + " 이건 절대 하지 마."
+    "이유는 가볍게 닿고 무겁게 끝내기 위해서야. 이 문장은 부담을 안 주고, 답장의 문을 아주 얇게 열어 둬. 상대가 읽고 지나가도 이상하지 않고, 답하면 이상하지 않아. 그게 가장 안전한 시작이야. " + "특히 " + ps.nope.replace(/\.$/, "") + " — 이건 지금 하지 마."
   ];
 }
 
@@ -1591,7 +1608,7 @@ function mwCh_NoList(L) {
 function mwCh_NewLove(L) {
   const n = L.newLove;
   return [
-    "이 사람은 <b>" + n.when + "</b>쯤에 보여. 정확히는 그 해 " + n.el + " 기운이 네 " + n.star + " 자리에 들어오는 시기야.",
+    "이 사람은 <b>" + n.when + "</b> 무렵에 보여. 정확히는 그 해 " + n.via + "에 " + n.el + " 기운이 올라와서, 네 " + n.star + " 자리를 건드리는 시기야.",
     "직업은 " + n.job + " 쪽이야. 외모는 " + n.look + ". 그리고 이 사람은 " + n.person + ". 네가 그 사람에게서 '편하다'를 먼저 느낄 거야. 설렘보다 편함이 먼저 오면 이 사람이 맞아.",
     "만나는 장소는 " + n.place + ". 거기서 만나게 되는 사람을 한 번만 더 봐. 네가 그날 그 자리에 있었던 이유가 있을 거야."
   ];
@@ -1615,7 +1632,7 @@ function maehwaReport(L) {
     head: {
       greet1: "반가워, " + A.name + "!",
       greet2: "잘 찾아왔어.",
-      hook1: A.name + "와 " + B.name + ",",
+      hook1: josa(A.name, ["과", "와"]) + " " + B.name + ",",
       hook2: "이래서 헤어졌구나?",
       illju: A.name + "은 " + STEMS[A.dayStem] + BRANCHES[A.dayBranch] + "일, " + B.name + "은 " + STEMS[B.dayStem] + BRANCHES[B.dayBranch] + "일이라…",
       verdictLine: L.verdict.head + "."
@@ -1658,7 +1675,7 @@ function maehwaReport(L) {
           { h: "연락하기 좋은 타이밍", p: mwCh_Contact(L) },
           { h: "이렇게 연락하세요", p: mwCh_Message(L) }
         ] },
-      { no: 6, title: B.name + "와 다시 만난다면", who: "재회 이후엔 이렇게 흘러갈 거야.",
+      { no: 6, title: josa(B.name, ["과", "와"]) + " 다시 만난다면", who: "재회 이후엔 이렇게 흘러갈 거야.",
         items: [
           { h: "얼마나 오래 갈 수 있을까", p: mwCh_AgainHow(L), big: L.again + "점" },
           { h: "연애 흐름", p: mwCh_Flow(L) },
@@ -1667,7 +1684,7 @@ function maehwaReport(L) {
       { no: 7, title: "새로운 사람과 만난다면", who: A.name + ", 이 사람은 어때?",
         items: [
           { h: "어떤 사람이 찾아올까", p: mwCh_NewLove(L) },
-          { h: "만나게 되는 시기", p: [L.newLove.when + "이 가장 유력해. 그 전에 마음이 정리되지 않으면 그 사람이 와도 못 알아봐. 그래서 지금 정리하는 게 다음을 부르는 거야."] },
+          { h: "만나게 되는 시기", p: [josa(L.newLove.when, ["이", "가"]) + " 가장 유력해. 그 전에 마음이 정리되지 않으면 그 사람이 와도 못 알아봐. 그래서 지금 정리하는 게 다음을 부르는 거야."] },
           { h: "만나게 되는 방법", p: ["네가 익숙한 자리에서 만나. " + L.newLove.place + ". 이 사람은 네가 새로운 걸 하려고 나선 자리보다, 네가 편하게 있는 자리에서 나타나."] }
         ] },
       { no: 8, title: "추신", who: A.name + "만을 위한 조언도 준비했어.",
@@ -1710,7 +1727,7 @@ function mwSummaryRows(L) {
   return [
     { k: "지금 마음", v: mind },
     { k: "연락해도 되는 때", v: c.d + "일 뒤, " + c.date.m + "월 " + c.date.d + "일(" + c.wd + ") " + c.hour.split("(")[0] },
-    { k: "조심할 것", v: ps.nope + " 이건 지금 하면 정리당해." },
+    { k: "조심할 것", v: ps.nope },
     { k: "다시 열리는 달", v: L.timing.label + " — 이 달에 관계의 정의가 다시 정해져." }
   ];
 }
@@ -1782,6 +1799,8 @@ const STEPS = [
 /* ------------------------------------------------------ 화면 전환 */
 function show(id) {
   $$(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  const app = $("#app");
+  if (app) app.dataset.screen = id;
   const dock = $("#dock");
   dock.hidden = id !== "screen-result";
   window.scrollTo(0, 0);
@@ -1959,7 +1978,7 @@ function renderStep() {
   if (st.type === "note") {
     const wrap = el("div");
     wrap.innerHTML = '<div class="field"><textarea id="inNote" maxlength="200" placeholder="예) 그 사람이 지금 다른 사람을 만나고 있는지 궁금해"></textarea></div>' +
-      '<p class="qsub" style="margin-top:10px">안 적어도 돼.</p>';
+      '';
     body.appendChild(wrap);
     const ta = $("#inNote", wrap);
     ta.value = S.note || "";
@@ -2156,7 +2175,7 @@ function renderResult(R, L) {
 
   /* 목차 */
   const s6 = el("div", "sect");
-  s6.appendChild(el("div", "sect-h", '<span class="bar"></span><h2>' + esc(A.name) + "님의 재회 풀이</h2><span class=\"tag\">8장 · 전부 무료</span>"));
+  s6.appendChild(el("div", "sect-h", '<span class="bar"></span><h2>목차</h2><span class="tag">8장 · 전부 무료</span>'));
   let toc = '<div class="toc"><p class="toc-h">' + esc(A.name) + "님의 재회 풀이</p>" +
     '<p class="toc-s">목차를 누르면 바로 그 장으로 가.</p><div class="toc-list">';
   R.chapters.forEach(ch => {
