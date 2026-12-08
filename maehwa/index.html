@@ -84,8 +84,8 @@ b,strong{font-weight:700;}
   animation:fall linear infinite;}
 @keyframes fall{
   0%{opacity:0; transform:translate3d(0,-10vh,0) rotate(0deg) scale(.9)}
-  8%{opacity:.34}
-  60%{opacity:.24}
+  8%{opacity:.26}
+  60%{opacity:.18}
   100%{opacity:0; transform:translate3d(var(--dx,24px),108vh,0) rotate(420deg) scale(1.05)}
 }
 @media (prefers-reduced-motion: reduce){ .petal{display:none} }
@@ -152,6 +152,13 @@ b,strong{font-weight:700;}
 .intro-foot{margin-top:14px;font-size:11.5px;color:var(--txt3);text-align:center;letter-spacing:.02em;}
 
 /* --------------------------------------------------------------- form */
+.qdec{
+  position:absolute; left:50%; bottom:120px; transform:translateX(-50%);
+  width:274px; height:274px; color:rgba(227,92,127,.30); opacity:.5;
+  pointer-events:none; z-index:0;
+}
+.qdec svg{width:100%; height:100%; display:block;}
+#screen-form .topbar, #screen-form .qwrap, #screen-form .qfoot{position:relative; z-index:1;}
 #screen-form{position:relative;z-index:2;flex-direction:column;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);}
 .topbar{display:flex;align-items:center;gap:12px;padding:16px 18px 0;}
 .iconbtn{
@@ -509,6 +516,22 @@ b,strong{font-weight:700;}
 
   <!-- ───────────────────────────── 입력 ───────────────────────────── -->
   <section id="screen-form" class="screen">
+    <div class="qdec" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width=".7"/>
+        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width=".35" stroke-dasharray="1 7"/>
+        <g stroke="currentColor" stroke-width=".9">
+          <circle cx="100" cy="62" r="27"/><circle cx="136" cy="89" r="27"/>
+          <circle cx="122" cy="131" r="27"/><circle cx="78" cy="131" r="27"/>
+          <circle cx="64" cy="89" r="27"/>
+        </g>
+        <circle cx="100" cy="100" r="7" stroke="currentColor" stroke-width="1"/>
+        <g stroke="currentColor" stroke-width=".7">
+          <path d="M100 100 L100 26"/><path d="M100 100 L164 47"/><path d="M100 100 L164 141"/>
+          <path d="M100 100 L36 141"/><path d="M100 100 L36 47"/>
+        </g>
+      </svg>
+    </div>
     <div class="topbar">
       <button type="button" class="iconbtn" id="qback" aria-label="뒤로">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1816,7 +1839,7 @@ function show(id) {
 (function petals() {
   const box = $("#petals");
   if (!box) return;
-  const n = 14;
+  const n = 9;
   for (let i = 0; i < n; i++) {
     const p = document.createElement("i");
     p.className = "petal";
