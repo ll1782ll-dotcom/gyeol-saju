@@ -1054,10 +1054,13 @@ function mwHasJong(ch) {
   return ((c - 0xAC00) % 28) !== 0;
 }
 /* 받침에 맞춰 조사를 붙인다. pair = ['이','가'] 처럼 받침 있을 때/없을 때 */
+const MW_HAN_READ = { "甲":"갑","乙":"을","丙":"병","丁":"정","戊":"무","己":"기","庚":"경","辛":"신","壬":"임","계":"계",
+  "癸":"계","子":"자","丑":"축","寅":"인","卯":"묘","辰":"진","巳":"사","午":"오","未":"미","申":"신","酉":"유","戌":"술","亥":"해" };
 function josa(word, pair) {
   const w = String(word);
   const last = w.slice(-1);
-  const has = /[가-힣]/.test(last) ? mwHasJong(last) : (/[0-9]/.test(last) ? /[013678]/.test(last) : false);
+  const rd = MW_HAN_READ[last] || last;
+  const has = /[가-힣]/.test(rd) ? mwHasJong(rd) : (/[0-9]/.test(rd) ? /[013678]/.test(rd) : false);
   return w + (has ? pair[0] : pair[1]);
 }
 function mwInt(v) { return Math.round(v); }
