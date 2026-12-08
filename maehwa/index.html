@@ -204,6 +204,7 @@ b,strong{font-weight:700;}
 .field textarea:focus{border-color:var(--plum-line);}
 .field .unit{font-size:12px;color:var(--txt3);letter-spacing:.1em;flex:0 0 auto;}
 .hintrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.hintrow[hidden]{display:none;}
 .chipbtn{
   font-size:12.5px;color:var(--txt2);border:1px solid var(--line2);border-radius:999px;
   padding:7px 13px;background:rgba(255,255,255,.02);
@@ -1419,7 +1420,7 @@ function mwCh_MyTrait(A) {
 }
 
 /* 1-2 그 사람의 성향 */
-function mwCh_TheirTrait(B) {
+function mwCh_TheirTrait(A, B) {
   const p = mwPersona(B);
   const top = Object.keys(B.group).sort((a, b) => B.group[b] - B.group[a])[0];
   const grpWord = {
@@ -1689,7 +1690,7 @@ function maehwaReport(L) {
       { no: 1, title: "서로에 대해 알아보기", who: "두 사람, 어떤 사람일까?",
         items: [
           { h: "나의 성향", p: mwCh_MyTrait(A) },
-          { h: B.name + "의 성향", p: mwCh_TheirTrait(B) },
+          { h: B.name + "의 성향", p: mwCh_TheirTrait(A, B) },
           { h: "연애할 때의 모습", p: mwCh_Love(A, B) }
         ] },
       { no: 2, title: "우리의 궁합", who: "궁합 점수부터 확인해볼게.",
@@ -1802,10 +1803,10 @@ function toast(msg) {
 const S = {
   step: 0,
   name: "", gender: "F",
-  birth: "", bLunar: false,
+  birth: "", bLunar: false, bLeap: false,
   time: "", bUnknown: false,
   pname: "", pgender: "M",
-  pbirth: "", pLunar: false,
+  pbirth: "", pLunar: false, pLeap: false,
   ptime: "", pUnknown: false,
   dur: "", reason: "", who: "", note: ""
 };
@@ -1895,6 +1896,31 @@ function parseTime(s) {
   if (h > 23 || mi > 59) return null;
   return { h, mi };
 }
+function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+function solarMonthDays(y, m) {
+  return [31, isLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+}
+/* 그 해 그 달에 윤달이 있으면 그 달 번호, 없으면 0 */
+function leapMonthOf(s, lunar) {
+  const p = parseDate(s);
+  if (!p || !lunar) return 0;
+  if (p.y < LUNAR_Y0 || p.y > LUNAR_Y1) return 0;
+  return lunarLeapMonth(p.y) === p.m ? p.m : 0;
+}
+/* 날짜가 실제로 있는 날인지. 문제가 있으면 안내 문구, 없으면 빈 문자열 */
+function dateProblem(s, lunar, isLeap) {
+  const p = parseDate(s);
+  if (!p) return "생년월일을 1995.03.14 처럼 적어줘";
+  if (!lunar) {
+    if (p.d > solarMonthDays(p.y, p.m)) return p.m + "월은 " + solarMonthDays(p.y, p.m) + "일까지만 있어. 생년월일을 다시 확인해줘";
+    return "";
+  }
+  if (p.y < LUNAR_Y0 || p.y > LUNAR_Y1) return "음력은 " + LUNAR_Y0 + "~" + LUNAR_Y1 + "년만 볼 수 있어. 양력으로 바꿔줘";
+  const leap = isLeap && leapMonthOf(s, true) === p.m;
+  const len = lunarMonthDays(p.y, p.m, leap);
+  if (p.d > len) return "음력 " + p.m + "월" + (leap ? "(윤달)" : "") + "은 " + len + "일까지야. 다시 확인해줘";
+  return "";
+}
 
 function renderStep() {
   const st = STEPS[S.step];
@@ -1945,22 +1971,39 @@ function renderStep() {
     wrap.innerHTML =
       '<div class="field"><input id="inDate" type="text" inputmode="numeric" autocomplete="off" placeholder="1995.03.14" value="' + esc(cur) + '"><span class="unit">생년월일</span></div>' +
       '<div class="hintrow"><button type="button" class="chipbtn' + (!lunar ? " on" : "") + '" data-l="0">양력</button>' +
-      '<button type="button" class="chipbtn' + (lunar ? " on" : "") + '" data-l="1">음력</button></div>';
+      '<button type="button" class="chipbtn' + (lunar ? " on" : "") + '" data-l="1">음력</button></div>' +
+      '<div class="hintrow" id="rowLeap" hidden><button type="button" class="chipbtn' + ((isP ? S.pLeap : S.bLeap) ? " on" : "") + '" id="btnLeap">윤달</button></div>';
     body.appendChild(wrap);
     const inp = $("#inDate", wrap);
+    const leapRow = $("#rowLeap", wrap);
+    const leapBtn = $("#btnLeap", wrap);
+    const syncLeap = () => {
+      const lp = leapMonthOf(isP ? S.pbirth : S.birth, isP ? S.pLunar : S.bLunar);
+      leapRow.hidden = !lp;
+      if (!lp) { if (isP) S.pLeap = false; else S.bLeap = false; }
+      leapBtn.textContent = lp ? "윤" + lp + "월" : "윤달";
+      leapBtn.classList.toggle("on", !!lp && (isP ? S.pLeap : S.bLeap));
+    };
     setTimeout(() => inp.focus(), 120);
     inp.addEventListener("input", () => {
       const f = fmtDate(inp.value);
       inp.value = f;
       if (isP) S.pbirth = f; else S.birth = f;
       next.disabled = false;
+      syncLeap();
     });
     inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); goNext(); } });
-    $$(".chipbtn", wrap).forEach(b => b.addEventListener("click", () => {
+    $$(".chipbtn[data-l]", wrap).forEach(b => b.addEventListener("click", () => {
       const v = b.dataset.l === "1";
       if (isP) S.pLunar = v; else S.bLunar = v;
-      $$(".chipbtn", wrap).forEach(x => x.classList.toggle("on", x === b));
+      $$(".chipbtn[data-l]", wrap).forEach(x => x.classList.toggle("on", x === b));
+      syncLeap();
     }));
+    leapBtn.addEventListener("click", () => {
+      if (isP) S.pLeap = !S.pLeap; else S.bLeap = !S.bLeap;
+      leapBtn.classList.toggle("on", isP ? S.pLeap : S.bLeap);
+    });
+    syncLeap();
   }
 
   if (st.type === "time" || st.type === "ptime") {
@@ -1994,12 +2037,14 @@ function renderStep() {
     const wrap = el("div", "opts" + (st.two ? " two" : ""));
     const key = st.id;
     st.opts.forEach(o => {
+      const stepAt = S.step;
       const b = el("button", "opt" + (S[key] === o[0] ? " on" : ""), esc(o[1]));
       b.type = "button";
       b.addEventListener("click", () => {
         S[key] = o[0];
         $$(".opt", wrap).forEach(x => x.classList.toggle("on", x === b));
         setTimeout(() => {
+          if (S.step !== stepAt) return;
           if (S.step < STEPS.length - 1) { S.step++; renderStep(); }
           else goNext();
         }, 170);
@@ -2030,8 +2075,11 @@ function validate() {
   const st = STEPS[S.step];
   if (st.type === "name") { if (!S.name.trim()) { toast("이름을 한 글자라도 적어줘"); return false; } }
   if (st.type === "pname") { if (!S.pname.trim()) { toast("그 사람 이름을 적어줘"); return false; } }
-  if (st.type === "date") { if (!parseDate(S.birth)) { toast("생년월일을 1995.03.14 처럼 적어줘"); return false; } }
-  if (st.type === "pdate") { if (!parseDate(S.pbirth)) { toast("생년월일을 1995.03.14 처럼 적어줘"); return false; } }
+  if (st.type === "date" || st.type === "pdate") {
+    const isP = st.type === "pdate";
+    const msg = dateProblem(isP ? S.pbirth : S.birth, isP ? S.pLunar : S.bLunar, isP ? S.pLeap : S.bLeap);
+    if (msg) { toast(msg); return false; }
+  }
   if (st.type === "time" && !S.bUnknown) { if (S.time && !parseTime(S.time)) { toast("시간을 14:30 처럼 적어줘"); return false; } }
   if (st.type === "ptime" && !S.pUnknown) { if (S.ptime && !parseTime(S.ptime)) { toast("시간을 14:30 처럼 적어줘"); return false; } }
   if (st.type === "choice" && !S[st.id]) { toast("하나 골라줘"); return false; }
@@ -2045,7 +2093,10 @@ function goNext() {
 }
 
 /* ------------------------------------------------------- 계산 연출 */
+let CALCING = false;
 function startCalc() {
+  if (CALCING) return;
+  CALCING = true;
   show("screen-calc");
   const box = $("#calcPillars");
   box.innerHTML = "";
@@ -2065,19 +2116,21 @@ function startCalc() {
     A = computeChart({
       year: parseDate(S.birth).y, month: parseDate(S.birth).m, day: parseDate(S.birth).d,
       hour: S.time ? parseTime(S.time).h : 12, minute: S.time ? parseTime(S.time).mi : 0,
-      isLunar: S.bLunar, unknownTime: S.bUnknown || !S.time
+      isLunar: S.bLunar, isLeap: S.bLeap, unknownTime: S.bUnknown || !S.time
     });
     A.name = S.name.trim(); A.gender = S.gender;
     B = computeChart({
       year: parseDate(S.pbirth).y, month: parseDate(S.pbirth).m, day: parseDate(S.pbirth).d,
       hour: S.ptime ? parseTime(S.ptime).h : 12, minute: S.ptime ? parseTime(S.ptime).mi : 0,
-      isLunar: S.pLunar, unknownTime: S.pUnknown || !S.ptime
+      isLunar: S.pLunar, isLeap: S.pLeap, unknownTime: S.pUnknown || !S.ptime
     });
     B.name = S.pname.trim(); B.gender = S.pgender;
     L = maehwaAnalyze(A, B, { dur: S.dur || "1-3y", reason: S.reason || "성격차이", who: S.who || "상대", note: S.note || "" });
     R = maehwaReport(L);
   } catch (e) {
     clearInterval(t);
+    CALCING = false;
+    console.error("[maehwa] 명식 계산 실패", e);
     toast("명식을 계산하지 못했어. 생년월일을 확인해줘");
     show("screen-form");
     return;
@@ -2105,8 +2158,15 @@ function startCalc() {
   }, 2050);
 
   setTimeout(() => {
-    renderResult(R, L);
-    show("screen-result");
+    try {
+      renderResult(R, L);
+      show("screen-result");
+    } catch (e) {
+      console.error("[maehwa] 결과 그리기 실패", e);
+      toast("리포트를 그리는 중에 문제가 생겼어. 다시 한 번 눌러줘");
+      show("screen-form");
+    }
+    CALCING = false;
   }, 2500);
 }
 
@@ -2277,8 +2337,8 @@ function renderResult(R, L) {
 /* ------------------------------------------------------------ 초기화 */
 function resetAll() {
   S.step = 0;
-  Object.assign(S, { name: "", gender: "F", birth: "", bLunar: false, time: "", bUnknown: false,
-    pname: "", pgender: "M", pbirth: "", pLunar: false, ptime: "", pUnknown: false,
+  Object.assign(S, { name: "", gender: "F", birth: "", bLunar: false, bLeap: false, time: "", bUnknown: false,
+    pname: "", pgender: "M", pbirth: "", pLunar: false, pLeap: false, ptime: "", pUnknown: false,
     dur: "", reason: "", who: "", note: "" });
   renderStep();
   show("screen-form");
