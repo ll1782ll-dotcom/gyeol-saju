@@ -3212,7 +3212,7 @@ function renderBooks() {
     if (left <= 0) { toast("오늘의 문답은 다 썼네. 내일 다시 오게."); return; }
     const A = pansuAnswer(F, q);
     left--;
-    cnt.textContent = left > 0 ? "남은 문답 " + puKorNum(left) + " 번" : "남은 문답 없음";
+    cnt.textContent = left > 0 ? "남은 문답 " + puCnt(left) + " 번" : "남은 문답 없음";
     const box = el("div", "ans");
     box.innerHTML = '<p class="qh">' + esc(q) + '<span class="type">' + esc(A.type) + "</span></p>" +
       A.paras.map(function (t) { return "<p>" + rich(t) + "</p>"; }).join("");
