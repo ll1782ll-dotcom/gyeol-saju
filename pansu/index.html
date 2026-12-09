@@ -2180,7 +2180,7 @@ function pansuBooks(F) {
   /* 15 거두며 ---------------------------------------------------------- */
   (function () {
     const p = [];
-    p.push("산가지를 거두기 전에, 자네가 물은 것에 한 번 더 답하지. 「" + F.question + "」.");
+    p.push("산가지를 거두기 전에, 자네가 물은 것에 한 번 더 답하지. 「" + F.question.replace(/[.?!]\s*$/, "") + "」.");
     p.push(F.kind === "contact" || F.kind === "keep" || F.kind === "loveFree" || F.kind === "pattern" || F.kind === "marriage"
       ? "사랑의 셈은 자네가 먼저 재지 않는 것에서 풀리네. 재는 손을 내려놓으면 상대가 그 빈자리를 채우네."
       : F.kind.indexOf("job") === 0 ? "일의 셈은 자네가 무엇을 만들었는지로 남네. 자리로 남지, 이름으로 남지 않네."
