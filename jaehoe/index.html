@@ -1586,7 +1586,7 @@ function jhLoveStyle(A, B, L) {
   return [
     "너는 " + sa.love,
     josa(B.name, ["은", "는"]) + " " + sb.love,
-    "둘이 붙어 있을 때 " + (good ? "말이 잘 통했어. 한 사람이 꺼내기 전에 다른 사람이 알아듣는 사이였어. 그래서 헤어지고 나서도 '그 사람이랑은 달랐다'는 생각이 남아." : "속도가 달랐어. 한 사람은 확인하고 싶고, 한 사람은 그게 재촉처럼 느껴졌어. 사랑이 없어서 어긋난 게 아니야. 박자가 달랐어.")
+    (L.ans.reason === "almost" ? "둘이 가까워지던 때 " : "둘이 붙어 있을 때 ") + (good ? "말이 잘 통했어. 한 사람이 꺼내기 전에 다른 사람이 알아듣는 사이였어. 그래서 헤어지고 나서도 '그 사람이랑은 달랐다'는 생각이 남아." : "속도가 달랐어. 한 사람은 확인하고 싶고, 한 사람은 그게 재촉처럼 느껴졌어. 사랑이 없어서 어긋난 게 아니야. 박자가 달랐어.")
   ];
 }
 
@@ -1644,7 +1644,7 @@ function jhThatDay(A, B, L) {
   const out = [];
   const since = L.since;
   const dTxt = since != null ? (since < 0 ? "아직 오지 않은 날" : since === 0 ? "오늘" : since + "일 전") : "기억이 흐릿한 날";
-  out.push("헤어진 날" + (since != null && since >= 0 ? "(" + dTxt + ")" : "") + " 그 사람 속은 " + (JH_STEM[B.dayStem].mind));
+  out.push((L.ans.reason === "almost" ? "마지막 연락이 있던 날" : "헤어지던 날") + (since != null && since >= 0 ? "(" + dTxt + ")" : "") + " 그 사람 속은 " + (JH_STEM[B.dayStem].mind));
   out.push("그날 그 사람이 마지막에 한 말은 아마 준비된 말이 아니었어. " + (B.godCount["상관"] > 0 ? "상관이 있는 사람은 말이 먼저 나가. 그 말은 마음이 아니라 방어였어." : "인성이 있는 사람은 결론만 말하고 이유는 안 말해. 그 이유를 너는 아직도 모를 수 있어.") + " 그러니까 그날의 말을 그 사람 마음 전체로 읽지 마.");
   if (since != null) {
     if (since <= 30) out.push("그리고 " + dTxt + "이라는 건, 그 사람 안에서 아직 정리가 끝나지 않았다는 뜻이야. 이별 직후의 사람은 이별을 후회하기 전에 안도부터 해. 그 안도가 지나가야 후회가 와.");
@@ -1849,7 +1849,7 @@ function jhChapters(L) {
         { h: "결정적 균열", p: jhCrack(A, B, L) },
         { h: "균열이 벌어진 자리", p: jhStopTalking(A, B, L).slice(0, 2).concat(["그러니 헤어지기 전 마지막 몇 주를 떠올려 봐. 대화가 줄었는지, 아니면 싸움이 길어졌는지. 그 둘 중 하나였을 거야. 그게 이 원국의 방식이야."]) }
       ] },
-    { part: "第二部 離別", partKo: "이별", no: 6, title: "헤어지던 그날",
+    { part: "第二部 離別", partKo: "이별", no: 6, title: A._almost ? "연락이 끊기던 그날" : "헤어지던 그날",
       lead: B.name + "의 진짜 속마음 🌫️",
       items: [
         { h: "그날의 속마음", p: jhThatDay(A, B, L) }
@@ -1920,6 +1920,7 @@ function jhChapters(L) {
 /* ---------------------------------------------------- 전체 리포트 조립 */
 function jaehoeReport(L) {
   const A = L.A, B = L.B;
+  A._almost = (L.ans.reason === "almost");
   const w = L.windows;
   return {
     A: A, B: B,
