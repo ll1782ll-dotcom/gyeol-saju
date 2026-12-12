@@ -1069,6 +1069,14 @@ function poGanji(y, m, d) {
   return { idx: idx, stem: idx % 10, branch: idx % 12, name: STEMS[idx % 10] + BRANCHES[idx % 12], kr: STEMS_KR[idx % 10] + BRANCHES_KR[idx % 12] };
 }
 function poPad(n) { return String(n).padStart(2, "0"); }
+function poJosa(word, withBatchim, withoutBatchim) {
+  const w = String(word || "");
+  if (!w) return withoutBatchim;
+  const c = w.charCodeAt(w.length - 1);
+  if (c < 0xac00 || c > 0xd7a3) return withoutBatchim;
+  return (c - 0xac00) % 28 !== 0 ? withBatchim : withoutBatchim;
+}
+function poBr(br) { return PO_BRANCH[br]; }
 function poDateStr(t) { return t.y + "." + poPad(t.m) + "." + poPad(t.d); }
 
 /* ---------- 관계 판정 ---------- */
@@ -1264,8 +1272,8 @@ const PO_SENSE = [
     "이 사람은 눈을 먼저 봐. 웃는 얼굴보다 웃지 않을 때의 눈빛에 더 오래 머물러.",
     "온도에 약해. 손등이 스치는 순간의 체온, 목덜미 쪽으로 번지는 열기를 오래 기억해."
   ] },
-  { per: "살결과 목소리", lines: [
-    "이 사람은 살결과 목소리에 약해. 향수보다 씻고 난 뒤의 냄새, 그 쪽이 더 오래 남아.",
+  { per: "살결과 몸의 리듬", lines: [
+    "이 사람은 향수보다 씻고 난 뒤의 냄새에 약해. 그 쪽이 훨씬 오래 남아.",
     "몸의 리듬을 봐. 걷는 속도, 앉는 자세, 말할 때 고개를 기우는 각도까지."
   ] },
   { per: "선과 옷맵시", lines: [
@@ -1273,7 +1281,7 @@ const PO_SENSE = [
     "단정함에 약해. 액세서리 하나, 구겨지지 않은 셔츠, 정돈된 손톱. 그게 이 사람에게는 유혹이야."
   ] },
   { per: "젖은 눈빛과 분위기", lines: [
-    "이 사람은 분위기에 약해. 조명이 낮은 자리, 비 오는 날의 창가, 말이 멈춘 뒤의 정적.",
+    "조명이 낮은 자리, 비 오는 날의 창가, 말이 멈춘 뒤의 정적. 이 사람은 그 틈에서 흔들려.",
     "젖은 눈빛을 봐. 울 것 같은 눈으로 웃는 순간, 이 사람의 판단은 거기서 멈춰."
   ] }
 ];
@@ -1378,6 +1386,7 @@ function poAnalyze(A, B, opt) {
     score: score, own: own,
     bSpouse: bSpouse, aSpouse: aSpouse,
     aLack: aLack, bLack: bLack, aTop: aTop, bTop: bTop,
+    aEmpty: A.lacking.length > 0, bEmpty: B.lacking.length > 0,
     luckA: luckA, luckB: luckB,
     whoB: B.gender === "M" ? "그 남자" : "그 여자",
     whoA: A.gender === "M" ? "이 남자" : "이 여자"
@@ -1423,14 +1432,14 @@ function poStructure(L) {
   const A = L.A, B = L.B;
   const br = L.brRel;
   const parts = [];
-  parts.push("두 사람 일지 " + PO_BRANCH[A.dayBranch] + "·" + PO_BRANCH[B.dayBranch] + "는 " +
-    (br.length ? br.join("·") + " 관계야. " : "아무 관계도 걸리지 않은 자리야. "));
+  parts.push("두 사람 일지 " + PO_BRANCH[A.dayBranch] + "·" + PO_BRANCH[B.dayBranch] + poJosa(PO_BRANCH[B.dayBranch], "은", "는") + " " +
+    (br.length ? br.join("·") + " 관계야. " : "아무 관계도 걸리지 않은 자리야."));
   if (br.indexOf("육합") >= 0) parts.push("육합은 서로의 빈 곳을 정확히 채워. 헤어져도 같은 자리로 돌아오는 이유가 여기 있어.");
   else if (br.indexOf("삼합") >= 0) parts.push("삼합은 시간이 지나도 다시 이어지는 힘이야. 한 번 엮이면 오래가.");
   else if (br.indexOf("충") >= 0) parts.push("충은 부딪히면 시원하게 터지는데 회복이 느려. 그래서 같은 다툼을 다른 날짜에 반복하게 돼.");
   else if (br.indexOf("형") >= 0) parts.push("형은 애정이 아니라 예민함으로 이어져. 가까울수록 말이 날카로워지는 조합이야.");
   else if (br.indexOf("해") >= 0) parts.push("해는 겉으론 조용한데 속으로 서운함이 쌓여. 말 안 하면 그게 쌓여서 터져.");
-  else parts.push("정면으로 부딪히지도, 맞물리지도 않아. 그래서 확 불타지도 확 끊기지도 못했어.");
+  else parts.push("그래서 확 불타지도, 확 끊기지도 못했어.");
 
   const bSpouseIn = B.pillars.filter(p => p.stem === (B.gender === "M" ? null : null));
   parts.push(L.bSpouse >= 3 ?
@@ -1513,7 +1522,7 @@ function poType(L) {
     top: top[0].k,
     name: t1[0] + " · " + t2[0],
     line: t1[1],
-    sub: "그 아래에 " + top[1].k + " " + top[1].v + ", " + top[2].k + " " + top[2].v + "이 깔려 있어."
+    sub: "그 아래에 " + top[1].k + " " + top[1].v + ", " + top[2].k + " " + top[2].v + "가 깔려 있어."
   };
 }
 
@@ -1537,17 +1546,22 @@ function poCalendar(L) {
     if (gj.branch === dhA) sc += 2;
     if (gj.branch === A.dayBranch) sc += 1;
     if (gj.stem === B.dayStem) sc += 1;
-    const past = i < 0;
-    days.push({ y: d.y, m: d.m, d: d.d, gj: gj, sc: sc, wd: (i + 1) % 7 });
+    const past = (d.y < t.y) || (d.y === t.y && d.m < t.m) || (d.y === t.y && d.m === t.m && d.d < t.d);
+    days.push({ y: d.y, m: d.m, d: d.d, gj: gj, sc: sc, past: past });
   }
   const scs = days.map(x => x.sc).sort((a, b) => b - a);
-  const bestCut = scs[2] == null ? 6 : Math.max(5, scs[2]);
+  let bestCut = Math.max(5, scs[2] == null ? 5 : scs[2]);
+  if (!days.filter(x => x.sc >= bestCut).length) bestCut = Math.max(2, scs[0] || 2);
   const goodCut = 3;
   days.forEach(x => {
-    x.cls = x.sc >= bestCut ? "best" : x.sc >= goodCut ? "good" : "";
-    x.mute = x.d === 1 ? String(x.m + "월") : "";
+    x.cls = !x.past && x.sc >= bestCut ? "best" : (!x.past && x.sc >= goodCut ? "good" : "");
   });
-  const bests = days.filter(x => x.cls === "best").slice(0, 3);
+  let bests = days.filter(x => x.cls === "best" && !x.past).slice(0, 3);
+  if (!bests.length) {
+    const fut = days.filter(x => !x.past).sort((a, b) => b.sc - a.sc);
+    bests = fut.slice(0, 1);
+    if (bests[0]) bests[0].cls = "best";
+  }
   return { start: monday, days: days, best: bests };
 }
 
@@ -1574,7 +1588,7 @@ function poLuckText(L) {
   const cy = lk.current;
   const rel = branchRelations(cy.branch, B.dayBranch);
   const st = tenGod(B.dayStem, cy.stem);
-  return B.name + "님은 지금 " + cy.age + "세부터 " + (cy.age + 9) + "세까지 " + cy.kr + " 대운이야. " +
+  return B.name + "님은 지금 " + cy.age + "세부터 " + (cy.age + 9) + "세까지의 " + cy.kr + " 대운 구간이야 (지금 " + lk.age + "세). " +
     "이 대운의 간지는 " + cy.name + ", 십신으로는 " + st + ". " +
     (rel.indexOf("육합") >= 0 ? "일지와 육합이라 지금 이 사람, 인연 쪽으로 마음이 열려 있어. 밀어붙이지 않아도 스스로 다가오는 구간이야."
       : rel.indexOf("충") >= 0 ? "일지와 충이라 지금은 흔들리는 구간이야. 감정이 요동치고, 관계가 정리되거나 다시 시작되기 쉬워."
@@ -1612,7 +1626,7 @@ function poReport(L) {
     img: "two",
     items: [
       { h: bn + "에게 비친 " + an + "의 첫인상과 느낌은?", p: [first] },
-      { h: b.kr + "일간 " + (B.gender === "M" ? "남자" : "여자") + " 특징 5", bullets: PO_TRAITS[B.dayStem] },
+      { h: b.kr + PO_EL[PO_STEM_EL[B.dayStem]] + "일간 " + (B.gender === "M" ? "남자" : "여자") + " 특징 5", bullets: PO_TRAITS[B.dayStem] },
       {
         h: "내 일간 성향 요약", p: [
           an + "은 " + a.kr + "(" + a.han + "), " + a.kw + " 기운이야. " +
@@ -1624,7 +1638,7 @@ function poReport(L) {
               : aEl === 2 ? "버티는 힘이 좋아. 쉽게 흔들리지 않고, 한 번 마음먹으면 오래 가."
                 : aEl === 3 ? "선을 긋는 힘이 있어. 아무에게나 마음을 안 주고, 기준에 들면 끝까지 가."
                   : "읽는 힘이 좋아. 상대의 속을 먼저 알아채고, 그걸로 판을 짜.") +
-          " 여덟 글자 중 " + PO_EL[L.aLack[0]] + " 기운이 비어 있어서, 그 자리를 채워주는 사람에게 약해."
+          " 여덟 글자 중 " + PO_EL[L.aLack[0]] + " 기운이 " + (L.aEmpty ? "아예 비어 있어서" : "가장 얇아서") + ", 그 자리를 채워주는 사람에게 약해."
         ]
       },
       {
@@ -1650,7 +1664,7 @@ function poReport(L) {
     items: [
       {
         h: "과거 내면의 상처 & 활용법", p: [
-          bn + "의 원국에서 " + PO_EL[L.bLack[0]] + " 기운이 비어 있어. 이건 단순한 오행 하나가 아니라, 어릴 적 채워지지 못한 자리야. " +
+          bn + "의 원국에서 " + PO_EL[L.bLack[0]] + " 기운이 " + (L.bEmpty ? "아예 비어 있어" : "가장 얇아") + ". 이건 단순한 오행 하나가 아니라, 어릴 적 채워지지 못한 자리야. " +
           PO_PARENT_WOUND[B.dayStem][L.bLack[0] % 2],
           "중요한 건 이걸 위로하지 않는 거야. 이 사람은 동정을 싫어해. 대신 '그래서 지금 네가 그런 선택을 하는구나'라고 알아주는 쪽이 훨씬 깊게 들어가."
         ]
@@ -1675,7 +1689,7 @@ function poReport(L) {
               : poGodLow(B) === "식상" ? "식상이 약하면 표현이 막혀. 속으로는 뜨거운데 말이 안 나와서 오해를 자주 사."
                 : poGodLow(B) === "재성" ? "재성이 약하면 현실 감각이 흔들려. 약속이 흐지부지되면 이 사람은 스스로를 못 믿게 돼."
                   : "비겁이 약하면 자기 편이 없다고 느껴. '내 편'이라는 확신이 이 사람의 전부야.") +
-          " 그리고 " + bn + "의 일지 " + PO_BRANCH[B.dayBranch] + "(" + PO_ANIMAL[B.dayBranch] + ")는 이 사람의 진짜 속이야. 여기엔 " +
+          " 그리고 " + bn + "의 일지 " + PO_BRANCH[B.dayBranch] + "(" + PO_ANIMAL[B.dayBranch] + ")" + poJosa(PO_BRANCH[B.dayBranch], "은", "는") + " 이 사람의 진짜 속이야. 여기엔 " +
           PO_BRANCH_TRAIT[B.dayBranch] + "의 결이 있어. 겉과 다를수록 여기가 진짜야."
         ]
       },
@@ -1717,9 +1731,9 @@ function poReport(L) {
       {
         h: "상대방이 본능적으로 끌리는 이상형", big: PO_IDEAL[B.dayBranch],
         p: [
-          "이건 취향이 아니라 본능이야. " + bn + "의 일지 " + PO_BRANCH[B.dayBranch] + "가 원하는 상대는 이쪽이야. " +
+          "이건 취향이 아니라 본능이야. " + bn + "의 일지 " + PO_BRANCH[B.dayBranch] + poJosa(PO_BRANCH[B.dayBranch], "이", "가") + " 원하는 상대는 이쪽이야. " +
           "그리고 " + bn + " 원국에서 " + PO_EL[L.bTop] + " 기운이 가장 강해서, " + PO_EL[L.bTop] + "의 결을 가진 사람에게 먼저 눈이 가.",
-          bn + "이 말하는 이상형과 실제로 끌리는 사람은 달라. 말할 때는 안전한 사람을 말하고, 실제로는 " + PO_IDEAL[B.dayBranch] + " 쪽에 무너져."
+          bn + "이 말하는 이상형과 실제로 끌리는 사람은 달라. 말할 때는 안전한 사람을 말하고, 실제로는 " + PO_IDEAL[B.dayBranch] + "에 무너져."
         ]
       },
       {
@@ -1757,7 +1771,14 @@ function poReport(L) {
 
   /* ---------------- 4부 (보너스) ---------------- */
   const bests = cal.best;
-  const bestStr = bests.length ? bests.map(x => x.m + "월 " + x.d + "일(" + x.gj.kr + ")").join(", ") : "이번 달 안";
+  const bestStr = bests.length ? bests.map(x => x.m + "월 " + x.d + "일(" + x.gj.kr + ")").join(", ") : "아직 안 잡혀";
+  const heat = {
+    0: "안쪽에 자라려는 마음이 많아. 시작하고 싶은 게 많은데, 못 시작해서 응어리진 상태야.",
+    1: "안쪽에 열이 많아. 그 열을 밖으로 못 내보내서, 익숙한 사람에게만 조금씩 흘려.",
+    2: "안쪽에 쌓아둔 게 많아. 무게가 있어서, 한 번 터지면 오래 간다.",
+    3: "안쪽에 칼이 있어. 평소엔 차분한데, 한 번 결심하면 정확하고 매섭다.",
+    4: "안쪽에 물이 많아. 깊고 조용한데, 한 번 빠지면 빠져나오기 어렵다."
+  }[L.bTop];
   chapters.push({
     no: no++, part: "第四部", partKo: "보너스", label: "Chapter 4 · BONUS", bonus: true,
     title: "가면 뒤에 숨겨진 상대의 '본능'",
@@ -1767,8 +1788,7 @@ function poReport(L) {
       {
         h: "잔잔해 보이는 그 사람의 심연까지", big: "겉이 차분할수록, 안쪽은 더 뜨거운 법이야.",
         p: [
-          bn + "은 " + (B.gender === "M" ? "겉으로 절제하는 쪽" : "겉으로 얌전한 쪽") + "이야. 그런데 원국을 보면 " + PO_EL[L.bTop] + " 기운이 " + B.counts[L.bTop] + "개야. " +
-          "이 정도면 안쪽에 열이 많아. 그 열을 밖으로 못 내보내서, 익숙한 사람에게만 조금씩 흘려.",
+          bn + "은 " + (B.gender === "M" ? "겉으로 절제하는 쪽" : "겉으로 얌전한 쪽") + "이야. 그런데 원국을 보면 " + PO_EL[L.bTop] + " 기운이 " + B.counts[L.bTop] + "개야. " + heat,
           "이 사람이 무너지는 건 자극이 아니라 '허락'이야. 네가 먼저 문을 열어주면, 이 사람은 그 문 안에서만 달라져. 그래서 첫 문은 항상 네가 열어야 해."
         ]
       },
@@ -1792,17 +1812,23 @@ function poReport(L) {
       {
         h: "정복하기 좋은 날 · 이성이 무너질 수밖에 없는 날짜", p: [
           "앞으로 6주 안에서, 이 사람의 일지와 맞물리는 날을 골랐어. " +
-          "가장 센 날은 " + bestStr + ". " + (bests[0] ? "이날은 " + bests[0].gj.name + " 일진으로, " + bn + "의 " + PO_BRANCH[B.dayBranch] + "와 맞물려." : "이번 주 안에 한 번 걸려."),
+          "가장 센 날은 " + bestStr + ". " + (bests[0] ? "이날은 " + bests[0].gj.kr + " 일진으로, " + bn + "의 " + PO_BRANCH[B.dayBranch] + poJosa(PO_BRANCH[B.dayBranch], "과", "와") + " 맞물려." : "이번 주 안에 한 번 걸려."),
           "이 날짜에 고백하거나, 만나자고 하거나, 오래 미뤄둔 말을 꺼내. 이 사람은 그날 유난히 판단이 느려져. " +
-          "반대로 충이 걸리는 날(" + (cal.days.filter(x => x.sc <= -2)[0] ? cal.days.filter(x => x.sc <= -2)[0].m + "월 " + cal.days.filter(x => x.sc <= -2)[0].d + "일" : "다음 주 초") + ")에는 무거운 이야기를 꺼내지 마. 같은 말도 두 배로 상처가 돼."
+          "반대로 충이 걸리는 날(" + (function () {
+            const bad = cal.days.filter(x => x.sc <= -2 && !x.past)[0];
+            return bad ? bad.m + "월 " + bad.d + "일" : "이번 6주 안엔 없어";
+          })() + ")에는 무거운 이야기를 꺼내지 마. 같은 말도 두 배로 상처가 돼."
         ]
       },
       {
         h: "재회·고백 성공률을 높이는 장소와 방위, 속마음, 공략법", p: [
           "방위는 " + place.dir + "이야. " + bn + "에게 부족한 " + place.el + "(" + place.elHan + ") 기운을 채워주는 방향이라, 이 방향에서 만나면 이 사람이 덜 긴장해.",
           "장소는 " + place.spot + ". 시간은 " + place.time,
-          "속마음은 이거야. 이 사람은 아직 너를 정리하지 못했어. 정리했다면 이렇게까지 신경 쓰이지 않아. " +
-          "그러니 마지막 공략법은 단 하나. 한 번에 다 주지 마. 이 사람은 조금씩 채워지는 쪽에 오래 목말라해."
+          "속마음은 이거야. " + (L.score >= 55 ? "이 사람은 아직 너를 정리하지 못했어. 정리했다면 이렇게까지 신경 쓰이지 않아."
+            : L.rel === "dating" ? "이 사람은 너를 놓을 생각이 없어. 다만 그게 사랑인지 습관인지 아직 스스로 구분하지 못해."
+              : L.rel === "ex" ? "이 사람은 너를 정리했다고 믿고 있어. 그 믿음이 사실은 아직 안 굳었을 뿐이야."
+                : "이 사람은 아직 너를 '연애 대상'으로 계산하지 않았어. 대신 네가 자꾸 눈에 밟히는 상태야. 그게 시작이야.") +
+          " 그러니 마지막 공략법은 단 하나. 한 번에 다 주지 마. 이 사람은 조금씩 채워지는 쪽에 오래 목말라해."
         ]
       }
     ]
@@ -2368,9 +2394,8 @@ function calendarHtml(cal) {
   let h = '<div class="cal"><div class="cal-h"><b>' + cal.start.y + "년 " + cal.start.m + '월부터 6주</b><span>♥ = 그 사람과 맞물림</span></div><div class="cal-grid">';
   wd.forEach(w => { h += '<div class="wd">' + w + "</div>"; });
   cal.days.forEach(x => {
-    const today = poToday();
-    h += '<div class="cal-d ' + x.cls + (x.m === today.m ? "" : "") + '" title="' + x.gj.kr + '">' + x.d +
-      (x.cls === "best" ? "<small>♥</small>" : "") + "</div>";
+    h += '<div class="cal-d ' + x.cls + '" title="' + x.gj.kr + '">' + x.d +
+      (x.cls === "best" ? "<small>♥</small>" : x.d === 1 ? "<small>" + x.m + "월</small>" : "") + "</div>";
   });
   h += '</div><div class="cal-leg"><span><i style="background:linear-gradient(180deg,#ff3c6f,#d90f45)"></i>가장 센 날</span>' +
     '<span><i style="background:rgba(255,46,99,.35)"></i>좋은 날</span></div></div>';
