@@ -1107,6 +1107,21 @@ function poDohwa(branch) {
   return 0;                                       // 해묘미 → 자
 }
 
+/* ---------- 신살 ---------- */
+const PO_YEOKMA = { 2: 8, 6: 8, 10: 8, 8: 2, 0: 2, 4: 2, 5: 11, 9: 11, 1: 11, 11: 5, 3: 5, 7: 5 };
+const PO_HWAGAE = { 2: 10, 6: 10, 10: 10, 8: 4, 0: 4, 4: 4, 5: 1, 9: 1, 1: 1, 11: 7, 3: 7, 7: 7 };
+const PO_HONGYEOM = { 0: 6, 1: 8, 2: 2, 3: 7, 4: 4, 5: 4, 6: 10, 7: 9, 8: 0, 9: 8 };
+function poSinsal(c) {
+  const dh = poDohwa(c.dayBranch), ym = PO_YEOKMA[c.dayBranch], hw = PO_HWAGAE[c.dayBranch], hy = PO_HONGYEOM[c.dayStem];
+  const has = function (br) { return c.pillars.some(x => x.branch === br); };
+  const out = [];
+  if (has(dh)) out.push({ k: "도화", d: "눈에 띄는 매력. 사람이 먼저 다가오는 자리" });
+  if (has(ym)) out.push({ k: "역마", d: "가만히 못 있는 기운. 움직일 때 판이 바뀐다" });
+  if (has(hw)) out.push({ k: "화개", d: "혼자만의 세계. 깊게 빠지면 주변을 못 본다" });
+  if (has(hy)) out.push({ k: "홍염", d: "은근히 사람을 끄는 색. 말보다 분위기로 남는다" });
+  return out;
+}
+
 /* ---------- 대운 ---------- */
 function poLuck(c) {
   const yang = c.yearStem % 2 === 0;
@@ -1387,7 +1402,7 @@ function poAnalyze(A, B, opt) {
     bSpouse: bSpouse, aSpouse: aSpouse,
     aLack: aLack, bLack: bLack, aTop: aTop, bTop: bTop,
     aEmpty: A.lacking.length > 0, bEmpty: B.lacking.length > 0,
-    luckA: luckA, luckB: luckB,
+    luckA: luckA, luckB: luckB, sinsalB: poSinsal(B), sinsalA: poSinsal(A),
     whoB: B.gender === "M" ? "그 남자" : "그 여자",
     whoA: A.gender === "M" ? "이 남자" : "이 여자"
   };
@@ -1789,6 +1804,7 @@ function poReport(L) {
         h: "잔잔해 보이는 그 사람의 심연까지", big: "겉이 차분할수록, 안쪽은 더 뜨거운 법이야.",
         p: [
           bn + "은 " + (B.gender === "M" ? "겉으로 절제하는 쪽" : "겉으로 얌전한 쪽") + "이야. 그런데 원국을 보면 " + PO_EL[L.bTop] + " 기운이 " + B.counts[L.bTop] + "개야. " + heat,
+          (L.sinsalB.length ? bn + " 원국에는 " + L.sinsalB.map(x => x.k + "(" + x.d + ")").join(", ") + "이 걸려 있어. 이 살은 숨길수록 세져. " : "") +
           "이 사람이 무너지는 건 자극이 아니라 '허락'이야. 네가 먼저 문을 열어주면, 이 사람은 그 문 안에서만 달라져. 그래서 첫 문은 항상 네가 열어야 해."
         ]
       },
@@ -1842,6 +1858,7 @@ function poReport(L) {
     { k: "지지 관계", v: (L.brRel.length ? L.brRel.join("·") : "무관계") + " (" + PO_BRANCH[A.dayBranch] + " · " + PO_BRANCH[B.dayBranch] + ")" },
     { k: "상대 배우자성", v: L.bSpouse + "개 (" + (B.gender === "M" ? "재성" : "관성") + ")" },
     { k: "상대 대운", v: L.luckB.current.kr + " (" + L.luckB.current.age + "~" + (L.luckB.current.age + 9) + "세)" },
+    { k: "상대 신살", v: L.sinsalB.length ? L.sinsalB.map(x => x.k).join("·") : "걸린 살 없음" },
     { k: "마음 가능성", v: L.score + "% · 나를 따르게 될 확률 " + L.own + "%" },
     { k: "관계·목적", v: relName + " / " + purName }
   ];
