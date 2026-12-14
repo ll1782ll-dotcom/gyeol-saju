@@ -2139,14 +2139,14 @@ function buildReport(input) {
         g += flowerHead(x, hy, i === 1 || i === 3 ? 22 : 20, i % 2 === 1);
       }
       /* 봉오리 하나는 늘 곁에 */
-      var bx = n === 4 ? 318 : 42;
+      var bx = n === 4 ? 318 : (n === 1 ? 66 : 42);
       g += '<path d="M' + bx + " " + baseY + " C" + bx + " " + (baseY - 22) + " " + (bx + 3) + " " + (baseY - 32) + " " + bx + " " + (baseY - 40) +
         '" stroke="#8dab78" stroke-width="2" fill="none" stroke-linecap="round"/>';
       g += '<ellipse cx="' + bx + '" cy="' + (baseY - 46) + '" rx="7.5" ry="11" fill="#f4c6d3"/>';
       if (n === 1) {
-        g += '<path d="M' + (bx + 96) + " " + baseY + " C" + (bx + 96) + " " + (baseY - 18) + " " + (bx + 93) + " " + (baseY - 26) + " " + (bx + 96) + " " + (baseY - 34) +
+        g += '<path d="M' + (bx + 202) + " " + baseY + " C" + (bx + 202) + " " + (baseY - 18) + " " + (bx + 199) + " " + (baseY - 26) + " " + (bx + 202) + " " + (baseY - 34) +
           '" stroke="#8dab78" stroke-width="2" fill="none" stroke-linecap="round"/>';
-        g += '<ellipse cx="' + (bx + 96) + '" cy="' + (baseY - 40) + '" rx="6.5" ry="9" fill="#f4c6d3"/>';
+        g += '<ellipse cx="' + (bx + 202) + '" cy="' + (baseY - 40) + '" rx="6.5" ry="9" fill="#f4c6d3"/>';
       }
       if (n >= 3) g += flowerHead(n === 4 ? 330 : 26, baseY - 26, 12, false);
     }
