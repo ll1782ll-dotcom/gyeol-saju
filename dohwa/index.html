@@ -420,6 +420,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   background:#fdeaf0;border-radius:999px;padding:6px 13px;
 }
 .count-block .tier i{width:6px;height:6px;border-radius:50%;background:var(--rose);display:block}
+.count-block .count-note{font-size:12px;color:var(--t4);margin-top:9px}
 .summary{
   margin:14px 20px 0;padding:16px 17px;border-radius:var(--r-md);
   background:var(--s1);border:1px solid var(--line);font-size:14.5px;line-height:1.72;color:var(--t1);
@@ -1476,6 +1477,16 @@ function computeDohwa(rawInput) {
 /* ------------------------------------------------------- 문장 만들기 */
 function posCardText(d, p) {
   const meta = POS_META[p.key];
+  if (p.branch == null) {
+    return {
+      ttl: "시간을 몰라 비워 둔 자리예요",
+      empty: true,
+      items: [
+        { t: "태어난 시각을 몰라 시지는 세지 않았어요. 이 자리에 꽃이 있었을 수도 있어서, 지금 센 송이는 년·월·일 세 자리 기준이에요." },
+        { t: "시지는 뒷날의 자리예요. 나이 들며 무르익는 꽃을 읽는 자리라, 시간을 알게 되면 다시 넣어 보세요. 그때 그 꽃까지 세어 드릴게요." }
+      ]
+    };
+  }
   if (!p.flower) {
     const e = POS_EMPTY[p.key];
     return { ttl: e.ttl, empty: true, items: e.body.map(t => ({ t })) };
@@ -2207,6 +2218,7 @@ function buildReport(input) {
     html += '<div class="count-block">' +
       '<div class="num">' + n + "<small>송이</small></div>" +
       '<span class="tier"><i></i>' + rep.tier.name + "</span>" +
+      (d.rawInput.unknownTime ? '<p class="count-note">시지를 뺀 세 자리에서 센 값이에요</p>' : "") +
       "</div>";
     html += '<div class="summary">' + rep.summary + "</div>";
 
@@ -2241,9 +2253,9 @@ function buildReport(input) {
       html += '<div class="poscard ' + (p.flower ? "on" : "off") + '">' +
         '<div class="top">' +
         '<span class="badge">' + (p.branch == null ? "?" : p.branchHan) + "</span>" +
-        "<div><p class=\"who" + (p.flower ? "" : " off") + '">' + p.label + (p.flower ? " · 도화" : " · 봉오리") + "</p>" +
+        "<div><p class=\"who" + (p.flower ? "" : " off") + '">' + p.label + (p.branch == null ? " · 시간 모름" : p.flower ? " · 도화" : " · 봉오리") + "</p>" +
         '<p class="ttl">' + ct.ttl + "</p></div>" +
-        '<span class="tag">' + (p.flower ? "꽃" : "빈 자리") + "</span>" +
+        '<span class="tag">' + (p.branch == null ? "모름" : p.flower ? "꽃" : "빈 자리") + "</span>" +
         "</div>" +
         '<div class="in">' + ct.items.map(function (it) {
           return it.h ? '<span class="sub-h">' + it.h + "</span><p>" + it.t + "</p>" : "<p>" + it.t + "</p>";
