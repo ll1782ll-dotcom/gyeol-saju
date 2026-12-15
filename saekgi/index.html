@@ -2142,7 +2142,7 @@ function skRarity() {
     h += '<div class="sect">';
     h += '<div class="eyebrow"><i>ii</i>매력 여섯 가지</div>';
     h += '<h2 class="h2">나의 매력은 여섯 갈래로 나뉘어요</h2>';
-    h += '<p class="body">여섯 가지로 나눠 보면 <b>' + esc(d.top) + '</b>이 제일 크게 서 있어요. ' + esc(SK_AXIS_NOTE[d.top]) + '이 가장 세게 작용했어요.</p>';
+    h += '<p class="body">여섯 가지로 나눠 보면 <b>' + esc(d.top) + '</b>' + (skHasBatchim(d.top) ? "이" : "가") + ' 제일 크게 서 있어요. ' + esc(SK_AXIS_NOTE[d.top]) + (skHasBatchim(SK_AXIS_NOTE[d.top]) ? "이" : "가") + ' 가장 세게 작용했어요.</p>';
     h += radar(d.scores, d.top);
     var axisHtml = SK_AXES.slice().sort(function (a, b) { return d.scores[b] - d.scores[a]; }).map(function (k) {
       return '<div class="axis' + (k === d.top ? " axis--top" : "") + '"><span class="axis__n">' + k +
@@ -2194,7 +2194,7 @@ function skRarity() {
     h += '<div class="mini"><div class="mini__k">피부결과 분위기</div><div class="mini__t">' + esc(d.season.name) + "의 기운 — " + esc(d.season.line) + "</div>" +
          '<div class="mini__b">바탕 기운은 ' + esc(SK_EL[d.strong].name) + "(" + esc(SK_EL[d.strong].han) + ") — " + esc(SK_EL[d.strong].mood) + " 결이에요. " + esc(ilgan.skin) + "이라, 두꺼운 화장보다 결을 살리는 쪽이 잘 맞아요.</div></div>";
     h += '<div class="mini"><div class="mini__k">남이 기억하는 내 모습</div><div class="mini__t">' + esc(SK_MEMORY[d.top]) + "</div>" +
-         '<div class="mini__b">사람들은 얼굴보다 그 사람의 공기를 기억해요. ' + esc(d.top) + "이 가장 센 사주라, 처음엔 그 인상으로 남고 나중에 얼굴이 떠올라요.</div></div>";
+         '<div class="mini__b">사람들은 얼굴보다 그 사람의 공기를 기억해요. ' + esc(d.top) + (skHasBatchim(d.top) ? "이" : "가") + " 가장 센 사주라, 처음엔 그 인상으로 남고 나중에 얼굴이 떠올라요.</div></div>";
     h += '<div class="mini"><div class="mini__k">외모를 살리는 꾸밈</div><div class="mini__t">' + esc(SK_EL[d.strong].color) + " · " + esc(SK_EL[d.strong].mat) + "</div>" +
          '<div class="mini__b">' + esc(ilgan.deco) + ". 색을 하나만 정하고 나머지는 비워 두면 이 사주의 얼굴이 또렷해져요.</div></div>";
     h += "</div></div>";
@@ -2227,7 +2227,7 @@ function skRarity() {
           '<span class="sal__r" data-rarity-in="' + esc(s.key) + '">…</span></div>' +
           '<div class="sal__b">' + esc(SK_SAL[s.key] ? SK_SAL[s.key].line : "") + "</div></div>";
       }).join("") + "</div>";
-      h += '<p class="body" style="font-size:12px;color:var(--ink-3)">희소도는 1955~1984년 생일 표본을 같은 엔진으로 계산해, 그 신살이 나온 비율이에요. 낮을수록 드문 사주예요.</p>';
+      h += '<p class="body" style="font-size:12px;color:var(--ink-3)">희소도는 1955~1995년 생일을 7일 간격으로 표본 삼아, 같은 엔진으로 그 신살이 나온 비율을 계산한 값이에요. 낮을수록 드문 사주예요.</p>';
     } else {
       h += '<p class="body" style="margin-top:14px">이 사주에는 눈에 띄는 매력 신살이 없어요. 대신 <em>신살 없이도 사람이 남는</em> 쪽이라, 화려함보다 신뢰로 오래 가요.</p>';
     }
