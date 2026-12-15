@@ -154,7 +154,7 @@ mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;p
     linear-gradient(180deg,#241a28 0%,var(--card) 46%,#1a1c27 100%);
   box-shadow:var(--shadow);
 }
-.sheet--plain{background:linear-gradient(180deg,#20222f,#191b25)}
+.sheet--plain{background:linear-gradient(180deg,#20222f,#191b25);margin-top:10px}
 .lead{font-size:13.5px;font-weight:700;color:var(--ink-2);text-align:center;letter-spacing:-.01em}
 .lead b{color:var(--brand);font-weight:800}
 
@@ -207,6 +207,11 @@ mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;p
   background:linear-gradient(135deg,#4b2f74,#6d4a9c);box-shadow:0 10px 24px rgba(75,47,116,.32);
 }
 .fine{margin-top:10px;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.linkbtn{
+  display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:2px 0;
+  font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;
+  border-bottom:1px solid #454a5e;
+}
 
 /* ---------------------------------------------------------------- 구성 */
 .sect{margin:18px 12px 0;padding:18px 18px 20px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
@@ -599,7 +604,7 @@ window.addEventListener("unhandledrejection",function(e){window.__ERR.push("prom
         <p class="prog__txt" id="progTxt2">결과까지 마지막 한 단계예요</p>
         <div class="prog__track"><div class="prog__fill" style="width:66%"></div></div>
       </div>
-      <button class="cta cta--ghost" id="backQ" style="margin-top:12px">질문 다시 고르기</button>
+      <button class="linkbtn" id="backQ">← 질문 다시 고르기</button>
 
       <div class="field">
         <div class="field__row">
@@ -2167,7 +2172,7 @@ function skRarity() {
     h += '<div class="four" style="margin-top:11px">';
     h += '<div class="four__tags"><span class="four__tag">' + esc(ch.strength) + "</span>" +
          '<span class="four__tag">' + esc(d.solar.year + "." + d.solar.month + "." + d.solar.day) + " 양력</span>" +
-         (d.input.isLunar ? '<span class="four__tag">음력 기준</span>' : "") +
+         (d.input.isLunar ? '<span class="four__tag">음력 ' + d.input.year + "." + d.input.month + "." + d.input.day + (d.input.isLeap ? " 윤달" : "") + "</span>" : "") +
          (d.input.unknownTime ? '<span class="four__tag">시지 비움</span>' : '<span class="four__tag">' + esc(skBranchBoth(ch.hourBranch)) + " 시</span>") +
          "</div>";
     h += pillarRows(ch);
@@ -2277,6 +2282,12 @@ function skRarity() {
     else h += "12개월 안에 매력이 크게 터지는 달은 따로 없고, ";
     h += "이성이 꼬이는 달이 " + goodN + "번 들어와요. 절기(節氣)로 월주를 세워 계산했어요.";
     h += "</p>";
+    var stageMonthLine = {
+      solo: "혼자인 지금은, 먼저 다가가도 되는 달을 표시했어요. 표시된 달에는 소개·모임 자리를 한 번 더 나가 보세요.",
+      some: "애매한 사이는 말이 아니라 장면에서 넘어가요. 표시된 달에 한 번 더 만나면 그 거리가 좁혀져요.",
+      dating: "지금 사람과 더 깊어지는 달이에요. 표시된 달에는 같이 있는 시간을 조금 늘려 보세요."
+    }[d.stage];
+    if (stageMonthLine) h += '<p class="body" style="color:var(--rel);font-weight:700">' + esc(stageMonthLine) + "</p>";
     h += '<p class="body" style="font-size:12.5px;color:var(--ink-3)">지금은 ' + esc(nowM.label) + "(" + esc(nowM.gapjaKR) + "월) — " + esc(nowM.tag) + "이에요.</p>";
     h += '<div class="months" style="margin-top:12px">';
     d.months.forEach(function (m) {
