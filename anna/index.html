@@ -396,8 +396,16 @@ textarea:focus { border-color: rgba(224, 56, 95, .7); }
     backdrop-filter: none !important;
   }
   .item p, .concl p { color: #111 !important; }
-  .chapter { break-inside: avoid; page-break-inside: avoid; }
-  .item { break-inside: avoid-page; }
+  .chapter { break-inside: auto; }
+  .item { break-inside: avoid; page-break-inside: avoid; }
+  .r-fact b, .r-fact span, .r-score span, .r-rank, .r-pair, .chap-title, .item h3, .concl h2 { color: #111 !important; }
+  .r-fact { color: #333 !important; }
+  .chap-no, .concl .k, .concl .sig { color: #8c1030 !important; }
+  .concl { background: none !important; padding: 18px 0 0; }
+  .chap-img { display: none !important; }
+  .bars, .gauge, .defrows, .rank3 { break-inside: avoid; }
+  .wonguk { break-inside: avoid; }
+  .r-hero { padding-bottom: 6px; border-bottom: 1px solid #ddd; }
   .badge { color: #7a1130 !important; background: #fff !important; }
   .el-0 { color: #2f6b2a !important; } .el-1 { color: #a02532 !important; } .el-2 { color: #7a5a1f !important; }
   .el-3 { color: #555 !important; } .el-4 { color: #24507f !important; }
