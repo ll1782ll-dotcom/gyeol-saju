@@ -1788,7 +1788,7 @@ OR.E = (function () {
       order.map(function (p) { return p.branchTenGod || '—'; }),
       order.map(function (p) { return p.stage || '—'; })
     ];
-    var h = '<div class="chart"><table><thead><tr><th></th>' +
+    var h = '<div class="chart"><table><thead><tr><th>柱</th>' +
       head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
     var labels = ['천간', '지지', '십신', '지신', '운성'];
     for (var i = 0; i < rows.length; i++) {
@@ -1979,8 +1979,8 @@ OR.R = (function () {
 
     var monthsCh = [
       '열두 달을 세어 보면 ' + best[0].m + '월이 ' + best[0].score + '으로 가장 높고, ' + best[1].m + '월이 ' + best[1].score + '으로 뒤를 이어. ' + low[0].m + '월은 ' + low[0].score + '으로 가장 낮아.',
-      best[0].m + '월(' + ms2.b + ')은 ' + ms2.t + OR.J.cop(ms2.t) + '. ' + ms2.p + ' 이 달의 기운은 ' + best[0].god + '으로 들어와.' + ' 이 달에 ' + (g5(s.god) === '재성' ? '돈과 관련된 결정을 하나' : g5(s.god) === '관성' ? '보고와 평가를 하나' : '미뤄 둔 시작 하나') + '를 잡아.',
-      low[0].m + '월은 ' + ml.t + OR.J.cop(ml.t) + '. ' + ml.p + ' 낮은 달이라고 모든 것이 막히는 건 아니야. 새로 벌이지 않고 하던 일을 확인하는 데 쓰면 오히려 남는 달이야.',
+      best[0].m + '월(' + ms2.b + ')이야. ' + ms2.p + ' 이 달의 기운은 ' + best[0].god + '으로 들어와.' + ' 이 달에 ' + (g5(s.god) === '재성' ? '돈과 관련된 결정을 하나' : g5(s.god) === '관성' ? '보고와 평가를 하나' : '미뤄 둔 시작 하나') + '를 잡아.',
+      low[0].m + '월(' + ml.b + ')이야. ' + ml.p + ' 낮은 달이라고 모든 것이 막히는 건 아니야. 새로 벌이지 않고 하던 일을 확인하는 데 쓰면 오히려 남는 달이야.',
       '전체를 보면 상반기에 ' + (best[0].m <= 6 ? '기회가 몰려' : '정리가 필요하고') + ', 하반기에 ' + (best[0].m > 6 ? '기회가 몰려' : '마무리가 필요해') + '. 한 해를 반으로 나눠 계획을 한 번 다시 세우면 흐름을 놓치지 않아.'
     ];
 
