@@ -179,7 +179,8 @@ a{color:inherit}
 .field select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);
   background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .date3{display:flex;align-items:center;gap:5px}
-.date3 input{text-align:center;padding:11px 4px}
+.date3 input{text-align:center;padding:11px 2px;min-width:0;flex:1 1 0;font-variant-numeric:tabular-nums}
+.date3 input#me-y,.date3 input#p-y{flex:1.25 1 0}
 .date3 .unit{font-size:12px;color:var(--mute);flex:0 0 auto}
 .fhelp{font-size:11px;color:var(--mute);line-height:1.5}
 .seg{display:flex;gap:6px;margin-top:2px}
@@ -1562,7 +1563,7 @@ OR.E = (function () {
   function todayJDN(d) {
     d = d || new Date();
     var kst = new Date(d.getTime() + 9 * 3600 * 1000);
-    return Math.floor(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()) / 86400000);
+    return ymdToJDN(kst.getUTCFullYear(), kst.getUTCMonth() + 1, kst.getUTCDate());
   }
   function dayGanjiOfJDN(jdn) { return mod(jdn + 17, 60); }
 
