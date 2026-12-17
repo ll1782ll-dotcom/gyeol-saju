@@ -1798,8 +1798,8 @@ OR.E = (function () {
     if (diff === 0) { kind = 'same'; t = '같은 기운끼리 만난 사이'; }
     else if (diff === 1) { kind = 'a2b'; t = '내가 그 사람을 키우는 사이'; }
     else if (diff === 4) { kind = 'b2a'; t = '그 사람이 나를 키우는 사이'; }
-    else if (diff === 3) { kind = 'a2b-geuk'; t = '내가 그 사람을 다루는 사이'; }
-    else { kind = 'b2a-geuk'; t = '그 사람이 나를 다루는 사이'; }
+    else if (diff === 3) { kind = 'a2b-geuk'; t = '내가 그 사람을 끌고 가는 사이'; }
+    else { kind = 'b2a-geuk'; t = '그 사람이 나를 끌고 가는 사이'; }
     var rel = [];
     [a.pillars[1], a.pillars[2], a.pillars[3]].forEach(function (pa) {
       [b.pillars[1], b.pillars[2], b.pillars[3]].forEach(function (pb) {
@@ -2568,7 +2568,12 @@ OR.R3 = (function () {
     var b = E.pairBond(c, p);
     var dc = OR.DAY[c.dayStem], dp = OR.DAY[p.dayStem];
     var bond = OR.BOND[b.kind] || OR.BOND.same;
-    var relTxt = b.rels.length ? b.rels.map(function (r) { return r.a + '와 ' + r.b + '가 ' + r.rel.map(function (x) { return OR.REL[x]; }).join('·'); }).join(', ') : '크게 부딪히는 자리 없이 놓여';
+    var tieN = b.rels.filter(function (r) { return r.rel.indexOf('육합') >= 0 || r.rel.indexOf('삼합') >= 0; }).length;
+    var clashN = b.rels.filter(function (r) { return r.rel.indexOf('충') >= 0 || r.rel.indexOf('형') >= 0; }).length;
+    var relTxt = b.rels.length
+      ? '두 사람의 지지 여섯 자리를 겹쳐 보면 묶이는 자리 ' + tieN + '개, 어긋나는 자리 ' + clashN + '개가 보여. ' +
+        (tieN > clashN ? '묶이는 쪽이 더 많아서 곁에 있으면 편안함이 먼저 와.' : clashN > tieN ? '어긋나는 쪽이 더 많아서 가까워질수록 서로의 다름이 또렷해져.' : '묶이는 자리와 어긋나는 자리가 비슷해서, 어느 쪽으로 기울지가 두 사람의 몫이야.')
+      : '크게 부딪히는 자리 없이 놓여';
     var s = E.seun(c, y), sp = E.seun(p, y);
     var who = p.profile.name || '그 사람';
     var clash = b.rels.some(function (r) { return r.rel.indexOf('충') >= 0; });
@@ -2593,7 +2598,7 @@ OR.R3 = (function () {
             if (r.indexOf('삼합') >= 0) return '띠로 보면 같은 편에 서는 자리라 목표가 같을 때 힘이 커져.';
             return '띠로는 크게 묶이지도 부딪히지도 않아. 두 사람이 만드는 방식이 더 중요해.';
           })()
-        ], '너는 ' + dc.who + ', 그 사람은 ' + dp.who + '야.'),
+        ], '띠로 보면 ' + c.animal + '띠와 ' + p.animal + '띠야. 띠는 큰 결, 여덟 글자는 세밀한 결이야.'),
         ch('두 사람의 속도', [
           dc.love + ' ' + dp.love,
           (b.kind === 'same' ? '둘 다 마음이 움직이면 빠른 편이라 관계가 급하게 깊어질 수 있어. 한 번씩 멈춰서 서로의 속도를 확인해.' : '한 사람이 앞서고 한 사람이 멈추면 서운함이 쌓여. 좋아하는 마음의 크기와 가까워지는 속도는 다른 문제야.'),
@@ -3047,6 +3052,8 @@ OR.X = (function () {
         if (MAP[k].re.test(heading)) {
           var pool = POOL[MAP[k].pool];
           var key = MAP[k].pool;
+          /* 두 사람 풀이에는 혼자 사는 이야기를 붙이지 않는다 */
+          if (key === 'people' && /^(gunghap|reunion|crush)$/.test(rd.id)) break;
           if ((key === 'season' || key === 'daewun') && used[key]) break;
           /* 같은 풀이 안에서 같은 문단을 두 번 쓰지 않는다 */
           var idx = E.hash(rd.id + '|' + heading + '|' + (used[key] || 0)) % pool.length;
