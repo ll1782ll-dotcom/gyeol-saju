@@ -407,6 +407,262 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<header class="top" id="top">
+  <div class="topbar">
+    <button class="brand" data-go="home" aria-label="오라운 첫 화면">
+      <span class="bmark">五</span>
+      <span class="btxt"><span class="bname">오라운</span><span class="bsub">아직 읽지 않은, 당신의 인생서</span></span>
+    </button>
+    <button class="mebtn" id="btn-me">내 사주 정보</button>
+  </div>
+  <nav class="nav" id="nav" aria-label="1차 메뉴">
+    <button class="navi on" data-cat="all">전체</button>
+    <button class="navi" data-cat="unse">운세</button>
+    <button class="navi" data-cat="saju">사주</button>
+    <button class="navi" data-cat="tojeong">토정비결</button>
+    <button class="navi" data-cat="gunghap">궁합</button>
+    <button class="navi" data-cat="tarot">타로</button>
+    <button class="navi" data-cat="zodiac">띠별</button>
+    <button class="navi" data-cat="star">별자리</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ======================================================= 첫 화면 -->
+  <section class="view" id="view-home">
+    <div class="hero" id="hero">
+      <div class="slides" id="slides"></div>
+      <button class="harrow prev" id="hprev" aria-label="이전 슬라이드">‹</button>
+      <button class="harrow next" id="hnext" aria-label="다음 슬라이드">›</button>
+      <div class="dots" id="hdots"></div>
+    </div>
+
+    <section class="block quick">
+      <div class="bhead"><h2>오늘의 무료 운세</h2><span class="tag">전부 무료</span></div>
+      <div class="quickrow" id="quickrow"></div>
+    </section>
+
+    <section class="block">
+      <div class="bhead"><h2>오라운 인기사주</h2><span class="tag hot">HOT</span></div>
+      <div class="hotrow" id="hotrow"></div>
+    </section>
+
+    <section class="block branches">
+      <div class="bhead">
+        <div class="htwo"><span class="num">壹 · 今日</span><h2>오늘의 갈래</h2></div>
+        <p class="bdesc">매일 새로 열리는 일곱 갈래의 운명</p>
+      </div>
+      <div class="branchlist" id="branchlist"></div>
+    </section>
+
+    <section class="block webtoonblock">
+      <div class="bhead">
+        <div class="htwo"><span class="num">貳 · 畫</span><h2>웹툰으로 보는 사주</h2></div>
+        <p class="bdesc">한 컷씩 넘기며 읽는 나의 인생서</p>
+      </div>
+      <div class="eprow" id="eprow"></div>
+    </section>
+
+    <section class="block spiritsblock">
+      <div class="bhead"><h2>내게 맞는 신령 찾기</h2></div>
+      <p class="bdesc">여섯 신령이 각자의 방식으로 네 이야기를 읽어.</p>
+      <div class="spiritrow" id="spiritrow"></div>
+    </section>
+
+    <p class="tiny">운세 콘텐츠는 재미와 참고를 위한 것입니다.</p>
+  </section>
+
+  <!-- ======================================================= 풀이 결과 -->
+  <section class="view" id="view-read" hidden></section>
+
+  <!-- ======================================================= 타로 뽑기 -->
+  <section class="view" id="view-pick" hidden>
+    <div class="pickwrap">
+      <p class="pickkicker" id="pickkicker">塔 羅</p>
+      <h2 class="picktitle" id="picktitle">카드를 뽑아 주세요</h2>
+      <p class="picksub" id="picksub">마음이 가는 카드를 누르세요. 카드를 누르면 뒤집혀요.</p>
+      <div class="deck" id="deck"></div>
+      <div class="pickfoot">
+        <button class="btn ghost" id="btn-shuffle">다시 섞기</button>
+        <button class="btn primary" id="btn-draw" disabled>뽑은 카드로 보기</button>
+      </div>
+      <button class="linkback" data-go="home">돌아가기</button>
+    </div>
+  </section>
+
+  <!-- ======================================================= 웹툰 읽기 -->
+  <section class="view" id="view-webtoon" hidden></section>
+
+  <!-- ======================================================= 신령 소개 -->
+  <section class="view" id="view-spirit" hidden></section>
+
+</main>
+
+<footer class="foot">
+  <div class="fbrand">오라운</div>
+  <p>재미와 참고를 위한 운세 콘텐츠입니다. 중요한 결정은 의료진·전문가와 상의하세요.</p>
+  <p class="fmeta">© 2026 오라운 · 무료로 읽는 사주</p>
+</footer>
+
+<!-- ========================================================= 내 정보 -->
+<div class="modal" id="m-me" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-me-h">
+    <div class="mhead">
+      <h3 id="m-me-h">내 사주 정보</h3>
+      <p>사주 · 토정비결 · 오늘의 운세는 이 정보로 풀이해요. 한 번만 넣으면 이 기기에 저장돼요.</p>
+    </div>
+    <div class="mbody">
+      <label class="field">
+        <span class="flabel">이름</span>
+        <input type="text" id="me-name" placeholder="홍길동" autocomplete="off" maxlength="12">
+        <span class="fhelp">안 넣어도 괜찮아요. 넣으면 풀이를 시작할 때 이름을 불러 드려요.</span>
+      </label>
+      <div class="field">
+        <span class="flabel">생년월일</span>
+        <div class="date3">
+          <input type="tel" id="me-y" placeholder="1995" inputmode="numeric" maxlength="4" aria-label="년">
+          <span class="unit">년</span>
+          <input type="tel" id="me-m" placeholder="5" inputmode="numeric" maxlength="2" aria-label="월">
+          <span class="unit">월</span>
+          <input type="tel" id="me-d" placeholder="17" inputmode="numeric" maxlength="2" aria-label="일">
+          <span class="unit">일</span>
+        </div>
+        <div class="seg" id="me-cal">
+          <button data-v="solar" class="on">양력</button>
+          <button data-v="lunar">음력</button>
+          <button data-v="leap">음력 윤달</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel">성별</span>
+        <div class="seg" id="me-gender">
+          <button data-v="f" class="on">여성</button>
+          <button data-v="m">남성</button>
+        </div>
+      </div>
+      <label class="field">
+        <span class="flabel">태어난 시</span>
+        <select id="me-hour">
+          <option value="u" selected>모름</option>
+          <option value="0">자시 23:30~01:30</option>
+          <option value="1">축시 01:30~03:30</option>
+          <option value="2">인시 03:30~05:30</option>
+          <option value="3">묘시 05:30~07:30</option>
+          <option value="4">진시 07:30~09:30</option>
+          <option value="5">사시 09:30~11:30</option>
+          <option value="6">오시 11:30~13:30</option>
+          <option value="7">미시 13:30~15:30</option>
+          <option value="8">신시 15:30~17:30</option>
+          <option value="9">유시 17:30~19:30</option>
+          <option value="10">술시 19:30~21:30</option>
+          <option value="11">해시 21:30~23:30</option>
+        </select>
+        <span class="fhelp">모르면 그대로 두세요. 풀이가 조금 간단해질 뿐이에요.</span>
+      </label>
+      <p class="err" id="me-err" hidden></p>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost" id="me-close">닫기</button>
+      <button class="btn primary" id="me-save">저장하기</button>
+    </div>
+    <p class="mnote">입력한 정보는 이 기기의 브라우저에만 저장돼요. 서버로 보내지 않아요.</p>
+  </div>
+</div>
+
+<!-- ======================================================= 상대 정보 -->
+<div class="modal" id="m-partner" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-p-h">
+    <div class="mhead">
+      <h3 id="m-p-h">상대의 사주 정보</h3>
+      <p id="p-lead">두 사람의 여덟 글자를 겹쳐 봐요. 이 정보도 이 기기에만 저장돼요.</p>
+    </div>
+    <div class="mbody">
+      <label class="field">
+        <span class="flabel">이름</span>
+        <input type="text" id="p-name" placeholder="그 사람" autocomplete="off" maxlength="12">
+      </label>
+      <div class="field">
+        <span class="flabel">생년월일</span>
+        <div class="date3">
+          <input type="tel" id="p-y" placeholder="1994" inputmode="numeric" maxlength="4" aria-label="년">
+          <span class="unit">년</span>
+          <input type="tel" id="p-m" placeholder="8" inputmode="numeric" maxlength="2" aria-label="월">
+          <span class="unit">월</span>
+          <input type="tel" id="p-d" placeholder="3" inputmode="numeric" maxlength="2" aria-label="일">
+          <span class="unit">일</span>
+        </div>
+        <div class="seg" id="p-cal">
+          <button data-v="solar" class="on">양력</button>
+          <button data-v="lunar">음력</button>
+          <button data-v="leap">음력 윤달</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel">성별</span>
+        <div class="seg" id="p-gender">
+          <button data-v="m" class="on">남성</button>
+          <button data-v="f">여성</button>
+        </div>
+      </div>
+      <label class="field">
+        <span class="flabel">태어난 시</span>
+        <select id="p-hour">
+          <option value="u" selected>모름</option>
+          <option value="0">자시 23:30~01:30</option>
+          <option value="1">축시 01:30~03:30</option>
+          <option value="2">인시 03:30~05:30</option>
+          <option value="3">묘시 05:30~07:30</option>
+          <option value="4">진시 07:30~09:30</option>
+          <option value="5">사시 09:30~11:30</option>
+          <option value="6">오시 11:30~13:30</option>
+          <option value="7">미시 13:30~15:30</option>
+          <option value="8">신시 15:30~17:30</option>
+          <option value="9">유시 17:30~19:30</option>
+          <option value="10">술시 19:30~21:30</option>
+          <option value="11">해시 21:30~23:30</option>
+        </select>
+      </label>
+      <p class="err" id="p-err" hidden></p>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost" id="p-close">취소</button>
+      <button class="btn primary" id="p-save">이 정보로 보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================= 저장된 정보 확인 -->
+<div class="modal" id="m-ask" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="m-ask-h">
+    <div class="mhead">
+      <h3 id="m-ask-h">입력된 생년월일로 볼까요?</h3>
+      <p id="ask-who"></p>
+    </div>
+    <div class="mfoot col">
+      <button class="btn primary" id="ask-yes">예, 이 정보로 볼게요</button>
+      <button class="btn ghost" id="ask-other">다른 생년월일 입력하기</button>
+      <button class="btn plain" id="ask-cancel">취소</button>
+    </div>
+    <p class="mnote">다른 생년월일로 보면 이번 한 번만 쓰고, 저장된 내 정보는 그대로 둬요.</p>
+  </div>
+</div>
+
+<!-- ======================================================= 띠 · 별자리 고르기 -->
+<div class="modal" id="m-pick2" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-pick2-h">
+    <div class="mhead">
+      <h3 id="m-pick2-h">띠 고르기</h3>
+      <p id="pick2-lead">내 띠가 기본이에요. 친구 띠도 눌러서 볼 수 있어요.</p>
+    </div>
+    <div class="pickgrid" id="pick2-grid"></div>
+    <div class="mfoot">
+      <button class="btn ghost" id="pick2-close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
 <noscript><p style="padding:40px 20px;text-align:center;font-family:serif">
 이 페이지는 생년월일을 브라우저에서 직접 셈합니다. 스크립트를 켜 주세요.</p></noscript>
 <script>
