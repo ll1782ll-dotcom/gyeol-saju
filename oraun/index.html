@@ -3141,6 +3141,7 @@ OR.X.qa = function (rd, c) {
     S.view = name;
     window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
+  function mark(s) { return String(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>'); }
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.hidden = false;
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 1900);
@@ -3367,7 +3368,7 @@ OR.X.qa = function (rd, c) {
     }
     if (rd.remember) {
       h += '<p class="subhead">必 記 · 꼭 기억할 것</p><div class="remember">' +
-        rd.remember.map(function (r) { return '<div class="rem"><p class="rt">' + r.t + '</p><p class="rp">' + OR.R.mark(r.p) + '</p></div>'; }).join('') + '</div>';
+        rd.remember.map(function (r) { return '<div class="rem"><p class="rt">' + r.t + '</p><p class="rp">' + mark(r.p) + '</p></div>'; }).join('') + '</div>';
     }
     if (rd.doing) {
       var dd = [['오늘', rd.doing.today], ['이번 주', rd.doing.week], ['이번 달', rd.doing.month]];
