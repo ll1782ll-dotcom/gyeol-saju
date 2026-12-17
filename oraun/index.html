@@ -2163,6 +2163,8 @@ OR.R = (function () {
       if (r.indexOf('충') >= 0) bad.push(OR.ZODIAC[i].a);
     }
     var now = new Date(Date.now() + 9 * 3600 * 1000);
+    var msAll = E.months(c, y), msNow = msAll[now.getUTCMonth()];
+    var bestDay = msAll.slice().sort(function (a, b2) { return b2.score - a.score; })[0];
     return {
       id: 'zodiac', han: '干 支', label: '띠별 운세', spirit: '도리',
       name: nm(c), hook: [z.a + '띠의 오늘', scoreV >= 82 ? '흐름이 열려 있어' : scoreV >= 70 ? '고르게 흘러' : '조금 느린 하루'],
@@ -2187,6 +2189,15 @@ OR.R = (function () {
           OR.DAYL.money[OR.G5[god]],
           '일은 ' + (z.a === '소' || z.a === '개' ? '맡은 것을 끝까지 하는 쪽이 맞아. 오늘 하나를 마무리하면 다음이 편해져.' : z.a === '말' || z.a === '호랑이' ? '속도가 붙는 날이야. 다만 마무리를 남기고 달려.' : '순서대로 처리하면 무리 없이 지나가.'),
           '오늘의 지수는 ' + scoreV + '이야. ' + (scoreV >= 82 ? '흐름이 좋으니 미뤄 둔 일 하나를 처리해.' : scoreV >= 70 ? '무난하니 하나만 끝내.' : '느린 날이니 정리에 쓰면 남는 게 있어.')
+        ]),
+        ch('이번 달의 결', [
+          '이번 달 흐름은 ' + msNow.m + '월 기준으로 ' + msNow.score + '이야. ' + msNow.line,
+          '이 달에 좋은 달은 ' + bestDay.m + '월로 ' + bestDay.score + '이야. 그 무렵에 중요한 일을 몰아 두면 편해.'
+        ]),
+        ch('띠와 여덟 글자', [
+          '태어난 해의 자리 ' + z.han + '는 띠를 정하고, 그 위에 태어난 달과 날의 글자가 겹쳐져 지금의 너를 만들어. 띠는 큰 결, 여덟 글자는 세밀한 결이야.',
+          '네 여덟 글자의 일간은 ' + E.STEM_HAN[c.dayStem] + '(' + E.STEM_KR[c.dayStem] + ')이고 바탕은 ' + d.who + '야. ' + d.good + '이 강점이고 ' + d.care + '이 숙제야. 띠의 성향과 사주의 바탕은 같은 곳을 가리킬 때도, 다른 곳을 가리킬 때도 있어.',
+          '그래서 같은 ' + z.a + '띠라도 사람마다 다르게 보여. 띠 하나로 사람을 단정하지 않는 이유가 여기에 있어.'
         ]),
         ch('조심할 것', [
           z.care + ' — 이 버릇이 오늘 특히 나오기 쉬워. 한 번만 알아차리면 하루가 달라져.',
@@ -2234,6 +2245,8 @@ OR.R = (function () {
     var god = tenGod(c.dayStem, stem);
     var scoreV = E.score('s' + si + '|' + jdn, 60, 95);
     var d = OR.DAY[c.dayStem];
+    var yS = new Date(Date.now() + 9 * 3600 * 1000).getUTCFullYear();
+    var msNowS = E.months(c, yS)[new Date(Date.now() + 9 * 3600 * 1000).getUTCMonth()];
     return {
       id: 'star', han: '星 座', label: '별자리 운세', spirit: '성하도령',
       name: nm(c), hook: [st.n + '의 오늘', scoreV >= 82 ? '안정 속에서 시도할 때' : '말과 속도를 아낄 때'],
@@ -2257,6 +2270,10 @@ OR.R = (function () {
         ch('관계', [
           '가까운 사이에서는 ' + (scoreV >= 82 ? '표현이 잘 통하는 날이야. 미뤄 둔 말을 꺼내기 좋아.' : '말수를 조금 줄이면 편해져. 듣는 쪽으로 쓰면 관계가 부드러워져.'),
           d.love
+        ]),
+        ch('이번 달의 결', [
+          '이번 달 흐름은 ' + msNowS.m + '월 기준으로 ' + msNowS.score + '이야. ' + msNowS.line,
+          '별자리는 하루의 방향을 보여 주고, 사주는 그 방향이 어디로 이어지는지를 보여 줘. 이번 달은 그 둘을 겹쳐서 보면 좋아.'
         ]),
         ch('일과 돈', [
           '일은 ' + (scoreV >= 82 ? '시도한 것이 눈에 들어오는 날이야. 보여 줄 것을 준비해 뒀다면 꺼내.' : '새로 벌이기보다 확인하는 쪽이 좋아. 실수를 줄이는 게 성과야.'),
