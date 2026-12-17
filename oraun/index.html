@@ -1641,6 +1641,12 @@ OR.E = (function () {
   function ganjiKR(idx) { return STEM_KR[idx % 10] + BR_KR[idx % 12]; }
   function ganjiHan(idx) { return STEM_HAN[idx % 10] + BR_HAN[idx % 12]; }
 
+  /* 풀이의 기준 해 — 10월이 지나면 다음 해로 넘어간다(남은 달을 지난 달로 권하지 않게) */
+  function planYear() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + (d.getUTCMonth() + 1 >= 10 ? 1 : 0);
+  }
+
   /* 오늘(한국) 날짜의 일진. 1970-01-01 = 신사(17) */
   function todayJDN(d) {
     d = d || new Date();
@@ -1845,7 +1851,7 @@ OR.E = (function () {
   }
 
   return {
-    chart: chart, who: who, daewun: daewun, daewunAt: daewunAt, seun: seun, months: months,
+    planYear: planYear, chart: chart, who: who, daewun: daewun, daewunAt: daewunAt, seun: seun, months: months,
     chartTable: chartTable, pairBond: pairBond, todayJDN: todayJDN, dayGanjiOfJDN: dayGanjiOfJDN,
     yearGanji: yearGanji, monthStemFor: monthStemFor, ganjiKR: ganjiKR, ganjiHan: ganjiHan,
     pillarKR: pillarKR, pillarHan: pillarText, score: score, pick: pick, hash: hash,
@@ -1885,7 +1891,7 @@ OR.R = (function () {
 
   /* ================================================================ 신년 */
   function year(c, y) {
-    y = y || (new Date().getFullYear() + 1);
+    y = y || E.planYear();
     var s = E.seun(c, y), yg = OR.YGOD[s.god], d = OR.DAY[c.dayStem], st = OR.STRENGTH[c.strength];
     var ms = E.months(c, y);
     var best = ms.slice().sort(function (a, b) { return b.score - a.score; });
@@ -2118,7 +2124,7 @@ OR.R = (function () {
 
   /* ============================================================ 토정비결 */
   function tojeong(c, y) {
-    y = y || (new Date().getFullYear() + 1);
+    y = y || E.planYear();
     var g = OR.TOJEONG[(c.dayIdx * 7 + c.monthBranch * 5 + y) % OR.TOJEONG.length];
     var s = E.seun(c, y), ms = E.months(c, y);
     var best = ms.slice().sort(function (a, b) { return b.score - a.score; });
@@ -2190,7 +2196,7 @@ OR.R = (function () {
 
   /* ================================================================ 띠별 */
   function zodiac(c, animalIdx, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     if (animalIdx == null) animalIdx = c.yearBranch;
     var z = OR.ZODIAC[animalIdx];
     var jdn = E.todayJDN(), idx = E.dayGanjiOfJDN(jdn), branch = idx % 12;
@@ -2289,7 +2295,7 @@ OR.R = (function () {
     var god = tenGod(c.dayStem, stem);
     var scoreV = E.score('s' + si + '|' + jdn, 60, 95);
     var d = OR.DAY[c.dayStem];
-    var yS = new Date(Date.now() + 9 * 3600 * 1000).getUTCFullYear();
+    var yS = E.planYear();
     var msNowS = E.months(c, yS)[new Date(Date.now() + 9 * 3600 * 1000).getUTCMonth()];
     return {
       id: 'star', han: '星 座', label: '별자리 운세', spirit: '성하도령',
@@ -2348,7 +2354,7 @@ OR.R = (function () {
 
   /* ================================================================ 이직 */
   function move(c, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var s = E.seun(c, y), ms = E.months(c, y);
     var best = ms.slice().sort(function (a, b) { return b.score - a.score; });
     var low = ms.slice().sort(function (a, b) { return a.score - b.score; });
@@ -2417,7 +2423,7 @@ OR.R = (function () {
 
   /* ================================================================ 승진 */
   function promo(c, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var s = E.seun(c, y), ms = E.months(c, y);
     var best = ms.slice().sort(function (a, b) { return b.score - a.score; });
     var low = ms.slice().sort(function (a, b) { return a.score - b.score; });
@@ -2483,7 +2489,7 @@ OR.R3 = (function () {
 
   /* ============================================================ 정통 사주 */
   function life(c, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var d = OR.DAY[c.dayStem], st = OR.STRENGTH[c.strength];
     var now = new Date(Date.now() + 9 * 3600 * 1000).getUTCFullYear();
     var age = now - c.solar.year + 1;
@@ -2594,7 +2600,7 @@ OR.R3 = (function () {
 
   /* ================================================================ 궁합 */
   function gunghap(c, p, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var b = E.pairBond(c, p);
     var dc = OR.DAY[c.dayStem], dp = OR.DAY[p.dayStem];
     var bond = OR.BOND[b.kind] || OR.BOND.same;
@@ -2618,7 +2624,7 @@ OR.R3 = (function () {
       score: b.score, scoreLabel: '궁합 지수',
       chapters: [
         ch('관계의 결', [
-          '너는 ' + dc.who + ', ' + who + '은 ' + dp.who + '야. ' + b.text + '.',
+          '너는 ' + dc.who + ', ' + who + OR.J.eun(who) + ' ' + dp.who + OR.J.cop(dp.who) + '. ' + b.text + OR.J.cop(b.text) + '.',
           bond[0], bond[1],
           '사주 자리로는 ' + relTxt + '. 좋고 나쁨보다 어디서 묶이고 어디서 부딪히는지를 보는 표시야.',
           '두 사람의 띠는 ' + c.animal + '띠와 ' + p.animal + '띠야. ' + (function () {
@@ -2685,7 +2691,7 @@ OR.R3 = (function () {
 
   /* ============================================================= 재회신점 */
   function reunion(c, p, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var b = E.pairBond(c, p);
     var dc = OR.DAY[c.dayStem], dp = OR.DAY[p.dayStem];
     var bond = OR.BOND[b.kind] || OR.BOND.same;
@@ -2703,11 +2709,11 @@ OR.R3 = (function () {
       score: b.score, scoreLabel: '남은 인연',
       chapters: [
         ch('남은 실', [
-          '너는 ' + dc.who + ', ' + who + '은 ' + dp.who + '야. ' + b.text + '.',
+          '너는 ' + dc.who + ', ' + who + OR.J.eun(who) + ' ' + dp.who + OR.J.cop(dp.who) + '. ' + b.text + OR.J.cop(b.text) + '.',
           bond[0],
           tie ? '사주 자리에 묶이는 자리가 남아 있어. 완전히 끊긴 사이는 아니야. 다만 실이 남아 있다는 것과 다시 만난다는 것은 달라.' : '사주 자리에 묶이는 힘이 크지 않아. 다시 이어지려면 누군가 먼저 움직여야 해.',
           clash ? '부딪히는 자리도 함께 있어. 그 자리가 그대로면 다시 만나도 같은 곳에서 부딪혀. 달라질 방식을 먼저 정하는 게 먼저야.' : '부딪히는 자리가 크지 않아서, 다시 만나면 예전보다 편할 수 있어. 다만 편한 것과 가까운 것은 달라.'
-        ], '너는 ' + dc.who + ', 그 사람은 ' + dp.who + '야.'),
+        ], '남은 인연 지수 ' + b.score + ' — 숫자보다 중요한 건 대화가 이어지는지야.'),
         ch(who + '의 지금 마음', [
           dp.p1,
           '올해 ' + who + '에게는 ' + sp.god + '의 기운이 들어와. ' + (sp.god === '정관' || sp.god === '편관' ? '책임과 자리가 정리되는 해라 관계보다 자기 자리에 마음이 가 있어.' : sp.god === '정인' || sp.god === '편인' ? '안으로 정리하는 해라 사람을 새로 들이기보다 혼자 생각하는 시간이 많아.' : sp.god === '비견' || sp.god === '겁재' ? '자기 편을 세우는 해라 주변 사람이 늘었어. 그 사이에 네 자리가 흐려졌을 수 있어.' : '움직이는 해라 밖으로 나가는 일이 늘었어. 연락이 늦은 이유가 마음이 아니라 일정일 수도 있어.'),
@@ -2770,7 +2776,7 @@ OR.R3 = (function () {
 
   /* =========================================================== 속마음신점 */
   function crush(c, p, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var b = E.pairBond(c, p);
     var dc = OR.DAY[c.dayStem], dp = OR.DAY[p.dayStem];
     var bond = OR.BOND[b.kind] || OR.BOND.same;
@@ -2789,7 +2795,7 @@ OR.R3 = (function () {
           dp.p1,
           '그 사람의 바탕은 ' + dp.who + OR.J.cop(dp.who) + '. ' + dp.good + OR.J.eul(dp.good) + ' 가진 사람이라 ' + (b.kind === 'b2a' ? '네가 기대는 것보다 네가 앞서는 모습에 끌릴 수 있어.' : '자기 자리를 지키는 사람에게 마음이 열려.') + ' ' + dp.care + OR.J.ga(dp.care) + ' 나올 때는 마음이 흔들리는 신호야.',
           '올해 그 사람에게는 ' + sp.god + '의 기운이 들어와. ' + (sp.god === '정관' || sp.god === '편관' ? '일과 책임이 커지는 해라 관계에 쓰는 시간이 줄었을 수 있어.' : sp.god === '정인' || sp.god === '편인' ? '혼자 정리하는 해라 다가가는 속도를 낮추는 게 좋아.' : sp.god === '식신' || sp.god === '상관' ? '표현이 살아나는 해라 대화가 잘 통할 수 있어.' : '사람을 만나는 해라 만남의 폭이 넓어졌어. 그만큼 네 자리가 흐려지지 않게 해.')
-        ], '그 사람은 ' + dp.who + '야.'),
+        ], '그 사람은 ' + dp.who + OR.J.cop(dp.who) + '.'),
         ch('지금 마음', [
           '마음은 말보다 행동에 먼저 나타나. 연락의 간격, 만남을 잡는 쪽이 누구인지, 대화에서 무엇을 물어보는지가 답을 갖고 있어.',
           bond[0],
@@ -2845,7 +2851,7 @@ OR.R3 = (function () {
   };
 
   function tarot(c, cards, kind, p, y) {
-    y = y || new Date().getFullYear();
+    y = y || E.planYear();
     var sp = SPREAD[kind] || SPREAD.saju;
     var d = OR.DAY[c.dayStem], s = E.seun(c, y);
     var rows = cards.map(function (card, i) {
@@ -2913,7 +2919,7 @@ OR.R3 = (function () {
   function webtoon(c) {
     var d = OR.DAY[c.dayStem];
     var n = nm(c) || '너';
-    var s = E.seun(c, new Date(Date.now() + 9 * 3600 * 1000).getUTCFullYear() + 1);
+    var s = E.seun(c, E.planYear());
     return [
       { ep: 1, t: '너의 간절함이 나를 불렀다',
         panels: [
@@ -3163,10 +3169,10 @@ OR.X.qa = function (rd, c) {
     out.push({ q: '이 사람과 속도를 맞추려면 어떻게 해?',
       a: '두 사람이 함께 정할 일과 혼자 정할 일을 먼저 나눠 봐. ' + (rd.bond && rd.bond.kind === 'a2b' ? '네가 앞서는 자리라, 결정을 넘기지 말고 함께 정하는 자리를 만들어.' : '서로 속도가 다르니, 결정의 시한을 미리 정해 두면 덜 부딪혀.') });
     out.push({ q: '우리가 제일 자주 부딪히는 건 뭐야?',
-      a: (rd.bond ? (rd.bond.rels.length ? rd.bond.rels[0].rel.map(function (x) { return OR.REL[x]; }).join('·') : '겉으로 크게 부딪히는 자리') : '말의 속도') + '에서 시작돼. 사주 자리로 보이니, 그 장면이 나올 때 한 박자 쉬면 절반이 풀려.' });
+      a: '두 사람 사이의 ' + (rd.bond && rd.bond.rels.length ? rd.bond.rels[0].rel.map(function (x) { return OR.REL[x]; }).join('·') : '말의 속도') + '에서 시작돼. 사주 자리로 보이니, 그 장면이 나올 때 한 박자 쉬면 절반이 풀려.' });
   } else if (id === 'reunion') {
     out.push({ q: '우리는 어디서 엇갈렸던 거야?',
-      a: '성격이 아니라 장면이야. ' + (rd.bond && rd.bond.rels.length ? '두 사람 사주에 ' + rd.bond.rels[0].rel.map(function (x) { return OR.REL[x]; }).join('·') + ' 자리가 있어. 그 자리가 나오는 대화에서 서로 다르게 들었을 가능성이 커.' : '부딪히는 자리가 크지 않아서, 그때의 상황이 더 컸을 가능성이 커.') + ' 그 장면을 한 번 짚으면 반복이 끊겨.' });
+      a: '성격이 아니라 장면이야. ' + (rd.bond && rd.bond.rels.length ? '두 사람 사주에 ' + rd.bond.rels[0].rel.map(function (x) { return OR.REL[x]; }).join('·') + '가 보여. 그 자리가 나오는 대화에서 서로 다르게 들었을 가능성이 커.' : '부딪히는 자리가 크지 않아서, 그때의 상황이 더 컸을 가능성이 커.') + ' 그 장면을 한 번 짚으면 반복이 끊겨.' });
     out.push({ q: '다시 만나면 또 같은 데서 부딪혀?',
       a: '다시 만나는 것만으로 같은 갈등이 풀리지는 않아. 달라질 방식을 한 가지 정해 두면 달라. 예를 들어 다툰 뒤에 누가 먼저 말을 거는지, 연락 간격을 어떻게 둘지 같은 것.' });
   } else if (id === 'crush') {
