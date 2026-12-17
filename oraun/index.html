@@ -2097,7 +2097,7 @@ OR.R = (function () {
         ch('돈과 일', money),
         ch('몸과 마음', body),
         ch('오늘의 시간', hours),
-        ch('오늘의 한마디', [bond + ' ' + (scoreV >= 80 ? '흐름이 좋으니 하나만 제대로 끝내면 충분해.' : '조금 느린 하루야. 정리하는 쪽으로 쓰면 오히려 남는 게 있어.')])
+        ch('오늘의 한마디', [bond])
       ],
       remember: [
         { t: '오늘 할 일 하나만', p: '두 개를 벌이면 둘 다 어설퍼져. [[가장 미뤄 둔 하나]]를 골라 끝내.' },
@@ -2109,7 +2109,7 @@ OR.R = (function () {
         week: { t: '연락 미뤄 둔 사람에게', p: '생각만 하고 있던 사람에게 짧게 안부를 전해. 답이 없어도 괜찮아.' },
         month: { t: '이번 달 지출 한 번 정리', p: '이번 달 카드 내역을 훑어보고 반복되는 지출 하나를 줄여 봐.' }
       },
-      closing: { line: '오늘의 지수는 ' + scoreV + '이야. ' + (scoreV >= 85 ? '흐름이 좋은 날이니 미뤄 둔 일 하나를 제대로 끝내 봐.' : scoreV >= 70 ? '무난한 하루야. 하나를 끝내면 충분해.' : '조금 느린 하루야. 정리하는 쪽으로 쓰면 오히려 남는 게 있어.'),
+      closing: { line: '오늘의 지수는 ' + scoreV + '이야. ' + dg.t1 + ' ' + dg.t2 + OR.J.cop(dg.t2) + '. ' + (scoreV >= 85 ? '미뤄 둔 일 하나를 제대로 끝내 봐.' : scoreV >= 70 ? '하나를 끝내면 충분해.' : '정리하는 쪽으로 쓰면 오히려 남는 게 있어.'),
         q: '오늘 네가 미루지 않고 끝내고 싶은 한 가지는 뭐야?' },
       seun: { ganji: E.ganjiKR(idx), god: god, branchGod: bg },
       table: null
@@ -3129,7 +3129,8 @@ OR.X.qa = function (rd, c) {
   } else if (id === 'today') {
     var kstH = Math.floor(((Date.now() + 9 * 3600 * 1000) % 86400000) / 3600000);
     var nowH = OR.HOURS12[Math.floor(((kstH + 1) % 24) / 2)];
-    var nextH = OR.HOURS12[(Math.floor(((kstH + 1) % 24) / 2) + 1) % 12];
+    var idxNow = Math.floor(((kstH + 1) % 24) / 2);
+    var nextH = (idxNow >= 4 && idxNow <= 8) ? OR.HOURS12[idxNow + 1] : OR.HOURS12[5];
     out.push({ q: '오늘 언제가 제일 좋아?',
       a: '지금은 ' + nowH.h + '(' + nowH.t + ') 무렵이야. ' + nowH.p + ' 조금 뒤 ' + nextH.h + '에는 ' + nextH.p + ' 중요한 말이나 결정은 ' + nextH.h + ' 무렵에 두면 편해.' });
     out.push({ q: '오늘 한 마디만 한다면?',
