@@ -1180,6 +1180,25 @@ OR.REL = {
   '형': '서로를 긁는 자리', '파': '금이 가는 자리', '해': '어긋나는 자리'
 };
 
+
+/* ------------------------------------------------------------- 조사 도우미
+   받침에 따라 이야/야, 이/가, 은/는, 을/를, 과/와 를 고른다. */
+OR.J = {
+  bat: function (w) {
+    var t = String(w || '').trim();
+    if (!t) return false;
+    var c = t.charCodeAt(t.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return /[b-df-hj-np-tv-z]$/i.test(t);
+    return (c - 0xAC00) % 28 !== 0;
+  },
+  cop: function (w) { return OR.J.bat(w) ? '이야' : '야'; },
+  ga: function (w) { return OR.J.bat(w) ? '이' : '가'; },
+  eun: function (w) { return OR.J.bat(w) ? '은' : '는'; },
+  eul: function (w) { return OR.J.bat(w) ? '을' : '를'; },
+  gwa: function (w) { return OR.J.bat(w) ? '과' : '와'; },
+  igo: function (w) { return OR.J.bat(w) ? '이고' : '고'; }
+};
+
 /* ---- bank2.js ---- */
 /* =====================================================================
    오라운 · 글감 2 — 타로 22장 · 띠 12 · 별자리 12 · 토정비결 24괘 · 신령
@@ -2196,7 +2215,7 @@ OR.R = (function () {
         ]),
         ch('띠와 여덟 글자', [
           '태어난 해의 자리 ' + z.han + '는 띠를 정하고, 그 위에 태어난 달과 날의 글자가 겹쳐져 지금의 너를 만들어. 띠는 큰 결, 여덟 글자는 세밀한 결이야.',
-          '네 여덟 글자의 일간은 ' + E.STEM_HAN[c.dayStem] + '(' + E.STEM_KR[c.dayStem] + ')이고 바탕은 ' + d.who + '야. ' + d.good + '이 강점이고 ' + d.care + '이 숙제야. 띠의 성향과 사주의 바탕은 같은 곳을 가리킬 때도, 다른 곳을 가리킬 때도 있어.',
+          '네 여덟 글자의 일간은 ' + E.STEM_HAN[c.dayStem] + '(' + E.STEM_KR[c.dayStem] + ')이고 바탕은 ' + d.who + OR.J.cop(d.who) + '. ' + d.good + OR.J.ga(d.good) + ' 강점이고 ' + d.care + OR.J.ga(d.care) + ' 숙제야. 띠의 성향과 사주의 바탕은 같은 곳을 가리킬 때도, 다른 곳을 가리킬 때도 있어.',
           '그래서 같은 ' + z.a + '띠라도 사람마다 다르게 보여. 띠 하나로 사람을 단정하지 않는 이유가 여기에 있어.'
         ]),
         ch('조심할 것', [
@@ -2258,7 +2277,7 @@ OR.R = (function () {
           st.t,
           '여기에 태어난 날의 일간 ' + E.STEM_HAN[c.dayStem] + '(' + E.STEM_KR[c.dayStem] + ')이 더해져. ' + d.p1,
           d.p2,
-          d.good + '이 강점이고 ' + d.care + '이 숙제야. 별자리의 성향과 사주의 바탕이 같은 곳을 가리키면 그 성향이 더 또렷하게 나와.'
+          d.good + OR.J.ga(d.good) + ' 강점이고 ' + d.care + OR.J.ga(d.care) + ' 숙제야. 별자리의 성향과 사주의 바탕이 같은 곳을 가리키면 그 성향이 더 또렷하게 나와.'
         ], '별자리는 태어난 날의 계절을 읽고, 사주는 그날의 여덟 글자를 읽어. 둘은 서로 다른 각도에서 같은 사람을 봐.'),
         ch('오늘의 흐름', [
           '오늘 일진은 ' + E.ganjiKR(idx) + '. 네게는 ' + god + '의 기운으로 들어와. ' + (scoreV >= 82
@@ -2452,26 +2471,28 @@ OR.R3 = (function () {
     return {
       id: 'life', han: '四 柱', label: '정통 사주', spirit: '선유도령',
       name: nm(c), hook: [d.t1, d.t2],
-      lead: call(c, '여덟 글자를 다 놓고 보면 ' + d.who + '야. ' + d.good + '이 강점이고, ' + d.care + '이 숙제야.'),
+      lead: call(c, '여덟 글자를 다 놓고 보면 ' + d.who + OR.J.cop(d.who) + '. ' + d.good + OR.J.ga(d.good) + ' 강점이고, ' + d.care + OR.J.ga(d.care) + ' 숙제야.'),
       keys: [d.good, d.care, st.t],
       chapters: [
         ch('여덟 글자', [
           '태어난 해 ' + c.yearPillarText + ', 달 ' + c.monthPillarText + ', 날 ' + c.dayPillarText + ', 시 ' + (c.pillars[0].unknown ? '모름' : c.hourPillarText) + '. 일간은 ' + E.STEM_HAN[c.dayStem] + '(' + E.STEM_KR[c.dayStem] + ')' + '이고, 나를 돕는 기운과 쓰는 기운의 비율은 ' + Math.round(c.strengthScore * 100) + '대 ' + (100 - Math.round(c.strengthScore * 100)) + '로 ' + c.strength + '이야.',
-          '오행은 ' + c.counts.map(function (n, i) { return OR.EL[i].n + ' ' + n; }).join(', ') + '로 놓여 있어. 가장 강한 기운은 ' + OR.EL[top].n + '이고 ' + (lack ? '가장 약한 쪽은 ' + lack.n + '야.' : '다섯 기운이 모두 있어.') +
+          '오행은 ' + c.counts.map(function (n, i) { return OR.EL[i].n + ' ' + n; }).join(', ') + '로 놓여 있어. 가장 강한 기운은 ' + OR.EL[top].n + '이고 ' + (lack ? '가장 약한 쪽은 ' + lack.n + OR.J.cop(lack.n) + '.' : '다섯 기운이 모두 있어.') +
             ' 이 숫자로 성격이나 건강을 단정하지는 않아. 다만 어디에 힘이 실리고 어디가 비었는지는 보여 줘.',
           '십신으로 보면 ' + groups.slice(0, 2).map(function (g) { return g[2] + ' ' + g[1] + '개'; }).join(', ') + '가 두드러지고, ' + low2[2] + '은 ' + low2[1] + '개로 가장 적어. ' + (top2[1] >= 3
-            ? top2[2] + '이 많은 사람은 그쪽으로 삶이 기울기 쉬워. 넘치는 것은 강점이자 버릇이야.'
-            : '치우침이 크지 않아서 여러 자리를 겸할 수 있어.') + ' ' + (low2[1] === 0 ? low2[2] + '이 비어 있다는 건 그 자리를 일부러 만들어 줘야 한다는 뜻이야.' : ''),
-          '일주의 납음은 ' + c.nayin.kr + '야. 태어난 날의 결을 한마디로 줄이면 ' + c.nayin.han + ', ' + (c.nayin.kr.indexOf('금') >= 0 ? '단단하고 잘 자르는 결' : c.nayin.kr.indexOf('목') >= 0 ? '자라고 뻗는 결' : c.nayin.kr.indexOf('수') >= 0 ? '흐르고 스며드는 결' : c.nayin.kr.indexOf('화') >= 0 ? '밝히고 데우는 결' : '받치고 쌓는 결') + '이야.'
+            ? top2[2] + OR.J.ga(top2[2]) + ' 많은 사람은 그쪽으로 삶이 기울기 쉬워. 넘치는 것은 강점이자 버릇이야.'
+            : '치우침이 크지 않아서 여러 자리를 겸할 수 있어.') + ' ' + (low2[1] === 0 ? low2[2] + OR.J.ga(low2[2]) + ' 비어 있다는 건 그 자리를 일부러 만들어 줘야 한다는 뜻이야.' : ''),
+          '일주의 납음은 ' + c.nayin.kr + OR.J.cop(c.nayin.kr) + '. 태어난 날의 결을 한마디로 줄이면 ' + c.nayin.han + ', ' + (c.nayin.kr.indexOf('금') >= 0 ? '단단하고 잘 자르는 결' : c.nayin.kr.indexOf('목') >= 0 ? '자라고 뻗는 결' : c.nayin.kr.indexOf('수') >= 0 ? '흐르고 스며드는 결' : c.nayin.kr.indexOf('화') >= 0 ? '밝히고 데우는 결' : '받치고 쌓는 결') + '이야.'
         ], '여덟 글자는 태어난 때를 셈한 값이야. 여기서 읽는 것은 가능성이고, 정해진 답은 아니야.'),
         ch('성격과 바탕', [
           d.p1, d.p2, st.p,
-          '강점은 ' + d.good + '이고 숙제는 ' + d.care + '이야. 이 둘은 따로 있지 않아. 강점을 오래 쓰다 보면 그 강점이 버릇으로 굳는 자리가 생겨. ' +
+          '강점은 ' + d.good + OR.J.igo(d.good) + ' 숙제는 ' + d.care + OR.J.cop(d.care) + '. 이 둘은 따로 있지 않아. 강점을 오래 쓰다 보면 그 강점이 버릇으로 굳는 자리가 생겨. ' +
             (d.care.indexOf('혼자') >= 0 ? '혼자 버티는 버릇이 나올 때, 한 사람에게 "힘들다"고 말하는 것만으로 절반이 풀려.' : d.care.indexOf('미루') >= 0 || d.care.indexOf('숨') >= 0 ? '속마음을 미루는 버릇이 나올 때, 짧게라도 그 자리에서 말하는 연습이 약이야.' : '같은 방식이 반복된다고 느껴질 때, 방법을 하나만 바꿔 봐. 목표는 그대로 둬도 돼.')
-        ], '너라는 사람의 바탕은 ' + d.who + '야.'),
+        ], '너라는 사람의 바탕은 ' + d.who + OR.J.cop(d.who) + '.'),
         ch('재물', [
           '돈의 자리는 ' + ja + '개야. ' + OR.GOD[ja >= 2 ? '편재' : ja === 1 ? '정재' : '정인'].money,
-          (ja >= 2 ? '버는 길이 여러 갈래로 열려 있어. 다만 여러 갈래를 동시에 열면 어느 것도 깊어지지 않아. 한 철에 하나를 정해.' : '한 갈래로 놓여 있어서 그 길을 깊게 파는 쪽이 맞아. 옆길은 조금씩만.') +
+          (ja >= 2 ? '버는 길이 여러 갈래로 열려 있어. 다만 여러 갈래를 동시에 열면 어느 것도 깊어지지 않아. 한 철에 하나를 정해.'
+            : ja === 1 ? '한 갈래로 놓여 있어서 그 길을 깊게 파는 쪽이 맞아. 옆길은 조금씩만.'
+              : '돈의 자리가 비어 있는 대신 사람과 배움을 지나 들어오는 길이 열려 있어. 그 길을 넓히는 쪽으로 움직여.') +
             (in_ >= 2 ? ' 배운 것이 돈이 되는 구조도 있어. 공부에 쓴 시간이 헛되지는 않아.' : ''),
           dom('money', s.god)[0],
           dom('money', s.god)[1],
@@ -2521,7 +2542,7 @@ OR.R3 = (function () {
         ch('지금의 전환점', [
           age + '세인 지금, ' + y + '년은 ' + s.god + '의 해야. ' + OR.YGOD[s.god].p,
           '전환점은 날짜로 정해지지 않아. 다만 준비가 된 사람에게 문이 열리는 쪽이야. 지금 하는 일에서 무엇을 남길지 정해 두면 그게 문을 여는 열쇠가 돼.',
-          '이 사주에서 가장 조심할 자리는 ' + (c.counts[top] >= 4 ? OR.EL[top].n + '의 기운이 넘치는 자리야. ' + OR.EL[top].much + ' 넘치면 그 힘이 사람에게 부딪히니, 일부러 덜어내는 연습이 필요해.' : (lack ? lack.n + '이 비어 있는 자리야. ' + lack.none : '한쪽으로 크게 기울지 않은 자리야. 균형을 지키는 것이 가장 큰 무기야.'))
+          '이 사주에서 가장 조심할 자리는 ' + (c.counts[top] >= 4 ? OR.EL[top].n + '의 기운이 넘치는 자리야. ' + OR.EL[top].much + ' 넘치면 그 힘이 사람에게 부딪히니, 일부러 덜어내는 연습이 필요해.' : (lack ? lack.n + OR.J.ga(lack.n) + ' 비어 있는 자리야. ' + lack.none : '한쪽으로 크게 기울지 않은 자리야. 균형을 지키는 것이 가장 큰 무기야.'))
         ])
       ],
       remember: [
@@ -2582,7 +2603,7 @@ OR.R3 = (function () {
         ch('대화와 갈등', [
           (clash ? '부딪히는 자리가 있어서 말이 엇갈리기 쉬워. 그럴 때 결론부터 말하면 상대는 다그침으로 들어.' : '크게 부딪히는 자리가 없어서 싸움이 커지지는 않아. 다만 서운함을 말하지 않으면 안으로 쌓여.'),
           '갈등이 생기면 결론보다 순서를 봐. 무엇이 문제였는지, 내가 무엇을 느꼈는지, 다음에 어떻게 하고 싶은지. 이 세 칸으로 말하면 다툼이 대화가 돼.',
-          '너는 ' + dc.care + '이 나올 때 상대를 밀어내고, ' + who + '은 ' + dp.care + '이 나올 때 말을 줄여. 그 순간을 서로 알아차리는 것만으로도 싸움의 절반이 줄어.'
+          '너는 ' + dc.care + OR.J.ga(dc.care) + ' 나올 때 상대를 밀어내고, ' + who + OR.J.eun(who) + ' ' + dp.care + OR.J.ga(dp.care) + ' 나올 때 말을 줄여. 그 순간을 서로 알아차리는 것만으로도 싸움의 절반이 줄어.'
         ]),
         ch('돈', [
           '너의 돈 자리는 ' + c.group.재성 + '개, 그 사람은 ' + p.group.재성 + '개야. ' + (c.group.재성 > p.group.재성 ? '네가 버는 쪽에 가깝고 그 사람이 지키는 쪽에 가까워.' : c.group.재성 < p.group.재성 ? '그 사람이 버는 쪽에 가깝고 네가 지키는 쪽에 가까워.' : '둘이 비슷한 쪽이라 함께 움직이면 힘이 돼. 대신 함께 새는 곳도 함께 봐야 해.'),
@@ -2731,7 +2752,7 @@ OR.R3 = (function () {
       chapters: [
         ch(who + '이 중요하게 보는 것', [
           dp.p1,
-          '그 사람의 바탕은 ' + dp.who + '야. ' + dp.good + '을 가진 사람이라 ' + (b.kind === 'b2a' ? '네가 기대는 것보다 네가 앞서는 모습에 끌릴 수 있어.' : '자기 자리를 지키는 사람에게 마음이 열려.') + ' ' + dp.care + '이 나올 때는 마음이 흔들리는 신호야.',
+          '그 사람의 바탕은 ' + dp.who + OR.J.cop(dp.who) + '. ' + dp.good + OR.J.eul(dp.good) + ' 가진 사람이라 ' + (b.kind === 'b2a' ? '네가 기대는 것보다 네가 앞서는 모습에 끌릴 수 있어.' : '자기 자리를 지키는 사람에게 마음이 열려.') + ' ' + dp.care + OR.J.ga(dp.care) + ' 나올 때는 마음이 흔들리는 신호야.',
           '올해 그 사람에게는 ' + sp.god + '의 기운이 들어와. ' + (sp.god === '정관' || sp.god === '편관' ? '일과 책임이 커지는 해라 관계에 쓰는 시간이 줄었을 수 있어.' : sp.god === '정인' || sp.god === '편인' ? '혼자 정리하는 해라 다가가는 속도를 낮추는 게 좋아.' : sp.god === '식신' || sp.god === '상관' ? '표현이 살아나는 해라 대화가 잘 통할 수 있어.' : '사람을 만나는 해라 만남의 폭이 넓어졌어. 그만큼 네 자리가 흐려지지 않게 해.')
         ], '그 사람은 ' + dp.who + '야.'),
         ch('지금 마음', [
@@ -2870,7 +2891,7 @@ OR.R3 = (function () {
         panels: [
           { sc: 'paper', narr: '신령은 사람들의 얼굴을 하나씩 그려 보였다. 모두 달랐다.', talk: '같은 해에 태어났는데 이렇게 다르구나.' },
           { sc: 'ink', narr: '먹이 번지며 글자가 되었다. ' + c.yearPillarText + ' ' + c.monthPillarText + ' ' + c.dayPillarText + '.', talk: '네 여덟 글자도 이렇게 놓였다.' },
-          { sc: 'lamp', narr: '신령이 네 얼굴을 오래 보았다.', talk: d.good + '이 있구나. 그리고 ' + d.care + '도.' },
+          { sc: 'lamp', narr: '신령이 네 얼굴을 오래 보았다.', talk: d.good + OR.J.ga(d.good) + ' 있구나. 그리고 ' + d.care + '도.' },
           { sc: 'window', narr: '밖은 아직 어두웠다. 그런데 창가의 종이만 밝았다.', talk: '네가 아는 너와, 글자가 말하는 너는 조금 다를 거다.' }
         ] },
       { ep: 3, t: '어찌 이리 살았느냐?',
@@ -2941,7 +2962,7 @@ OR.X = (function () {
           ' 그러니 돈을 늘리려면 그 통로를 넓히는 쪽이 맞고, 다른 길에 손을 대면 오히려 새.';
       },
       function (c) {
-        return '돈에서 조심할 자리는 ' + (c.lacking.length ? OR.EL[c.lacking[0]].n + '이 비어 있는 자리야. ' + OR.EL[c.lacking[0]].word + '이 약하면 그 자리에서 판단이 흔들려.' : '넘치는 ' + OR.EL[c.strongest[0]].n + '의 자리야. ' + OR.EL[c.strongest[0]].n + '이 넘치면 그 힘이 씀씀이로 나가.') +
+        return '돈에서 조심할 자리는 ' + (c.lacking.length ? OR.EL[c.lacking[0]].n + OR.J.ga(OR.EL[c.lacking[0]].n) + ' 비어 있는 자리야. ' + OR.EL[c.lacking[0]].word + OR.J.ga(OR.EL[c.lacking[0]].word) + ' 약하면 그 자리에서 판단이 흔들려.' : '넘치는 ' + OR.EL[c.strongest[0]].n + '의 자리야. ' + OR.EL[c.strongest[0]].n + OR.J.ga(OR.EL[c.strongest[0]].n) + ' 넘치면 그 힘이 씀씀이로 나가.') +
           ' 큰 지출 앞에서는 하루를 재우고, 그다음 날에도 필요하면 그때 결정해. 이 습관 하나가 1년에 몇 번의 후회를 막아.';
       }
     ],
@@ -3016,7 +3037,10 @@ OR.X = (function () {
 
   function extra(rd, c) {
     if (!rd || !rd.chapters) return rd;
-    var used = {};
+    var used = {}, seen = {};
+    rd.chapters.forEach(function (ch2) {
+      ch2.paras.forEach(function (t) { seen[String(t).slice(0, 18)] = 1; });
+    });
     rd.chapters.forEach(function (ch, i) {
       var heading = ch.h;
       for (var k = 0; k < MAP.length; k++) {
@@ -3027,8 +3051,11 @@ OR.X = (function () {
           /* 같은 풀이 안에서 같은 문단을 두 번 쓰지 않는다 */
           var idx = E.hash(rd.id + '|' + heading + '|' + (used[key] || 0)) % pool.length;
           used[key] = (used[key] || 0) + 1;
-          if (key === 'season' || key === 'daewun') { if (ch.paras.length) ch.paras.push(pool[0](c)); break; }
-          ch.paras.push(pool[idx](c));
+          var text = (key === 'season' || key === 'daewun') ? pool[0](c) : pool[idx](c);
+          var head = String(text).slice(0, 18);
+          if (seen[head]) break;
+          seen[head] = 1;
+          if (ch.paras.length) ch.paras.push(text);
           break;
         }
       }
@@ -3070,12 +3097,12 @@ OR.X.qa = function (rd, c) {
       a: OR.ONELINE[s.god] + ' ' + (rd.score >= 80 ? '흐름이 좋으니 하나만 제대로 끝내면 충분해.' : '조금 느린 날이니 정리하는 쪽으로 써.') });
   } else if (id === 'life') {
     out.push({ q: '나는 어떤 자리에서 힘이 나?',
-      a: d.good + '이 살아나는 자리야. ' + (c.group.식상 >= 2 ? '만들고 보여 주는 일에서 네가 앞에 서면 힘이 붙어.' : c.group.관성 >= 2 ? '맡고 책임지는 자리에서 네가 단단해져.' : c.group.인성 >= 2 ? '배우고 옮기는 자리에서 오래 갈 수 있어.' : '사람과 돈이 오가는 자리에서 감각이 살아나.') + ' 반대로 ' + d.care + '이 나오는 자리는 오래 있어도 힘이 빠져.' });
+      a: d.good + OR.J.ga(d.good) + ' 살아나는 자리야. ' + (c.group.식상 >= 2 ? '만들고 보여 주는 일에서 네가 앞에 서면 힘이 붙어.' : c.group.관성 >= 2 ? '맡고 책임지는 자리에서 네가 단단해져.' : c.group.인성 >= 2 ? '배우고 옮기는 자리에서 오래 갈 수 있어.' : '사람과 돈이 오가는 자리에서 감각이 살아나.') + ' 반대로 ' + d.care + OR.J.ga(d.care) + ' 나오는 자리는 오래 있어도 힘이 빠져.' });
     out.push({ q: '지금 하는 일을 계속 가는 게 맞아?',
       a: '지금은 ' + dw.now.startAge + '세부터 이어지는 ' + dw.now.god + ' 구간이야. ' + (dw.now.god === '정관' || dw.now.god === '편관' ? '책임이 커지는 자리라 지금 자리에서 이름을 남기는 쪽이 유리해.' : dw.now.god === '정인' || dw.now.god === '편인' ? '배우는 자리라, 자리를 바꾸기보다 안을 깊게 하는 쪽이 맞아.' : '판이 움직이는 자리라, 같은 일을 하더라도 방식은 바꿔 볼 만해.') + ' 바꿀지 말지는 이 구간이 끝날 때 판단해도 늦지 않아.' });
     out.push({ q: '돈이 새는 자리는 어디야?',
       a: (c.group.재성 >= 3 ? '버는 길이 여럿이라 어디서 새는지 보이지 않는 게 문제야. 통장을 나눠 두면 새는 곳이 드러나.'
-        : c.lacking.length ? OR.EL[c.lacking[0]].n + '이 비어 있어 그 자리에서 판단이 흔들려. ' + OR.EL[c.lacking[0]].none
+        : c.lacking.length ? OR.EL[c.lacking[0]].n + OR.J.ga(OR.EL[c.lacking[0]].n) + ' 비어 있어 그 자리에서 판단이 흔들려. ' + OR.EL[c.lacking[0]].none
           : '크게 새는 곳은 없어. 다만 기분이 좋아질 때 지갑이 열리는 습관을 조심해.') });
   } else if (id === 'tojeong') {
     out.push({ q: y + '년에 가장 조심할 달은?',
