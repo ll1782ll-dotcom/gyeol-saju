@@ -1756,8 +1756,8 @@ OR.E = (function () {
     var yIdx = yearGanji(year);
     var out = [];
     for (var i = 0; i < 12; i++) {
-      var branch = (i + 2) % 12;                       /* 寅 … 丑 */
-      var stem = monthStemFor(yIdx % 10, i);
+      var branch = (i + 1) % 12;                       /* 1월 丑 … 2월 寅 … 12월 子 */
+      var stem = monthStemFor(yIdx % 10, (branch + 10) % 12);
       var god = tenGod(c.dayStem, stem);
       var scoreV = score(c.dayIdx + '|' + year + '|' + branch, 62, 95);
       /* 월지가 내 지지와 부딪히면 조금 낮춘다 */
@@ -1899,20 +1899,15 @@ OR.R = (function () {
         var k = r.rel.map(function (x) { return OR.REL[x]; }).join('·');
         (by[k] = by[k] || []).push(r.where);
       });
-      return Object.keys(by).map(function (k) { return by[k].join('·') + '와 ' + k; }).join(', ');
+      return Object.keys(by).map(function (k) { return by[k].join('·') + OR.J.ga(by[k][0]) + ' ' + k; }).join(', ');
     })();
-    var ms2 = OR.MONTHSTORY[best[0].m - 1], ml = OR.MONTHSTORY[low[0].m - 1];
+    var ms2 = OR.MONTHSTORY[(best[0].branch + 10) % 12], ml = OR.MONTHSTORY[(low[0].branch + 10) % 12];
 
     var c1 = [
       y + '년은 ' + s.ganji + '년이야. ' + call(c, '이 해의 기운은 ' + s.god + '으로 들어와') + '. ' + yg.p,
       '세운의 천간은 ' + E.STEM_HAN[s.stem] + '(' + E.STEM_KR[s.stem] + ')' + ', 지지는 ' + E.BR_HAN[s.branch] + '(' + E.BR_KR[s.branch] + ')' + '이야. ' + OR.G5LINE[g5(s.god)] +
         ' 지지 쪽으로는 ' + s.branchGod + '의 결이 함께 놓여서, 겉으로 드러나는 일과 속에서 움직이는 일이 조금 다르게 나타나.',
       '바탕을 보면 ' + call(c, '너는 ' + d.who + '로 읽혀') + '. ' + d.p1,
-      c.strength === '신강'
-        ? '힘이 넘치는 쪽이라 올해처럼 판이 커지는 해에는 밀고 나가는 힘이 도움이 돼. 다만 그 힘이 사람에게 부딪히지 않게 속도를 조절하는 게 관건이야. 힘을 쓰는 곳을 하나로 모으면 이 해가 길게 남아.'
-        : c.strength === '신약'
-          ? '쓰는 힘이 바쁜 쪽이라 올해는 벌이기보다 채우는 일이 먼저야. 받는 일과 쉬는 일을 일정에 넣어 두면 훨씬 오래 갈 수 있어. 혼자 다 하려는 순간이 가장 위험한 해야.'
-          : '균형이 잡힌 쪽이라 올해는 어느 한쪽으로 몰지 않는 게 강점이 돼. 상황을 보고 속도를 바꿀 수 있는 사람이라, 한 해의 변수도 두려움보다 정보로 받아들일 수 있어.',
       '사주 안에서는 ' + relLine + '. 이런 자리는 좋고 나쁨보다 ' + (s.rels.length ? '어디서 힘이 새고 어디서 묶이는지를 보는 표시' : '흐름이 비교적 고르다는 표시') + '야. 크게 부딪히는 달에는 새 일을 벌이기보다 하던 일을 정리하는 편이 나아.'
     ];
 
@@ -1998,7 +1993,7 @@ OR.R = (function () {
     return {
       id: 'year', han: '新 年', label: '신년 사주', spirit: '연화무녀',
       name: nm(c), hook: [yg.t1, yg.t2],
-      lead: call(c, y + '년은 ' + yg.t1 + ' ' + yg.t2 + OR.J.cop(yg.t2) + '. 이 해에 꼭 알아야 할 것부터 짚을게.'),
+      lead: call(c, y + '년은 ' + yg.t1 + '이자 ' + yg.t2 + OR.J.cop(yg.t2) + '. 이 해에 꼭 알아야 할 것부터 짚을게.'),
       keys: yg.keys,
       chapters: [
         ch('올해의 큰 흐름', c1),
@@ -2023,7 +2018,7 @@ OR.R = (function () {
         week: { t: '지난달에 쓴 돈 확인', p: '카드와 계좌에서 지난달에 나간 돈을 한 번 훑어봐. 새는 곳은 대개 새 결제에서 나와.' },
         month: { t: best[0].m + '월에 움직일 준비', p: '흐름이 좋은 ' + best[0].m + '월에 벌일 일을 지금 정해 두고, 그 전에 필요한 것을 하나씩 채워.' }
       },
-      closing: { line: y + '년은 ' + yg.t1 + ' ' + yg.t2 + OR.J.cop(yg.t2) + '. 크게 벌이는 것보다 ' + (s.god === '정관' || s.god === '편관' ? '맡은 자리를 정확하게 지키는 데' : '해 온 것을 눈에 보이게 남기는 데') + ' 힘이 실려.',
+      closing: { line: y + '년은 ' + yg.t1 + '이자 ' + yg.t2 + OR.J.cop(yg.t2) + '. 크게 벌이는 것보다 ' + (s.god === '정관' || s.god === '편관' ? '맡은 자리를 정확하게 지키는 데' : '해 온 것을 눈에 보이게 남기는 데') + ' 힘이 실려.',
         q: '올해 넓혀 보고 싶은 일과, 그 일을 오래 이어 가려고 덜어낼 부담은 각각 뭐야?' },
       monthsGrid: ms, seun: s, year: y,
       table: E.chartTable(c)
@@ -3126,7 +3121,7 @@ OR.X.qa = function (rd, c) {
 
   if (id === 'year') {
     out.push({ q: y + '년에 새로 시작해도 되는 때는 언제야?',
-      a: y + '년엔 ' + ms[0].m + '월과 ' + ms[1].m + '월을 먼저 살펴봐. ' + ms[0].m + '월은 ' + ms[0].score + '으로 가장 높고, ' + ms[1].m + '월이 ' + ms[1].score + '으로 뒤를 이어. 다만 무엇을 시작하느냐에 따라 먼저 볼 달이 달라. 일이나 사업이면 ' + ms[0].m + '월, 배우거나 만드는 일이면 ' + ms[1].m + '월이 더 맞아. 가장 높은 달을 고르는 것보다 네가 하려는 일과 맞는 달을 고르는 게 중요해.' });
+      a: y + '년엔 ' + ms[0].m + '월과 ' + ms[1].m + '월을 먼저 살펴봐. ' + (ms[0].score === ms[1].score ? ms[0].m + '월과 ' + ms[1].m + '월이 ' + ms[0].score + '으로 가장 높아.' : ms[0].m + '월은 ' + ms[0].score + '으로 가장 높고, ' + ms[1].m + '월이 ' + ms[1].score + '으로 뒤를 이어.') + ' 다만 무엇을 시작하느냐에 따라 먼저 볼 달이 달라. 일이나 사업이면 ' + ms[0].m + '월, 배우거나 만드는 일이면 ' + ms[1].m + '월이 더 맞아. 가장 높은 달을 고르는 것보다 네가 하려는 일과 맞는 달을 고르는 게 중요해.' });
     out.push({ q: '돈이 트이는 달은?',
       a: '재물의 흐름은 ' + ms[0].m + '월에 가장 좋게 읽혀. 이 해의 돈은 ' + (c.group.재성 >= 2 ? '들어오는 길이 여러 갈래라 작은 통로를 놓치지 않는 게 핵심이야.' : '한 갈래로 놓여 있어 그 길이 열리는 달에 몰아 쓰는 게 맞아.') + ' 반대로 ' + low.m + '월은 지출이 늘기 쉬우니 큰 결제는 그 전에 끝내 둬.' });
     out.push({ q: '몸은 언제 조심해야 해?',
