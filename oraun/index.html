@@ -2829,7 +2829,7 @@ OR.R3 = (function () {
     var msT = E.months(c, y).slice().sort(function (a, b2) { return b2.score - a.score; });
     var mt = msT[0], mt2 = msT[1], mtLow = msT[msT.length - 1];
     var dParas = [
-      '너는 ' + d.who + '야. ' + d.p1,
+      '너는 ' + d.who + OR.J.cop(d.who) + '. ' + d.p1,
       '올해는 ' + s.god + '의 기운이 들어와 있어. 카드가 말하는 것과 사주가 말하는 것이 겹치는 자리가 있어. ' +
         (upCount >= 3 ? '카드 네 장 중 ' + upCount + '장이 바로 선 자리에 있어. 흐름이 열려 있는 편이야.' : upCount === 2 ? '카드가 반은 서고 반은 뒤집혀 있어. 열린 것과 막힌 것이 함께 있어.' : '카드가 대부분 뒤집혀 있어. 지금은 밀기보다 정리하는 쪽이 맞아.'),
       dom(kind === 'love' ? 'love' : 'work', s.god)[0]
@@ -2842,7 +2842,7 @@ OR.R3 = (function () {
       score: sumScore, scoreLabel: '카드의 흐름',
       chapters: [
         ch('뽑은 카드', rows.map(function (r, i) {
-          return (i + 1) + '번째 자리, ' + r.pos + '에 ' + r.name + '이 놓였어. ' + r.meaning;
+          return (i + 1) + '번째 자리, ' + r.pos + '에 ' + r.name.replace(' (역)', '') + OR.J.ga(r.name.replace(' (역)', '')) + ' 놓였어' + (r.rev ? ' (뒤집힌 채로)' : '') + '. ' + r.meaning;
         }), '카드는 지금의 마음을 비추는 거울이야. 정답을 정해 주지는 않아.'),
         ch('사주와 겹쳐 보면', dParas, '카드와 여덟 글자를 함께 봐. 둘이 같은 곳을 가리키면 그 자리가 지금의 중심이야.'),
         ch(kind === 'love' ? '관계의 결' : '지금의 길', [
@@ -2857,7 +2857,7 @@ OR.R3 = (function () {
           '조금 기다리는 달은 ' + mtLow.m + '월이야. 그 달에는 결론을 미루고 정리하는 데 쓰는 게 맞아.',
           '다만 카드는 날짜를 약속하지 않아. 때가 아니라 네가 준비된 때를 보는 게 이 카드의 방식이야.'
         ]),
-        ch('이렇게 해 봐', [
+        ch('카드의 조언', [
           rows[3].work,
           '카드는 혼자 해석하면 두려움이 커져. 오늘 확인할 수 있는 것 하나를 정해서 실제로 확인해 봐.',
           '올해는 ' + s.god + '의 해야. ' + OR.G5LINE[OR.G5[s.god]] + ' 카드가 가리킨 자리도 그 흐름 안에 있어.'
@@ -3054,6 +3054,7 @@ OR.X = (function () {
           var key = MAP[k].pool;
           /* 두 사람 풀이에는 혼자 사는 이야기를 붙이지 않는다 */
           if (key === 'people' && /^(gunghap|reunion|crush)$/.test(rd.id)) break;
+          if (key === 'daewun' && /^(tarot|lovetarot)$/.test(rd.id)) break;
           if ((key === 'season' || key === 'daewun') && used[key]) break;
           /* 같은 풀이 안에서 같은 문단을 두 번 쓰지 않는다 */
           var idx = E.hash(rd.id + '|' + heading + '|' + (used[key] || 0)) % pool.length;
