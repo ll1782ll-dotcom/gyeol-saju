@@ -1990,7 +1990,13 @@ function shReport(A, B, ans) {
 
   /* --------------------------------------------------------- 4장 */
   const c4 = [];
-  const hotMonths = months.filter(m => m.hot);
+  const monthRank = (m) => {
+    const score = (r) => (r.indexOf("육합") >= 0 ? 3 : 0) + (r.indexOf("반합") >= 0 ? 2 : 0) + (r.indexOf("방위") >= 0 ? 1 : 0);
+    return Math.max(score(m.relA), score(m.relB));
+  };
+  const hotMonths = months.filter(m => m.hot)
+    .slice()
+    .sort((a, b) => monthRank(b) - monthRank(a) || (a.year * 12 + a.month) - (b.year * 12 + b.month));
   const hardMonths = months.filter(m => m.hard);
   c4.push({ t: "said", x: "시기. 네가 제일 궁금한 거지. 달로 잘라 줄게." });
   c4.push({ t: "p", x: "앞으로 열두 달(2026년 12월 ~ 2027년 11월)을 실제 월건(절입 기준)으로 훑었어. 각 달의 지지가 네 일지 " + BRANCHES_KR[A.dayBranch] + "와 걔 일지 " + BRANCHES_KR[B.dayBranch] + "에 어떻게 붙는지 본 거야. 달력 월과 반 달쯤 어긋날 수 있으니 절입을 기준으로 봐." });
