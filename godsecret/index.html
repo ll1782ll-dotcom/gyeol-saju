@@ -4614,7 +4614,7 @@ function gapjaKR(idx) {
     if (dup) { if (errEl) errEl.textContent = "이미 장부에 올라 있는 사람이야."; return; }
     S.people.push({ id: uid(), name: raw.name, rel: raw.rel, gender: raw.gender, cal: raw.cal, leap: raw.leap, dateStr: raw.dateStr, timeUnknown: raw.timeUnknown, hour: raw.hour, minute: raw.minute });
     savePeople();
-    toast(raw.name + "을(를) 장부에 올렸어");
+    toast(polishKo(raw.name + "을(를) 장부에 올렸어"));
     route();
   }
   function peopleProfiles() {
@@ -5069,6 +5069,7 @@ function gapjaKR(idx) {
     var step = steps[w.i];
     var ch = GS.CHARACTERS[pd.charId];
     var val = w.data[step.key];
+    if (step.kind === "birth") val = w.data[step.key.replace("birth", "dateStr")];
     var pct = Math.round((w.i / steps.length) * 100);
     var body = "";
 
