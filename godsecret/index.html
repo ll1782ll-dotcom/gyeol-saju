@@ -192,7 +192,7 @@ em{font-style:normal}
 .inp--big{padding:15px 15px;font-size:17px;font-weight:600}
 .inp--area{resize:vertical;min-height:88px;line-height:1.6}
 .inp--sel{padding:11px 8px;font-size:14px}
-.inp--date{font-size:21px;letter-spacing:.12em;text-align:center;font-weight:700}
+.inp--date{font-size:20px;letter-spacing:.06em;text-align:center;font-weight:600;font-family:var(--sans);font-variant-numeric:tabular-nums}
 .inp:disabled{opacity:.4}
 .field{margin-bottom:13px}
 .field2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2453,7 +2453,7 @@ function gapjaKR(idx) {
         ["한글"].concat([0, 1, 2, 3].map(function (i) { return bi.four[i].kr; })),
         ["천간 십신"].concat([0, 1, 2, 3].map(function (i) { return bi.four[i].god || "—"; }))
       ]),
-      para("일주는 " + bi.dayLine + " 이 여덟 글자의 주인은 " + il.kr + "(" + il.han + "), 곧 " + il.nick + "이다. " + il.essence),
+      para("일주는 " + STEMS[c.dayStem] + "(" + il.kr + ") — " + il.nick + ". 이 여덟 글자의 주인은 " + il.kr + "(" + il.han + "), 곧 " + il.nick + "이다. " + il.essence),
       callout("두루마리의 첫 문장", josa(p.name, "은/는") + " " + st.line + " " + (strongNames ? strongNames + " 기운이 가장 세고" : "") + (lackNames ? ", " + lackNames + " 기운이 비어 있다." : ", 오행이 고르게 돌고 있다."))
     ]));
 
@@ -2471,13 +2471,13 @@ function gapjaKR(idx) {
         { title: "기운의 균형", text: st.advice },
         { title: "한마디로", text: il.nick + " — " + il.essence.split(".")[0] + "." }
       ]),
-      say("sinnyeo", ["네 주인 글자는 " + il.han + "(" + il.kr + "). " + il.essence.split(".")[1] + "라는 말이지.", "이 기질을 부정하지 말고 무기로 바꾸는 법을 아래 장에서 하나씩 짚어 주마."])
+      say("sinnyeo", ["네 주인 글자는 " + il.han + "(" + il.kr + "). " + il.essence.split(".")[1] + " — 그런 말이지.", "이 기질을 부정하지 말고 무기로 바꾸는 법을 아래 장에서 하나씩 짚어 주마."])
     ]));
 
     var pl = pastLifeBlock(p);
     chs.push(chapter("ch2", "2장", "전생 캐릭터 — 전생에 나는 누구였을까", [
       scene("두루마리 가장자리에 흐릿한 옛 그림 한 폭이 떠오른다."),
-      lead("전생의 " + josa(p.name, "은/는") + " " + pl.title + ", " + pl.role + "이었다."),
+      lead("전생의 " + josa(p.name, "은/는") + " " + pl.title + ", " + josa(pl.role, "이었다/였다") + "."),
       para(pl.story),
       callout("이번 생에 남은 흔적", pl.trace),
       para("이 기질은 " + il.kr + "의 기운과 " + GROUP_MEAN[bi.dominant].name + "이 겹쳐 만든 그림자다. 사람을 끌어들이는 방식도, 지칠 때 혼자 앓는 버릇도 모두 그때의 흔적이다."),
@@ -2559,10 +2559,10 @@ function gapjaKR(idx) {
       grid([
         { title: "끌리는 상대", text: il.match },
         { title: "사랑할 때 강점", text: il.love.split(".")[0] + "." },
-        { title: "조심할 버릇", text: il.love.split(".")[1] ? il.love.split(".")[1].trim() : "표현을 아끼지 마." },
+        { title: "사랑의 두 번째 결", text: il.love.split(".")[1] ? il.love.split(".")[1].trim() : "표현을 아끼지 마." },
         { title: "신살의 매력", text: primary ? primary.name + " — " + (GS.SINSAL_META[primary.key] ? GS.SINSAL_META[primary.key].desc : "") : "도드라진 신살 없이 원국 자체의 매력" }
       ]),
-      say("sinnyeo", ["사랑은 성격이 아니라 기운의 결이다.", "네 " + il.kr + "의 기운은 " + il.love.split(".")[0] + "."])
+      say("sinnyeo", ["사랑은 성격이 아니라 기운의 결이다.", "네 일간 " + josa(il.kr, "은/는") + " " + il.love.split(".")[0] + "."])
     ]));
 
     var spouseEl = BRANCH_EL[c.dayBranch];
@@ -4365,7 +4365,35 @@ function gapjaKR(idx) {
   function savePeople() { safeSet(K_PEOPLE, S.people); }
 
   /* ------------------------------------------------------------ 유틸 */
+  function _hasBatchim(ch) {
+    if (!ch) return false;
+    var c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) !== 0;
+    if (ch >= "0" && ch <= "9") return "013678".indexOf(ch) >= 0;
+    if (/[A-Za-z]/.test(ch)) return "bcdklmnpqrstxz".indexOf(ch.toLowerCase()) >= 0;
+    return false;
+  }
+  function polishKo(s) {
+    s = String(s == null ? "" : s);
+    if (s.indexOf("(") < 0) return s;
+    return s.replace(/(이\(가\)|은\(는\)|을\(를\)|과\(와\)|아\(야\)|으로\(로\))/g, function (m, g, off, str) {
+      var i = off - 1;
+      while (i >= 0 && /[\s\)\]\}.,"'’]/i.test(str.charAt(i))) i--;
+      var ch = str.charAt(i);
+      var has = _hasBatchim(ch);
+      var c = ch.charCodeAt(0);
+      var isRieul = (c >= 0xAC00 && c <= 0xD7A3) && ((c - 0xAC00) % 28) === 8;
+      if (m === "이(가)") return has ? "이" : "가";
+      if (m === "은(는)") return has ? "은" : "는";
+      if (m === "을(를)") return has ? "을" : "를";
+      if (m === "과(와)") return has ? "과" : "와";
+      if (m === "아(야)") return has ? "아" : "야";
+      if (m === "으로(로)") return (has && !isRieul) ? "으로" : "로";
+      return m;
+    });
+  }
   function esc(s) {
+    s = polishKo(s);
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[m];
     });
