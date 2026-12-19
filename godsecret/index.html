@@ -1029,7 +1029,7 @@ function gapjaKR(idx) {
     var unknown = raw.timeUnknown !== false;
     var hour = unknown ? 12 : parseInt(raw.hour, 10) || 0;
     var minute = unknown ? 0 : parseInt(raw.minute, 10) || 0;
-    var mbti = String(raw.mbti == null ? "" : raw.mbti).toUpperCase().replace(/[^A-EP-Z]/g, "").slice(0, 4);
+    var mbti = String(raw.mbti == null ? "" : raw.mbti).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
 
     var chart = computeChart({
       year: v.y, month: v.m, day: v.d, hour: hour, minute: minute,
@@ -2123,11 +2123,18 @@ function gapjaKR(idx) {
   function months(items, title) { return { t: "months", title: title || "", items: items }; }
   function sinsal(items) { return { t: "sinsal", items: items }; }
   function chapter(id, num, title, blocks) { return { id: id, num: num, title: title, blocks: blocks }; }
+  function josa(name, pair) {
+    var s = String(name == null ? "" : name); if (!s) return s;
+    var ch = s.charCodeAt(s.length - 1);
+    var hasBatchim = (ch >= 0xAC00 && ch <= 0xD7A3) ? ((ch - 0xAC00) % 28 !== 0) : true;
+    var p = pair.split("/");
+    return s + (hasBatchim ? p[0] : p[1]);
+  }
 
   RH.scene = scene; RH.say = say; RH.h = h; RH.p = para; RH.lead = lead; RH.quote = quote;
   RH.ul = ul; RH.chips = chips; RH.stats = stats; RH.bars = bars; RH.grid = grid;
   RH.table = table; RH.callout = callout; RH.score = score; RH.months = months; RH.sinsal = sinsal;
-  RH.chapter = chapter;
+  RH.chapter = chapter; RH.josa = josa;
 
   /* ------------------------------------------------------------ 공통 */
   function ilg(p) { return GS.ILGAN[p.chart.dayStem]; }
@@ -2447,7 +2454,7 @@ function gapjaKR(idx) {
         ["천간 십신"].concat([0, 1, 2, 3].map(function (i) { return bi.four[i].god || "—"; }))
       ]),
       para("일주는 " + bi.dayLine + " 이 여덟 글자의 주인은 " + il.kr + "(" + il.han + "), 곧 " + il.nick + "이다. " + il.essence),
-      callout("두루마리의 첫 문장", p.name + "은 " + st.line + " " + (strongNames ? strongNames + " 기운이 가장 세고" : "") + (lackNames ? ", " + lackNames + " 기운이 비어 있다." : ", 오행이 고르게 돌고 있다."))
+      callout("두루마리의 첫 문장", josa(p.name, "은/는") + " " + st.line + " " + (strongNames ? strongNames + " 기운이 가장 세고" : "") + (lackNames ? ", " + lackNames + " 기운이 비어 있다." : ", 오행이 고르게 돌고 있다."))
     ]));
 
     chs.push(chapter("ch1", "1장", "내 팔자의 기질 — 타고난 여덟 글자", [
@@ -2470,7 +2477,7 @@ function gapjaKR(idx) {
     var pl = pastLifeBlock(p);
     chs.push(chapter("ch2", "2장", "전생 캐릭터 — 전생에 나는 누구였을까", [
       scene("두루마리 가장자리에 흐릿한 옛 그림 한 폭이 떠오른다."),
-      lead("전생의 " + p.name + "은 " + pl.title + ", " + pl.role + "이었다."),
+      lead("전생의 " + josa(p.name, "은/는") + " " + pl.title + ", " + pl.role + "이었다."),
       para(pl.story),
       callout("이번 생에 남은 흔적", pl.trace),
       para("이 기질은 " + il.kr + "의 기운과 " + GROUP_MEAN[bi.dominant].name + "이 겹쳐 만든 그림자다. 사람을 끌어들이는 방식도, 지칠 때 혼자 앓는 버릇도 모두 그때의 흔적이다."),
@@ -2525,7 +2532,7 @@ function gapjaKR(idx) {
         { title: "돈이 들어오는 방식", text: c.group["식상"] >= c.group["재성"] ? il.work.split(".")[0] + " 내 재능과 손끝에서 돈이 만들어진다." : il.money },
         { title: "새는 구멍", text: c.group["비겁"] >= 2 ? "사람·모임·보증에서 돈이 샌다. 지인 거래는 문서로 남겨." : c.group["관성"] >= 2 ? "책임과 체면 비용이 샌다. 남을 위한 지출에 선을 그어." : "작은 충동 지출과 구독·구독료 같은 새는 구멍을 조심해." },
         { title: "지켜 줄 곳간", text: GS.favorElements(c).fav.map(function (i) { return GS.ELEM_INFO[i].color; }).join(" · ") + " 계열의 지갑·통장을 쓰면 돈이 붙어." },
-        { title: "부의 한마디", text: "큰돈은 벼는 감각이 아니라 지키는 습관에서 온다." }
+        { title: "부의 한마디", text: "큰돈은 버는 감각이 아니라 지키는 습관에서 온다." }
       ]),
       say(((c.group["재성"] || 0) >= 2 ? "cheonun" : "sinnyeo"), ["네 돈그릇은 " + mg.grade + "이다.", "들어오는 돈을 어떻게 지키느냐가 네 평생 곳간의 크기를 정한다."])
     ]));
@@ -2636,7 +2643,7 @@ function gapjaKR(idx) {
         { label: "한 해 점수", value: y27.score, sub: levelOf(y27.score) },
         { label: "원국과의 관계", value: y27.rels.length ? y27.rels.join(" / ") : "충·합 없음", sub: "지지 관계" }
       ]),
-      para("정미년의 未(미)는 네 일지 " + BRANCHES[c.dayBranch] + "(" + BRANCHES_ANIMAL[c.dayBranch] + ")와 " + (branchRelations(7, c.dayBranch).length ? branchRelations(7, c.dayBranch).join("·") + "의 관계로 얽힌다. " : "직접 얽히지 않아 한 박자 떨어져 지켜보는 해다. ") + "2027년의 중심 기운은 " + GROUP_MEAN[y27.group].good + "."),
+      para("정미년의 未(미)는 네 일지 " + BRANCHES[c.dayBranch] + "(" + BRANCHES_ANIMAL[c.dayBranch] + ")와 " + (branchRelations(7, c.dayBranch).length ? branchRelations(7, c.dayBranch).map(function (r) { return r === "해" ? "해(害)" : r; }).join("·") + "의 관계로 얽힌다. " : "직접 얽히지 않아 한 박자 떨어져 지켜보는 해다. ") + "2027년의 중심 기운은 " + GROUP_MEAN[y27.group].good + "."),
       months(ms, "2027년 열두 달 한눈에"),
       para("가장 센 달은 " + bestM[0].label.replace("월(", "월 ") + ", 가장 조심할 달은 " + badM[0].label.replace("월(", "월 ") + "이다."),
       say("sinnyeo", ["2027년은 한 번에 크게 터지는 해라기보다, 네가 숨겨 둔 그릇이 모양을 드러내는 해다.", "움직일 때와 멈출 때를 구분하면 한 해가 든든해진다."])
@@ -2743,7 +2750,7 @@ function gapjaKR(idx) {
     var chs = [];
     chs.push(chapter("prologue", "序", "정미년 두루마리를 펼치며", [
       scene("새벽바람이 차다. 등 뒤로 새해가 걸어오는 시간이다. 해가 바뀌면 사람마다 마주하는 바람의 결이 다르다."),
-      say("cheongi", [p.name + "야, 서랍 깊이 묶어 두었던 네 두루마리를 꺼내 왔다.", "2027년, 정미년은 붉은 불 아래 양이 서는 해다. 뜨거운 불 기운 위에 마른 흙 기운이 걸터앉은 해라 뜻이 깊다.", "올해가 네 글자 어디에 닿는지부터 살핀다."]),
+      say("cheongi", [josa(p.name, "아/야") + ", 서랍 깊이 묶어 두었던 네 두루마리를 꺼내 왔다.", "2027년, 정미년은 붉은 불 아래 양이 서는 해다. 뜨거운 불 기운 위에 마른 흙 기운이 걸터앉은 해라 뜻이 깊다.", "올해가 네 글자 어디에 닿는지부터 살핀다."]),
       para("2027년은 " + y27.name + "(" + y27.kr + ")년. 네 일간 " + il.kr + "에게 " + y27.god + "(" + y27.group + ")의 기운이 들어오는 해다."),
       callout("정미년이 네게 오는 이름", y27Title(y27.group, c.strength))
     ]));
@@ -2952,7 +2959,7 @@ function gapjaKR(idx) {
 
     chs.push(chapter("n14", "14장", "2027 마지막 당부", [
       scene("두루마리의 끝이 바람에 한 번 펄럭이고, 정미년의 글씨가 천천히 접힌다."),
-      say("cheongi", [p.name + "야, 2027년은 " + y27Title(y27.group, c.strength) + "인 해다.", "가장 센 달에는 담대하게, 조심할 달에는 얌전하게. 그것이면 한 해가 충분하다.", "하늘은 지도를 줄 뿐, 걷는 것은 네 몫이다. 잘 걷고 오너라."]),
+      say("cheongi", [josa(p.name, "아/야") + ", 2027년은 " + y27Title(y27.group, c.strength) + "인 해다.", "가장 센 달에는 담대하게, 조심할 달에는 얌전하게. 그것이면 한 해가 충분하다.", "하늘은 지도를 줄 뿐, 걷는 것은 네 몫이다. 잘 걷고 오너라."]),
       quote("2027 丁未 — 붉은 불 아래, 네가 숨겨 둔 그릇이 모양을 드러내는 해.")
     ]));
 
@@ -3117,7 +3124,7 @@ function gapjaKR(idx) {
     var chs = [];
     chs.push(RH.chapter("prologue", "序", "실타래 강림 — 매듭을 찾다", [
       RH.scene("…실이 내려왔구나. 하늘이 실을 내릴 때는 이유가 하나뿐이란다. 묶인 두 사람이 같이 찾아왔을 때지."),
-      RH.say("baekyeon", ["보아라. 세상 모든 인연은 여기 매듭으로 걸려 있다.", p.name + "과 " + partner.name + ". 어디 보자… 찾았다.", "삼백 년에 하나 나올까 말까 한 문양이구나. " + comp.grade + ", " + comp.total + "점의 매듭이다."]),
+      RH.say("baekyeon", ["보아라. 세상 모든 인연은 여기 매듭으로 걸려 있다.", RH.josa(p.name, "과/와") + " " + partner.name + ". 어디 보자… 찾았다.", "삼백 년에 하나 나올까 말까 한 문양이구나. " + comp.grade + ", " + comp.total + "점의 매듭이다."]),
       RH.p(p.name + "(" + ip.kr + ")과 " + partner.name + "(" + iq.kr + ")의 사주를 맞댔다."),
       bothTable(p, partner, p.name, partner.name),
       RH.callout("두 사람의 매듭 한마디", comp.grade + " · " + comp.total + "점 — " + gift + "."),
@@ -3350,7 +3357,7 @@ function gapjaKR(idx) {
     var chs = [];
     chs.push(RH.chapter("prologue", "序", "실의 차원 — 너희 실을 찾았다", [
       RH.scene("…눈을 떠 보아라. 사방이 붉지. 놀라지 마라. 여기서는 내가 길잡이다."),
-      RH.say("baekyeon", ["여기는 사람 사는 데가 아니다. 세상 모든 인연이 붉은 실로 걸려 있는 자리지.", "보아라. 이 수만 가닥이 전부, 누군가와 누군가란다. …찾았다.", p.name + "과 " + partner.name + "의 실이구나. " + since + " 전에 약해진 실은 끊어진 게 아니라 — 닳은 게다."]),
+      RH.say("baekyeon", ["여기는 사람 사는 데가 아니다. 세상 모든 인연이 붉은 실로 걸려 있는 자리지.", "보아라. 이 수만 가닥이 전부, 누군가와 누군가란다. …찾았다.", RH.josa(p.name, "과/와") + " " + partner.name + "의 실이구나. " + since + " 전에 약해진 실은 끊어진 게 아니라 — 닳은 게다."]),
       RH.p(p.name + "(" + ip.kr + ")과 " + partner.name + "(" + iq.kr + ")의 실을 마주 잡았다. 두 실은 " + relTextOf(comp) + "으로 얽혀 있다."),
       RH.score(reScore, "재회의 실 점수", reGrade, reGrade + " — " + reunionLine(reGrade)),
       RH.callout("백연도사의 첫마디", "실이 닳은 건 네 잘못이 아니다. 다시 잇느냐 마느냐가 네 몫일 뿐이다.")
@@ -3657,7 +3664,7 @@ function gapjaKR(idx) {
     ]));
 
     chs.push(RH.chapter("b12", "12장", "다음 인연 — 마지막 당부", [
-      RH.say("hongyeon", [p.name + "아, 실은 네 손목에 이미 감겨 있어.", "다만 네가 고개를 숙이고 있으면 마주치지 못해. 고개를 들고, " + bestM[0].label.replace("월", "월 ") + "에 밖으로 나와.", "그 사람이 오는 걸 기다리지 말고, 네가 걸어가면 그 사람이 먼저 알아볼 거야.", "행복해져야 해. 그게 이 실을 단단히 묶는 법이야."]),
+      RH.say("hongyeon", [RH.josa(p.name, "아/야") + ", 실은 네 손목에 이미 감겨 있어.", "다만 네가 고개를 숙이고 있으면 마주치지 못해. 고개를 들고, " + bestM[0].label.replace("월", "월 ") + "에 밖으로 나와.", "그 사람이 오는 걸 기다리지 말고, 네가 걸어가면 그 사람이 먼저 알아볼 거야.", "행복해져야 해. 그게 이 실을 단단히 묶는 법이야."]),
       RH.quote("緣分 — 수만 가닥 중 한 가닥은 이미 네 손목에 걸려 있다.")
     ]));
 
@@ -3937,7 +3944,7 @@ function gapjaKR(idx) {
 
     chs.push(RH.chapter("c11", "11장", "앞으로 3년, 마지막 당부", [
       RH.p("앞으로 3년의 큰 흐름은 " + [2027, 2028, 2029].map(function (y) { var f = RH.yearFortuneLine(c, y); return y + "년 " + f.god + "(" + f.score + "점)"; }).join(", ") + "이다."),
-      RH.say("cheongi", [p.name + "아, 일은 너를 태우라고 있는 게 아니다.", "그릇에 맞는 판을 만나면 일이 재미있어지고, 재미있으면 오래 간다.", "문이 열리는 달에 담대하게, 닫히는 달엔 성실하게. 그리하면 3년 뒤 다른 자리에 서 있을 것이다."]),
+      RH.say("cheongi", [RH.josa(p.name, "아/야") + ", 일은 너를 태우라고 있는 게 아니다.", "그릇에 맞는 판을 만나면 일이 재미있어지고, 재미있으면 오래 간다.", "문이 열리는 달에 담대하게, 닫히는 달엔 성실하게. 그리하면 3년 뒤 다른 자리에 서 있을 것이다."]),
       RH.quote("一技千里 — 한 가지 그릇을 제대로 알면 천 리를 간다.")
     ]));
 
