@@ -5003,8 +5003,7 @@ function gapjaKR(idx) {
     };
   }
 
-  function startWizard(slug) {
-    var pd = prod(slug); if (!pd) { UI.go("#/"); return; }
+  function initWizard(slug) {
     var steps = stepsFor(slug);
     var data = {};
     if (S.profileRaw) {
@@ -5013,6 +5012,10 @@ function gapjaKR(idx) {
       data.dateStr = raw.dateStr || ""; data.timeUnknown = raw.timeUnknown !== false; data.hour = raw.hour; data.minute = raw.minute; data.mbti = raw.mbti || "";
     }
     S.wizard = { slug: slug, i: 0, data: data, err: "" };
+  }
+  function startWizard(slug) {
+    var pd = prod(slug); if (!pd) { UI.go("#/"); return; }
+    initWizard(slug);
     UI.go("#/p/" + slug + "/form");
   }
   GS.startWizard = startWizard;
@@ -5023,7 +5026,7 @@ function gapjaKR(idx) {
     var pd = prod(slug);
     if (!pd) return { html: '<div class="screen">' + UI.topbar() + "</div>" };
     if (slug === "tarot") { return GS.SCREENS.tarotscreen("tarot"); }
-    if (!S.wizard || S.wizard.slug !== slug) { startWizard(slug); return { html: '<div class="screen"><p class="loading">두루마리를 펴는 중…</p></div>' }; }
+    if (!S.wizard || S.wizard.slug !== slug) { initWizard(slug); }
     var steps = stepsFor(slug);
     var w = S.wizard;
     if (w.i >= steps.length) w.i = steps.length - 1;
@@ -5322,14 +5325,17 @@ function gapjaKR(idx) {
   /* =====================================================================
      타로 리딩 화면
      ===================================================================== */
-  function startTarot() {
+  function initTarot() {
     S.tarot = { step: "name", name: S.profile ? S.profile.name : "", question: "", picks: [], picked: {} };
+  }
+  function startTarot() {
+    initTarot();
     UI.go("#/p/tarot/reading");
   }
   GS.startTarot = startTarot;
 
   GS.SCREENS.tarotscreen = function () {
-    if (!S.tarot) { startTarot(); return { html: '<div class="screen"><p class="loading">촛불을 켜는 중…</p></div>' }; }
+    if (!S.tarot) { initTarot(); }
     var st = S.tarot;
     var ch = GS.CHARACTERS.miji;
     var body = "", after = null;
