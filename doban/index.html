@@ -275,8 +275,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .sslist em{font-style:normal;font-size:10.6px;color:var(--ink3);border:1px solid var(--line2);border-radius:3px;padding:0 5px}
 
 /* 근거·표·리스트 */
-.evd{margin:10px 0;padding:9px 12px;background:#f6eedc;border:1px solid #e5d5b6;border-left:3px solid var(--red);border-radius:4px}
-.evd-main{margin:0 !important;font-weight:700;font-size:14.8px;line-height:1.7;color:#2c221a !important}
+.evd{margin:10px 0;padding:9px 12px;background:#f6eedc;border:1px solid #e5d5b6;border-left:3px solid var(--red);border-radius:4px}.evd-main{margin:0 !important;font-weight:700;font-size:14.8px;line-height:1.7;color:#2c221a !important}
 .evd-tag{display:inline-block;font-size:10.4px;font-weight:700;color:#fff8ee;background:var(--red);padding:1px 6px;border-radius:3px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
 .evd-why{margin:4px 0 0 !important;font-size:12.8px;line-height:1.7;color:var(--ink2) !important}
 .evd-why span{color:var(--red);font-weight:700}
@@ -357,7 +356,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .habit.bad{border-left:3px solid var(--red)}
 .habit > span{display:block;font-size:11.4px;font-weight:700;letter-spacing:.04em;margin-bottom:3px;color:var(--ink2)}
 
-.worry{position:relative;margin:16px 0 6px;padding:12px 13px 12px;border:1px solid #dcb9a6;border-radius:5px;background:#fbf1e6}
+.worry{position:relative;margin:16px 0 6px;padding:12px 13px 12px;border:1px solid #dcb9a6;border-radius:5px;background:#fbf1e6;scroll-margin-top:62px}
 .worry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red);border-radius:5px 0 0 5px}
 .wh{margin-bottom:4px}
 .wtag{display:inline-block;font-size:10.4px;font-weight:700;color:#fff8ee;background:var(--red);border-radius:3px;padding:1px 7px;letter-spacing:.04em}
@@ -2889,7 +2888,8 @@ DOBAN.tocOf = function (Rl) {
     closeDrawer();
     var el = $(id);
     if (!el) return;
-    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    var far = Math.abs(el.getBoundingClientRect().top) > 2200;
+    try { el.scrollIntoView({ behavior: far ? 'auto' : 'smooth', block: 'start' }); }
     catch (e) { el.scrollIntoView(); }
     el.classList.remove('flash');
     void el.offsetWidth;
