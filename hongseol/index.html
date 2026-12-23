@@ -1508,7 +1508,7 @@ function gapjaKR(idx) {
 (function (global) {
   'use strict';
   var HS = global.HS;
-  var iga = HS.iga, josa = HS.josa, callName = HS.callName, eul = HS.eul;
+  var iga = HS.iga, josa = HS.josa, callName = HS.callName, eul = HS.eul, hasBatchim = HS.hasBatchim;
   var EL = HS.EL, EL_HAN = HS.EL_HAN, EL_TRAIT = HS.EL_TRAIT, EL_LACK = HS.EL_LACK;
 
   function esc(s) {
@@ -1648,7 +1648,7 @@ function gapjaKR(idx) {
   function monthParagraph(c) {
     var mp = c.pillars[2];
     var sGod = mp.stemTenGod || '비견', bGod = mp.branchTenGod || '비견';
-    return '사회와 환경 속의 모습을 보여 주는 월주에는 천간 <b>' + sGod + '</b>, 지지 <b>' + bGod + '</b>' + josa(bGod, '이', '가') + ' 있습니다. ' +
+    return '사회와 환경 속의 모습을 보여 주는 월주에는 천간 <b>' + sGod + '</b>, 지지 <b>' + bGod + '</b>' + (hasBatchim(bGod) ? '이' : '가') + ' 있습니다. ' +
       HS.GOD_SHORT[sGod] + ' 재능이 겉으로, ' + HS.GOD_SHORT[bGod] + ' 흐름이 속으로 함께 흐릅니다.';
   }
 
@@ -1700,7 +1700,7 @@ function gapjaKR(idx) {
       '<p class="para">' + strengthParagraph(c) + '</p>' +
       '<p class="para">' + monthParagraph(c) + '</p>' +
       '<h4 class="sec-sub"><i>3</i>' + loveHeading + '</h4>' +
-      '<div class="tri-head">' + (isMe ? '내가 사랑하는 방식' : esc(c.name) + josa(c.name, '이', '가') + ' 사랑하는 방식') + '</div>' + loveCards(c) +
+      '<div class="tri-head">' + (isMe ? '내가 사랑하는 방식' : esc(c.name) + (hasBatchim(c.name) ? '이' : '가') + ' 사랑하는 방식') + '</div>' + loveCards(c) +
       '<div class="love-sum"><span>가장 원하는 것</span><b>' + c.stem.want + '</b><span>가장 두려운 것</span><b>' + c.stem.fear + '</b></div>' +
       '<p class="para">' + HS.GROUP_LOVE_DEEP[c.dominant] + '</p>';
   }
@@ -1744,7 +1744,7 @@ function gapjaKR(idx) {
       (R.stemRel.combine ? '게다가 두 사람의 일간이 천간합으로 묶여 있어서, 처음부터 강하게 끌리는 힘이 있었어.' : (R.stemRel.sameEl ? '일간이 같은 오행이라, 처음부터 “나랑 비슷한 사람”이라는 편안함이 있었어.' : '일간의 기운이 서로 다른 색이라, 신기하게 끌리는 맛이 있었어.'));
     var why2 = pulls.length ? pulls[0].desc : '지지 사이에 끌어당기는 합은 없지만, 오히려 그래서 서로의 빈 곳을 궁금해하는 사이였어.';
     var why3 = (me.dayEl === ot.dayEl) ? '두 사람의 일간 오행이 같아서, 말하지 않아도 통하는 구석이 있었어. 그게 힘이 되기도 하고, 같은 곳에서 같이 상하기도 해.' :
-      ((me.dayEl + 1) % 5 === ot.dayEl ? ot.name + '의 기운이 ' + me.name + '을 생해 주는 자리야. 그래서 ' + iga(me.name) + ' ' + ot.name + ' 곁에서 힘을 얻고, 그 사람은 너를 챙기고 싶어 했어.' :
+      ((me.dayEl + 1) % 5 === ot.dayEl ? ot.name + '의 기운이 ' + eul(me.name) + ' 생해 주는 자리야. 그래서 ' + iga(me.name) + ' ' + ot.name + ' 곁에서 힘을 얻고, 그 사람은 너를 챙기고 싶어 했어.' :
         ((ot.dayEl + 1) % 5 === me.dayEl ? me.name + '의 기운이 ' + ot.name + '에게 힘을 보태 주는 자리야. 그래서 ' + iga(me.name) + ' ' + eul(ot.name) + ' 더 챙기고 싶어 했어.' :
           me.dayElKr + '와 ' + ot.dayElKr + '가 서로 다른 방향의 기운이라, 처음에는 신기하게 끌리다가도 생활 속에서 부딪칠 자리가 많았어.'));
 
@@ -1955,8 +1955,8 @@ function gapjaKR(idx) {
     var letter = [
       call + ', 이 편지는 네가 몇 번이나 다시 읽어도 좋게, 실 한 가닥처럼 짧게 적었어.',
       ot.name + '과의 실은 지금 ' + R.stageGauge + ', ' + R.stage + '단계야. ' + R.stageDesc,
-      '네 일간 ' + iga(me.stem.kr) + ' ' + me.stem.img + '을 닮은 사람이야. ' + me.stem.outerLong + ' 그런 ' + iga(me.name) + ' ' + R.labels.who + ' 헤어지자고 했을 때, 그 한마디를 준비하는 데 얼마나 오래 걸렸을까.',
-      '그 사람 ' + ot.name + '은 ' + iga(ot.stem.kr) + '. ' + ot.stem.outerLong + ' 겉으로는 아무렇지 않아 보여도, 속으로는 네가 생각보다 오래 남아 있을 거야.',
+      '네 일간 ' + iga(me.stem.kr) + ' ' + eul(me.stem.img) + ' 닮은 사람이야. ' + me.stem.outerLong + ' 그런 ' + iga(me.name) + ' ' + R.labels.who + ' 헤어지자고 했을 때, 그 한마디를 준비하는 데 얼마나 오래 걸렸을까.',
+      '그 사람 ' + josa(ot.name, '은', '는') + ' ' + iga(ot.stem.kr) + '. ' + ot.stem.outerLong + ' 겉으로는 아무렇지 않아 보여도, 속으로는 네가 생각보다 오래 남아 있을 거야.',
       R.inp.why === 'third' ? '다른 사람이 생겼다는 말에 네가 얼마나 무너졌을지 알아. 하지만 그건 네가 부족해서가 아니라, 두 사람 사이에 줄어든 관심을 서로가 말하지 못해서야.' :
         R.inp.why === 'tired' || R.inp.why === 'cooled' ? '더 이상 애쓰는 것도, 참는 것도 지쳤을 거야. 그건 사랑이 없어서가 아니라, 사랑을 지킬 힘이 다 빠져서야.' :
           '그날의 서운함은 네가 부족해서 생긴 게 아니야. 서로 다른 마음을 풀어낼 방법을 몰랐던 거야.',
