@@ -2130,7 +2130,7 @@ var SONNYEO = (function () {
       foods: SNDATA.ELEM[us.yong].foods,
       exercises: SNDATA.ELEM[us.yong].exercises,
       note: '사주로 보는 기운의 결이에요 — 의학적 진단이 아니니, 몸이 보내는 신호는 꼭 진료로 확인하세요.',
-      summary: '사주에서 ' + ELEM_KR[weakEl] + ' 기운이 ' + cnt[weakEl] + '개로 가장 약해요. ' + SNDATA.ELEM[weakEl].weak + ' 쪽부터 살피셔야 합니다. ' + SNDATA.ELEM[us.yong].name + ' 기운을 채우는 것이 보약이에요.'
+      summary: '사주에서 ' + ELEM_KR[weakEl] + ' 기운이 ' + cnt[weakEl] + '개로 가장 약해요. ' + SNDATA.ELEM[weakEl].weak + '부터 살피셔야 합니다. ' + SNDATA.ELEM[us.yong].name + ' 기운을 채우는 것이 보약이에요.'
     };
 
     /* ---- 제8장 개운 ---- */
@@ -2139,8 +2139,12 @@ var SONNYEO = (function () {
     var bestWMonth = nextMonthsOfY.slice().sort(function (a, b) { return b.wealth - a.wealth || a.month - b.month; })[0];
     var bestLMonth = nextMonthsOfY.slice().sort(function (a, b) { return b.love - a.love || a.month - b.month; })[0];
     var badWMonth = nextMonthsOfY.slice().sort(function (a, b) { return a.wealth - b.wealth || a.month - b.month; })[0];
-    var badHMonth = nextMonthsOfY.slice().sort(function (a, b) { return a.health - b.health || a.month - b.month; })[0];
-    var badKMonth = nextMonthsOfY.slice().sort(function (a, b) { return a.work - b.work || a.month - b.month; })[0];
+    var badHMonth = nextMonthsOfY.slice().filter(function (m) { return m.month !== badWMonth.month; })
+      .sort(function (a, b) { return a.health - b.health || a.month - b.month; })[0] || badWMonth;
+    var badKMonth = nextMonthsOfY.slice().filter(function (m) { return m.month !== badWMonth.month && m.month !== badHMonth.month; })
+      .sort(function (a, b) { return a.work - b.work || a.month - b.month; })[0]
+      || nextMonthsOfY.slice().filter(function (m) { return m.month !== badWMonth.month; })
+        .sort(function (a, b) { return a.work - b.work || a.month - b.month; })[0] || badWMonth;
     var nextClash = yNext.rels.filter(function (r) { return r.kind === '충'; });
     var avoid = [
       { n: '01', title: '새는 돈', text: (nextClash.length ? '일지·' + nextClash[0].label + '와 부딪히는 기운이라 ' : '') + '큰 지출과 보증·계약을 피하세요. 특히 ' + badWMonth.label + '은 지갑을 닫아 두는 달입니다.' },
