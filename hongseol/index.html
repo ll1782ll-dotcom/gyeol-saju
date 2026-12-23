@@ -1648,7 +1648,7 @@ function gapjaKR(idx) {
   function monthParagraph(c) {
     var mp = c.pillars[2];
     var sGod = mp.stemTenGod || '비견', bGod = mp.branchTenGod || '비견';
-    return '사회와 환경 속의 모습을 보여 주는 월주에는 천간 <b>' + sGod + '</b>, 지지 <b>' + bGod + '</b>가 있습니다. ' +
+    return '사회와 환경 속의 모습을 보여 주는 월주에는 천간 <b>' + sGod + '</b>, 지지 <b>' + bGod + '</b>' + josa(bGod, '이', '가') + ' 있습니다. ' +
       HS.GOD_SHORT[sGod] + ' 재능이 겉으로, ' + HS.GOD_SHORT[bGod] + ' 흐름이 속으로 함께 흐릅니다.';
   }
 
@@ -1677,13 +1677,13 @@ function gapjaKR(idx) {
     var who = isMe ? '너' : c.name;
     var speech;
     if (isMe) {
-      speech = callMe + ', 네 일간은 ' + iga(c.stem.kr) + '이야. ' + c.stem.img + '처럼 ' + c.stem.t1 + '. 달래 주진 않을 거야. 너부터 똑바로 보자.';
+      speech = callMe + ', 네 일간은 ' + josa(c.stem.kr, '이야', '야') + '. ' + c.stem.img + '처럼 ' + c.stem.t1 + '. 달래 주진 않을 거야. 너부터 똑바로 보자.';
     } else {
-      speech = callMe + ', 이제 ' + c.name + ' 쪽 실을 볼게. 일간은 ' + iga(c.stem.kr) + '이야. ' + c.stem.t1 + '. ' + iga(c.name) + ' 끝내 말하지 못한 건, 이 명식 속에 숨어 있어.';
+      speech = callMe + ', 이제 ' + c.name + ' 쪽 실을 볼게. 일간은 ' + josa(c.stem.kr, '이야', '야') + '. ' + c.stem.t1 + '. ' + iga(c.name) + ' 끝내 말하지 못한 건, 이 명식 속에 숨어 있어.';
     }
-    var heading = isMe ? '1 내 사주의 생김새' : '1 ' + esc(c.name) + ' 사주의 생김새';
-    var faceHeading = isMe ? '2 나의 겉과 속' : '2 ' + esc(c.name) + '의 겉과 속';
-    var loveHeading = isMe ? '3 나의 연애 방식' : '3 ' + esc(c.name) + '의 연애 방식';
+    var heading = isMe ? '내 사주의 생김새' : esc(c.name) + ' 사주의 생김새';
+    var faceHeading = isMe ? '나의 겉과 속' : esc(c.name) + '의 겉과 속';
+    var loveHeading = isMe ? '나의 연애 방식' : esc(c.name) + '의 연애 방식';
     var tableTitle = isMe ? '나의 명식' : esc(c.name) + '의 명식';
 
     var table = chartTable(c).replace('나의 명식', tableTitle);
@@ -1700,7 +1700,7 @@ function gapjaKR(idx) {
       '<p class="para">' + strengthParagraph(c) + '</p>' +
       '<p class="para">' + monthParagraph(c) + '</p>' +
       '<h4 class="sec-sub"><i>3</i>' + loveHeading + '</h4>' +
-      '<div class="tri-head">' + (isMe ? '내가 사랑하는 방식' : esc(c.name) + '이 사랑하는 방식') + '</div>' + loveCards(c) +
+      '<div class="tri-head">' + (isMe ? '내가 사랑하는 방식' : esc(c.name) + josa(c.name, '이', '가') + ' 사랑하는 방식') + '</div>' + loveCards(c) +
       '<div class="love-sum"><span>가장 원하는 것</span><b>' + c.stem.want + '</b><span>가장 두려운 것</span><b>' + c.stem.fear + '</b></div>' +
       '<p class="para">' + HS.GROUP_LOVE_DEEP[c.dominant] + '</p>';
   }
@@ -1774,7 +1774,7 @@ function gapjaKR(idx) {
     var speech = R.names.meCall + ', 겉으로 보인 이유는 ' + R.labels.why + '라고 했지. ' + '틀린 말은 아니야. 하지만 실은 거기서 금이 간 게 아니야. 더 안쪽을 보자.';
     var inner = [];
     if (R.coreClash) {
-      inner.push('명식에서 가장 크게 부딪치는 자리는 <b>' + R.coreClash.type + '</b>이야. ' + R.coreClash.desc.replace(/입니다\./g, '이야.'));
+      inner.push('명식에서 가장 크게 부딪치는 자리는 <b>' + R.coreClash.type + '</b>이야. ' + R.coreClash.desc.replace(/입니다\./g, '이야.').replace(/있습니다\./g, '있어.'));
       inner.push('그래서 ' + iga(me.name) + ' ' + ot.name + '에게 기대는 방식과, ' + iga(ot.name) + ' ' + me.name + '에게 기대는 방식이 어긋났어. 한 사람은 더 가까이 가고 싶고, 한 사람은 숨 쉴 틈을 원했을 거야.');
     } else {
       inner.push('두 사람의 지지 사이에 크게 부딪치는 자리(충·형·해)는 없어. 그런데도 실이 풀린 건, 서로를 당겨 주는 힘보다 일상에서 쌓이는 서운함을 처리하는 방식이 달랐기 때문이야.');
@@ -2030,7 +2030,7 @@ function gapjaKR(idx) {
       '<div class="key-card"><span class="kc-n">열쇠 3</span><b>헤어진 진짜 이유</b><ol class="kc-list">' +
       '<li><span>1</span>' + R.labels.whyData.outer + '</li>' +
       '<li><span>2</span>' + (R.coreClash ? '명식의 ' + R.coreClash.type + ' — ' + R.coreClash.desc : '뚜렷한 충이 없어 서운함을 넘긴 것이 원인이 됐습니다.') + '</li>' +
-      '<li><span>3</span>' + me.dominant + ' 기운과 ' + ot.dominant + ' 기운이 부딪혀, 서운함을 푸는 방식이 달랐습니다.</li></ol></div>' +
+      '<li><span>3</span>' + (me.dominant === ot.dominant ? '두 사람 모두 ' + me.dominant + ' 기운이 강해, 서운함을 푸는 방식이 서로 닮았습니다. 그래서 둘 다 먼저 말을 꺼내지 못했습니다.' : me.dominant + ' 기운이 강한 쪽과 ' + ot.dominant + ' 기운이 강한 쪽이 부딪혀, 서운함을 푸는 방식이 달랐습니다.') + '</li></ol></div>' +
       '<div class="key-card"><span class="kc-n">열쇠 4</span><b>아직 남아 있는 마음</b><ol class="kc-list">' +
       '<li><span>1</span>' + (R.rel.pulls.length ? '두 사람 사이에 ' + R.rel.pulls.length + '곳의 끌어당김(' + R.rel.pulls.slice(0, 2).map(function (x) { return x.type; }).join(', ') + ')이 남아 있습니다.' : '직접적인 합은 없지만, 두 사람의 일간 관계(' + R.meToOt.god + ')가 인연을 놓지 못하게 합니다.') + '</li>' +
       '<li><span>2</span>' + (ot.strength === '신강' ? esc(ot.name) + ' 쪽은 정리할 때는 빠르지만, 오래 끌고 가는 편입니다.' : esc(ot.name) + ' 쪽은 겉으로 정리해도 속에 오래 남기는 편입니다.') + '</li>' +
@@ -2044,7 +2044,7 @@ function gapjaKR(idx) {
     chapters.forEach(function (c, i) {
       detail += '<section class="chap' + (i === 0 ? ' open' : '') + '" id="' + c.id + '">' +
         '<button type="button" class="chap-head" aria-expanded="' + (i === 0 ? 'true' : 'false') + '" data-chap="' + c.id + '">' +
-        '<span class="ch-n">' + c.n + '</span><span class="ch-t"><b>' + c.t + '</b><i>' + c.s + '</i></span><em class="ch-ic">−</em></button>' +
+        '<span class="ch-n">' + c.n + '</span><span class="ch-t"><b>' + c.t + '</b><i>' + c.s + '</i></span><em class="ch-ic">' + (i === 0 ? '−' : '+') + '</em></button>' +
         '<div class="chap-body">' + c.html + '</div></section>';
     });
     detail += '</div></section>';
@@ -2338,7 +2338,12 @@ function gapjaKR(idx) {
       inp.addEventListener('input', function () {
         var v = digits(inp.value).slice(0, 8);
         if (v !== inp.value) inp.value = v;
+        clearErr();
       });
+    });
+    ['meName', 'otName'].forEach(function (id) {
+      var inp = $(id);
+      inp.addEventListener('input', clearErr);
     });
 
     window.addEventListener('scroll', scrollSpy, { passive: true });
