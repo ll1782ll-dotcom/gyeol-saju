@@ -2477,7 +2477,7 @@ function renderReport(rep) {
 
   h += '<div class="rc-total"><div class="rc-total-row"><span>합계</span><b>0원</b></div><div class="rc-total-note">전 항목 무료 · 가입 없음 · 영수증 한 장에 다 담았어</div></div>';
   h += '<div class="rc-code">' + barcode() + '</div><div class="rc-code-txt">' + esc(rep.id) + "</div>";
-  h += '<p class="rc-thanks">' + esc(alba.name) + "이(가) 정성껏 찍었습니다 · 점빵 24</p>";
+  h += '<p class="rc-thanks">' + esc(jbI(alba.name)) + " 정성껏 찍었습니다 · 점빵 24</p>";
   h += "</article>";
   return h;
 }
