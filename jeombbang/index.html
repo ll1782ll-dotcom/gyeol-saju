@@ -1391,8 +1391,8 @@ function jbReportCompat(me, other, ans) {
       "한 가지만 기억해 — " + (cmp.br.indexOf("충") >= 0 ? "부딪힐 때 먼저 3분 멈추기." : "서운한 건 그날 말하기.") + " 이거면 충분해."
     ] }
   ];
-  r.verdict = score >= 85 ? "천생연분급 " + score + "점. " + good[0].m + "월이 함께 계획 세우기 좋아." : score >= 72 ? "꽤 잘 맞는 사이 " + score + "점. 다른 점을 리듬으로." : score >= 58 ? "노력하면 더 좋아지는 " + score + "점. 3분 멈추기부터." : "노력이 필요한 사이 " + score + "점. 3분 멈추기부터.";
-  r.tags = [score >= 85 ? "천생연분급" : score >= 72 ? "잘 맞는 편" : "노력형", brName ? brName + " 일지" : "무난한 결", good[0].m + "월 기회"];
+  r.verdict = score >= 85 ? "천생연분급 " + score + "점. " + good[0].m + "월이 함께 계획 세우기 좋아." : score >= 72 ? "꽤 잘 맞는 사이 " + score + "점. 다른 점을 리듬으로." : score >= 58 ? "노력하면 더 좋아지는 " + score + "점. 3분 멈추기부터." : score >= 44 ? "밀당이 필요한 " + score + "점. 3분 멈추기부터." : "서로 배울 게 많은 " + score + "점. 3분 멈추기부터.";
+  r.tags = [score >= 85 ? "천생연분급" : score >= 72 ? "잘 맞는 편" : score >= 58 ? "노력형" : "밀당 필요", brName ? brName + " 일지" : "무난한 결", good[0].m + "월 기회"];
   return r;
 }
 
