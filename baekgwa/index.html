@@ -2059,7 +2059,8 @@ function bkRelSentence(rel) {
 }
 
 /* 원국 카드 (4기둥) */
-function bkPillars(person) {
+function bkPillars(person, tag) {
+  tag = tag == null ? '나' : tag;
   var ch = person.chart;
   var P = {};
   ch.pillars.forEach(function (p) { P[p.key] = p; });
@@ -2071,7 +2072,7 @@ function bkPillars(person) {
       return;
     }
     html += '<div class="pillar' + (k === 'day' ? ' me' : '') + '">' +
-      '<span class="pk">' + BK_PILLAR_HEAD[k] + (k === 'day' ? ' · 나' : '') + '</span>' +
+      '<span class="pk">' + BK_PILLAR_HEAD[k] + (k === 'day' && tag ? ' · ' + tag : '') + '</span>' +
       '<b class="ps">' + STEMS[p.stem] + '</b><span class="pkr">' + STEMS_KR[p.stem] + '·' + ELEMENTS[STEM_EL[p.stem]] + '</span>' +
       '<b class="pb">' + BRANCHES[p.branch] + '</b><span class="pkr">' + BRANCHES_KR[p.branch] + '·' + ELEMENTS[BRANCH_EL[p.branch]] + '</span>' +
       '<span class="pg">' + (p.stemTenGod || '') + ' · ' + (p.stage || '') + '</span></div>';
@@ -2178,7 +2179,7 @@ function bkMarriageWindows(chart, gender, fromYear, span) {
     var y = fromYear + i;
     var s = stSeun(y, chart);
     var why = [];
-    if (spouseGod.indexOf(s.god) >= 0) why.push('천간 ' + s.stem + '이 ' + s.god + ' — 배우자 별이 드는 해');
+    if (spouseGod.indexOf(s.god) >= 0) why.push('천간 ' + STEMS[s.stem] + '(' + STEMS_KR[s.stem] + ') ' + s.god + ' — 배우자 별이 드는 해');
     var drel = stBranchRel(s.branch, chart.dayBranch);
     if (drel.indexOf('육합') >= 0) why.push('일지와 육합 — 배우자 자리가 열리는 해');
     if (drel.indexOf('삼합') >= 0) why.push('일지와 삼합 — 인연이 이어지는 해');
@@ -2264,17 +2265,17 @@ function bkBuildLifetime(me, st) {
     bkP(stem.title + '. ' + stem.outer) + bkNote('음력·윤달은 양력으로 바꾸고, 월주는 절입 시각을 기준으로, 일주는 조자시(23시) 기준으로 계산했어요.'));
 
   /* 02 일주 */
-  add('l02', '02', STEMS[ch.dayStem] + BRANCHES[ch.dayBranch] + '(' + STEMS_KR[ch.dayStem] + BRANCHES_KR[ch.dayBranch] + ') 일주, 어떤 사람이냐면', '', bkP('일주는 나라는 사람의 중심이에요. 천간 ' + STEMS[ch.dayStem] + stem.tree + ' 위에 지지 ' + BRANCHES[ch.dayBranch] + '(' + ilji.key + ')가 앉아 있어요.') +
+  add('l02', '02', STEMS[ch.dayStem] + BRANCHES[ch.dayBranch] + '(' + STEMS_KR[ch.dayStem] + BRANCHES_KR[ch.dayBranch] + ') 일주, 어떤 사람이냐면', '', bkP('일주는 나라는 사람의 중심이에요. 천간 ' + STEMS[ch.dayStem] + '(' + STEMS_KR[ch.dayStem] + ' · ' + stem.tree + ') 위에 지지 ' + BRANCHES[ch.dayBranch] + '(' + BRANCHES_KR[ch.dayBranch] + ' · ' + ilji.key + ')가 앉아 있어요.') +
     bkP(stem.outer + ' ' + ilji.desc) + bkP('그래서 ' + bkName(me) + '님은 ' + stem.name + '이자 ' + ilji.key + '의 결을 함께 가진 사람이에요. ' + (ch.pillars[1].stemTenGod ? BK_GODS[ch.pillars[1].stemTenGod].desc : '')) +
     bkChips(stem.tags) + bkNote('일간 ' + STEMS[ch.dayStem] + ' · 일지 ' + BRANCHES[ch.dayBranch] + ' · 십신 ' + (ch.pillars[1].stemTenGod || '') + ' · 12운성 ' + (ch.pillars[1].stage || '')));
 
   /* 03 밖에서 보이는 나 */
   add('l03', '03', '밖에서 보이는 나', '', bkP('사람들이 먼저 보는 것은 타고난 기운의 겉면이에요. ' + bkName(me) + '님의 겉은 ' + stem.outer) +
     bkP(bkName(me) + '님 사주에서 ' + ELEMENTS[weakEl] + ' 기운은 ' + ch.counts[weakEl] + '개로 가장 적어요. 그래서 ' + ELEMENTS[weakEl] + '의 결 — ' + BK_EL_DETAIL[weakEl].trait + ' — 이 낯설게 느껴져 노력으로 채우려는 모습이 보여요.') +
-    bkP('주변 사람들이 보기에 ' + bkName(me) + '님은 ' + BK_EL_DETAIL[STEM_EL[ch.dayStem]].trait + ' 을 가진 사람이에요. ' + stem.advice));
+    bkP('주변 사람들이 보기에 ' + bkName(me) + '님은 ' + BK_EL_DETAIL[STEM_EL[ch.dayStem]].trait + '을 가진 사람이에요. ' + stem.advice));
 
   /* 04 속마음 (필독) */
-  add('l04', '04', '남한테 절대 안 보여주는 속마음', '필독', bkP('겉으로 보이는 나와 혼자 있을 때의 나는 꽤 달라요. ' + bkName(me) + '님은 ' + stem.inner) +
+  add('l04', '04', '남한테 절대 안 보여주는 속마음', '필독', bkP('겉으로 보이는 나와 혼자 있을 때의 나는 꽤 달라요. ' + stem.inner) +
     bkP((ch.strength === '신강' ? '기운이 강한 사주라, 밖에서는 더 다정하고 더 참는 쪽을 골라요. ' : (ch.strength === '신약' ? '기운이 여린 사주라, 밖에서는 누구보다 단단한 척을 해요. ' : '기운이 고르게 자리한 사주라, 밖에서는 무난하고 속에서는 끝까지 따져요. ')) +
       '대표 기운은 ' + topG + '이고 다음이 ' + secG + '이에요. ' + gCount[topG].desc) +
     bkP('속마음은 ' + BK_ILJI[ch.dayBranch].key + '의 결로 흘러요. ' + ilji.desc + ' 혼자 있는 시간에 ' + bkName(me) + '님을 충전하게 해 주는 건 ' + ELEMENTS[weakEl] + ' 기운이에요. ' + stem.advice));
@@ -2288,7 +2289,7 @@ function bkBuildLifetime(me, st) {
   /* 06 살 */
   add('l06', '06', '내 사주에 붙은 살, 하나도 빼지 않고 풀어 볼게요', '', bkP('사주에서 살(殺)은 무섭고 나쁜 것이 아니라, 그 사람에게 붙는 특별한 표지예요. ' + bkName(me) + '님 사주에 보이는 살은 모두 ' + sinUnique.length + '가지예요.') +
     bkUl(sinUnique.map(function (n) { return '<b>' + n + '</b>(' + (me.sinsalAll.by[n] || []).join(', ') + ') — ' + (BK_SHINSAL_DESC[n] || '') + ''; })) +
-    bkP(sinUnique.length ? '이 중에서 ' + sinUnique.slice(0, 2).join(', ') + bkJ(sinUnique.slice(0, 2).join(''), '이', '가') + ' ' + bkName(me) + '님의 성격과 인생 장면에서 가장 자주 등장해요. 살은 관리를 잘하면 재능이 되고, 방치하면 반복되는 사건이 돼요.' : '두드러진 살이 적은 편이에요. 그만큼 사주가 잔잔하고, 살보다는 오행의 균형과 십신의 작용이 인생을 더 많이 결정해요.') +
+    bkP(sinUnique.length ? '이 중에서 ' + bkJ(sinUnique.slice(0, 2).join(', '), '이', '가') + ' ' + bkName(me) + '님의 성격과 인생 장면에서 가장 자주 등장해요. 살은 관리를 잘하면 재능이 되고, 방치하면 반복되는 사건이 돼요.' : '두드러진 살이 적은 편이에요. 그만큼 사주가 잔잔하고, 살보다는 오행의 균형과 십신의 작용이 인생을 더 많이 결정해요.') +
     bkNote(me.unknown ? '태어난 시간을 몰라 시지에 붙는 살은 빠져 있어요.' : '살의 위치는 년지·월지·일지·시지에 붙은 것을 기준으로 봤어요.'));
 
   /* 07 지나온 해 */
@@ -2335,8 +2336,8 @@ function bkBuildLifetime(me, st) {
     bkP('형제·자매와는 ' + (ch.group.비겁 >= 2 ? '가까운 편이지만 한 번 다투면 오래 서먹해요.' : '멀지 않아도 각자의 삶을 존중하는 편이에요.')));
 
   /* 14 결혼운 (필독) */
-  add('l14', '14', '결혼운, 어떤 사람과 어떻게 사느냐면', '필독', bkP('배우자 자리는 일지 ' + BRANCHES[ch.dayBranch] + '와 ' + (me.gender === 'f' ? '관성(남편 별)' : '재성(아내 별)') + '을 함께 봐요. ' + bkName(me) + '님의 일지는 ' + ilji.key + '이에요. ' + ilji.desc) +
-    bkP(sp.desc) + bkP('배우자는 ' + bkName(me) + '님보다 ' + sp.ageWord + '로 잡히고, ' + sp.look + ' 인상이에요. ' + '직업은 ' + sp.job + ' 쪽이 제일 가까워요. ' + sp.first) +
+  add('l14', '14', '결혼운, 어떤 사람과 어떻게 사느냐면', '필독', bkP('배우자 자리는 일지 ' + BRANCHES_KR[ch.dayBranch] + bkJ(BRANCHES_KR[ch.dayBranch], '과', '와') + ' ' + (me.gender === 'f' ? '관성(남편 별)' : '재성(아내 별)') + '을 함께 봐요. ' + bkName(me) + '님의 일지는 ' + ilji.key + '이에요. ' + ilji.desc) +
+    bkP(sp.desc) + bkP('배우자는 ' + bkName(me) + '님보다 ' + sp.ageWord + '로 잡히고, ' + sp.look + '이에요. ' + '직업은 ' + sp.job + ' 쪽이 제일 가까워요. ' + sp.first) +
     bkP('결혼 인연이 드는 해는 ' + marr.slice(0, 3).map(function (x) { return x.year + '년(' + x.why[0].split(' — ')[0] + ')'; }).join(', ') + '이에요. ' + (st.loveStatus === 'married' ? '이미 결혼하셨다면 이 해들은 부부 사이에 새 가족·집·살림의 변화가 오는 때로 읽어요.' : '가장 또렷한 해는 ' + marriageBest.year + '년이에요.')));
 
   /* 15 자녀 인연 */
@@ -2346,7 +2347,7 @@ function bkBuildLifetime(me, st) {
     bkP('자녀와의 인연은 ' + fut.top[0].year + '년이나 ' + fut.top[1].year + '년처럼 기운이 열리는 해에 더 가까워지는 쪽으로 흘러요.'));
 
   /* 16 건강 */
-  add('l16', '16', '몸은 여기부터 챙기세요', '', bkP('사주에서 건강은 오행의 치우침을 봐요. ' + bkName(me) + '님은 ' + (ch.strongest.length ? strongestNames + '이 넘치고' : '') + (ch.lacking.length ? ' ' + lackingNames + '이 모자라요.' : ' 다섯 기운이 고른 편이에요.')) +
+  add('l16', '16', '몸은 여기부터 챙기세요', '', bkP('사주에서 건강은 오행의 치우침을 봐요. ' + bkName(me) + '님은 ' + (ch.strongest.length ? bkJ(strongestNames, '이', '가') + ' 넘치고' : '') + (ch.lacking.length ? ' ' + bkJ(lackingNames, '이', '가') + ' 모자라요.' : ' 다섯 기운이 고른 편이에요.')) +
     bkUl([
       strongestNames + ' 과다 — ' + (ch.strongest.length ? BK_EL_DETAIL[ch.strongest[0]].organ : BK_EL_DETAIL[weakEl].organ) + ' 쪽이 지치기 쉬워요',
       (ch.lacking.length ? lackingNames + ' 부족 — ' + BK_EL_DETAIL[ch.lacking[0]].organ : '가장 적은 ' + ELEMENTS[weakEl] + ' — ' + BK_EL_DETAIL[weakEl].organ) + ' 쪽을 따뜻하게 챙기세요',
@@ -2378,7 +2379,7 @@ function bkBuildLifetime(me, st) {
   add('l20', '20', '앞으로 10년, 해마다', '필독', bkP('2026년부터 2035년까지 열 해의 흐름을 한눈에 놓았어요.') +
     '<div class="ylist">' + fut.all.slice(0, 10).map(function (ys) { return bkYearMini(ch, ys); }).join('') + '</div>' +
     bkP('가장 크게 풀리는 해는 ' + fut.best.year + '년(' + fut.best.seun.kr + ')이고, ' + fut.top[1].year + '년이 그 뒤를 이어요. 이 두 해에 큰 결정을 몰아 두면 좋아요.') +
-    bkP('반대로 ' + fut.worst.year + '년과 ' + fut.bottom[1].year + '년에는 ' + BK_GODS[fut.worst.seun.god].key + ' 쪽 압박이 오니 무리한 확장은 피하세요.'));
+    bkP('반대로 ' + fut.worst.year + '년과 ' + fut.all.slice(0, 10).slice().sort(function (x, y) { return x.score - y.score; })[1].year + '년에는 ' + BK_GODS[fut.worst.seun.god].key + ' 쪽 압박이 오니 무리한 확장은 피하세요.'));
 
   /* 21 삼재 */
   add('l21', '21', '앞으로의 삼재, 언제 오냐면', '', bkP('삼재는 3년에 걸쳐 고개를 드는 살이에요. ' + (samjae ? bkName(me) + '님은 ' + samjae.label + ' 띠여서 ' + samjae.years[0] + '년부터 ' + samjae.years[2] + '년까지가 삼재예요.' : '') ) +
@@ -2390,7 +2391,7 @@ function bkBuildLifetime(me, st) {
     bkUl([
       '<b>' + fut.best.year + '년</b> — ' + fut.best.seun.kr + ' · ' + BK_GODS[fut.best.seun.god].key + '. 큰 기회가 들어오는 해예요.',
       '<b>' + marriageBest.year + '년</b> — 결혼 인연이 드는 해. ' + marriageBest.why[0],
-      '<b>' + moneyBest.year + '년</b> — 재물의 문이 열리는 해. ' + moneyBest.seun.kr + ' ' + BK_GODS[moneyBest.seun.god].key,
+      '<b>' + moneyBest.year + '년</b> — 재물의 문이 열리는 해. ' + moneyBest.seun.kr + ' · ' + BK_GODS[moneyBest.seun.god].key,
       '<b>' + fut.worst.year + '년</b> — 조심할 해. 큰 결정과 확장은 미루세요.'
     ]) +
     bkP('해마다의 자세한 흐름은 2027 신년운세 리포트에서 달 단위로 볼 수 있어요.'));
@@ -2443,16 +2444,16 @@ function bkBuildAnnual(me, st) {
 
   add('a01', '01', '2027년 보기 전에, ' + bkName(me) + '님은 이런 사람이에요', '', bkP('2027년 정미년(丁未)의 기운이 들어오기 전에, 먼저 ' + bkName(me) + '님이라는 사주의 그릇을 짚어 볼게요.') +
     bkP('일간은 ' + STEMS[ch.dayStem] + '(' + STEMS_KR[ch.dayStem] + ') ' + stem.tree + '이고, ' + stem.title + '. ' + stem.outer) +
-    bkP('다섯 기운은 ' + bkCountLine(ch) + '으로, ' + (ch.strongest.length ? bkElNames(ch.strongest) + '이 두텁고 ' : '') + (ch.lacking.length ? bkElNames(ch.lacking) + '이 비어 있어요. ' : '고루 돌아요. ') + '신강·신약으로 보면 ' + ch.strength + '이며, 사주에서 가장 많은 십신은 ' + bkJ(me.topGroup, '이', '가') + '이에요.') +
+    bkP('다섯 기운은 ' + bkCountLine(ch) + '으로, ' + (ch.strongest.length ? bkJ(bkElNames(ch.strongest), '이', '가') + ' 두텁고 ' : '') + (ch.lacking.length ? bkJ(bkElNames(ch.lacking), '이', '가') + ' 비어 있어요. ' : '고루 돌아요. ') + '신강·신약으로 보면 ' + ch.strength + '이며, 사주에서 가장 많은 십신은 ' + bkJ(me.topGroup, '이에요', '예요') + '.') +
     bkP('그래서 2027년을 볼 때도, 정미년의 기운이 ' + bkName(me) + '님에게 어디로 닿는지 — ' + stem.advice + ' — 를 중심에 두고 읽어 드려요.'));
 
   add('a02', '02', '2027년, 나한테 들어오는 살 세 가지', '', bkP('2027년 정미년의 지지는 ' + BRANCHES[s27.branch] + '(' + BRANCHES_ANIMAL[s27.branch] + ')' + '이에요. 이 지지가 ' + bkName(me) + '님 사주의 지지들과 만나 어떤 살을 만드는지 세어 봤어요.') +
     bkUl(s27.rel.length ? s27.rel.map(function (r) { return r.where + ' ' + BRANCHES[r.branch] + '와 ' + r.rel + ' — ' + (r.rel === '충' ? '자리를 크게 흔드는 해' : (r.rel === '형' ? '작은 서운함이 커지기 쉬운 해' : (r.rel === '해' || r.rel === '원진' ? '마음이 서먹해지기 쉬운 해' : (r.rel === '파' ? '약속·일정이 틀어지기 쉬운 해' : '사람과 일이 이어지는 해')))) + '예요.'; }) : ['2027년 지지가 원국 지지들과 크게 부딪히는 곳이 없어요. 잔잔하게 내 흐름을 챙기는 해예요.']) +
-    bkP('2027년의 천간 ' + STEMS[s27.stem] + '(' + STEMS_KR[s27.stem] + ')은 ' + bkJ(s27.god, '은', '는') + ' ' + BK_GODS[s27.god].desc + ' 올해는 ‘' + BK_GODS[s27.god].key + '’의 결로 흘러요.') +
+    bkP('2027년의 천간 ' + STEMS[s27.stem] + '(' + STEMS_KR[s27.stem] + ')은 ' + s27.god + '의 기운이에요. ' + BK_GODS[s27.god].desc + ' 올해는 ‘' + BK_GODS[s27.god].key + '’의 결로 흘러요.') +
     bkP('살이 없다고 반드시 좋은 해, 있다고 나쁜 해는 아니에요. 올해 들어오는 ' + s27.rel.length + '가지 만남을 ' + bkName(me) + '님이 어떻게 다루느냐가 올해를 정해요.'));
 
   add('a03', '03', '2027년, ' + ELEMENTS[STEM_EL[ch.dayStem]] + '인 나한테 ' + ELEMENTS[s27.branchEl] + '의 해가 오면', '', bkP(bkName(me) + '님의 일간은 ' + ELEMENTS[STEM_EL[ch.dayStem]] + '(' + ELEMENTS_HAN[STEM_EL[ch.dayStem]] + ')이에요. 그런데 2027년 정미년은 천간 ' + ELEMENTS[s27.stemEl] + '·지지 ' + ELEMENTS[s27.branchEl] + '의 해예요.') +
-    bkP('나에게 ' + ELEMENTS[s27.stemEl] + ' 기운은 ' + BK_GODS[s27.god].desc + ' 지지의 ' + ELEMENTS[s27.branchEl] + '은 ' + BK_GODS[s27.branchGod].desc) +
+    bkP('나에게 ' + ELEMENTS[s27.stemEl] + ' 기운은 ' + BK_GODS[s27.god].desc + ' 지지의 ' + ELEMENTS[s27.branchEl] + bkJ(ELEMENTS[s27.branchEl], '은', '는') + ' ' + BK_GODS[s27.branchGod].desc) +
     bkP((ch.lacking.indexOf(s27.branchEl) >= 0 ? '마침 사주에 모자라던 ' + ELEMENTS[s27.branchEl] + ' 기운이 올해 들어와요. 비어 있던 자리가 채워지면서 사람과 기회가 연결돼요.' : (ch.strongest.indexOf(s27.branchEl) >= 0 ? '이미 두터운 ' + ELEMENTS[s27.branchEl] + ' 기운이 더해져요. 넘치는 쪽은 덜어 내고, 비어 있는 ' + (ch.lacking.length ? bkElNames(ch.lacking) : ELEMENTS[ch.weakest]) + ' 쪽을 의식해서 쓰세요.' : '해의 기운이 사주와 크게 부딪히지 않아 무난하게 흐르는 해예요.'))) +
     bkP('올해의 전체 점수는 ' + ys27.score + '점이에요.'));
 
@@ -2470,7 +2471,7 @@ function bkBuildAnnual(me, st) {
     bkP('올해 ' + ELEMENTS[s27.stemEl] + ' 기운이 ' + bkJ(BK_GODS[s27.god].key, '으로', '로') + ' 들어오며 ' + (s27.god === '편관' || s27.god === '정관' ? '책임을 짊어지는 자리에서 숨이 막힐 때가 있어요. 남들은 다 잘하는데 나만 뒤처진다는 생각이 고개를 들면, 그건 실제가 아니라 ' + ELEMENTS[s27.branchEl] + ' 기운이 만든 압박감이에요.' : (s27.god === '상관' || s27.god === '식신' ? '하고 싶은 말을 참느라 속이 답답해질 때가 있어요. 말이 앞서 상처가 되지 않게, 하고 싶은 말을 메모에 먼저 적어 두세요.' : (s27.god === '정재' || s27.god === '편재' ? '돈과 결과가 눈에 밟혀 밤에 잠들기 어려운 때가 있어요. 계산기를 덮고, 내가 이미 이룬 것을 세어 보세요.' : '사람과의 거리에서 마음이 오르내릴 때가 있어요. 기대를 낮추면 오히려 관계가 편해져요.')))) +
     bkP('이 마음을 아무한테도 말하지 않아도 괜찮아요. 다만 한 사람에게라도 털어놓으면 올해의 무게가 절반이 돼요.'));
 
-  add('a07', '07', '2026년, 이거 맞죠?', '', bkP('2027년을 보기 전에, 지난 2026년 병오년(丙午)의 기운을 되돌아보며 맞춰 볼게요. 2026년은 ' + ys26.seun.kr + '(' + ys26.seun.han + ')로, ' + bkName(me) + '님에게 ' + ys26.seun.god + ' · ' + bkRelWord(ys26.seun) + '이었어요.') +
+  add('a07', '07', '2026년, 이거 맞죠?', '', bkP('2027년을 보기 전에, 지난 2026년 병오년(丙午)의 기운을 되돌아보며 맞춰 볼게요. 2026년은 ' + ys26.seun.kr + '(' + ys26.seun.han + ')년으로, ' + bkName(me) + '님에게 ' + ys26.seun.god + ' · ' + bkRelWord(ys26.seun) + '의 해였어요.') +
     bkP(ys26.seun.god === '비견' || ys26.seun.god === '겁재' ? '올해는 내 주관이 세지는 해라, 내 뜻대로 밀어붙이고 싶은 일이 많았을 거예요. 반대로 동료·주변과 부딪히거나 지출이 늘어난 기억도 있을 거예요.' : (ys26.seun.god === '식신' || ys26.seun.god === '상관' ? '올해는 말과 재주가 밖으로 드러났던 해예요. 발표·시험·새로운 시도가 있었거나, 하고 싶은 말을 참느라 속이 답답했던 적이 있을 거예요.' : (ys26.seun.god === '정재' || ys26.seun.god === '편재' ? '올해는 돈과 현실 문제가 크게 움직인 해예요. 수입이 늘었거나, 반대로 큰 지출로 통장이 나갔던 기억이 있을 거예요.' : (ys26.seun.god === '정관' || ys26.seun.god === '편관' ? '올해는 책임이 무거워진 해예요. 일·직장에서 맡은 자리가 늘었거나, 압박 속에 결정을 내려야 했을 거예요.' : '올해는 배움과 돌봄이 있었던 해예요. 공부·자격·문서나 가족과의 일이 컸을 거예요.')))) +
     bkP('2026년에 가장 기억에 남는 달은 ' + ex26.best.month + '월(' + ex26.best.han + ')이었을 거예요. ' + ex26.best.text + ' 반대로 ' + ex26.worst.month + '월은 마음이 무거웠을 텐데, ' + ex26.worst.text) +
     bkP('맞다면 2027년의 아래 흐름도 비슷한 결로 겹쳐 읽으시면 돼요.'));
@@ -2504,7 +2505,7 @@ function bkBuildAnnual(me, st) {
     bkP((stBranchRel(s27.branch, ch.yearBranch).indexOf('충') >= 0 ? '집안에 변화가 생기기 쉬운 해예요. 부모님 건강과 집 문제는 미리 챙기고, 큰 결정은 형제·가족과 상의하세요.' : '집안은 크게 흔들리지 않아요. 다만 바쁘다는 핑계로 미뤄 둔 안부는 올해 꼭 전해 보세요.')) +
     bkP('형제·자매와는 ' + (ch.group.비겁 >= 2 ? '가까운 만큼 부딪히기도 해요. 돈 문제는 섞지 않는 게 오래 가는 길이에요.' : '각자의 자리에서 서로를 응원하는 편이에요.')));
 
-  add('a14', '14', '2027년 건강, ' + BK_EL_DETAIL[strongEl].organ + '을 챙기세요', '', bkP(bkName(me) + '님 사주에서 가장 두터운 기운은 ' + bkElNames(ch.strongest) + '이에요. 2027년에 ' + ELEMENTS[s27.branchEl] + ' 기운이 더해지면 ' + BK_EL_DETAIL[strongEl].organ + ' 쪽이 지치기 쉬워요.') +
+  add('a14', '14', '2027년 건강, ' + BK_EL_DETAIL[strongEl].organ + '을 챙기세요', '', bkP(bkName(me) + '님 사주에서 가장 두터운 기운은 ' + bkJ(bkElNames(ch.strongest), '이에요', '예요') + '. 2027년에 ' + ELEMENTS[s27.branchEl] + ' 기운이 더해지면 ' + BK_EL_DETAIL[strongEl].organ + ' 쪽이 지치기 쉬워요.') +
     bkP(stem.health) +
     bkP('특히 ' + ex.worst.month + '월과 ' + ex.secondWorst.month + '월에는 잠을 줄이지 말고, ' + BK_EL_DETAIL[selEl].organ + ' 쪽을 따뜻하게 챙기세요. ' + lucky.color + ' 소품이나 음식이 도움이 돼요.'));
 
@@ -2665,6 +2666,8 @@ function bkBuildCompat(me, you, st) {
   var axes = bkAxisScores(me, you, core);
   var mName = bkName(me), yName = bkName(you);
   var mo = bkMarriageOverlap(me, you);
+  var ma0 = mo.a[0] || { year: 2027, why: ['아직 뚜렷하지 않음'], han: '정미', score: 50 };
+  var mb0 = mo.b[0] || { year: 2027, why: ['아직 뚜렷하지 않음'], han: '정미', score: 50 };
   var pm = bkPairMonths(me, you, 2027);
   var pmx = { best: pm.slice().sort(function (x, y) { return y.score - x.score; })[0], worst: pm.slice().sort(function (x, y) { return x.score - y.score; })[0] };
   var crisis = bkCrisisYears(me, you, 2026, 15);
@@ -2776,7 +2779,7 @@ function bkBuildCompat(me, you, st) {
     bkUl(mo.b.slice(0, 3).map(function (x) { return '<b>' + x.year + '년 ' + x.han + '</b> — ' + x.why.join(' / ') + ' (' + x.score + '점)'; })) +
     bkP('가장 또렷한 해는 ' + (mo.b[0] ? mo.b[0].year + '년' : '아직 뚜렷하지 않음') + '이에요.'));
 
-  add('c22', '22', '둘 다 결혼운이 열리는 해', '필독', bkP(mo.common.length ? '두 사람의 결혼운이 같은 해에 겹치는 해는 ' + mo.common.slice(0, 3).map(function (x) { return x.year + '년'; }).join(', ') + '이에요.' : '두 사람의 결혼운이 정확히 같은 해에 겹치지는 않아요. 가까운 해는 ' + mo.a[0].year + '년(' + mName + '님)과 ' + mo.b[0].year + '년(' + yName + '님)이에요.') +
+  add('c22', '22', '둘 다 결혼운이 열리는 해', '필독', bkP(mo.common.length ? '두 사람의 결혼운이 같은 해에 겹치는 해는 ' + mo.common.slice(0, 3).map(function (x) { return x.year + '년'; }).join(', ') + '이에요.' : '두 사람의 결혼운이 정확히 같은 해에 겹치지는 않아요. 가까운 해는 ' + ma0.year + '년(' + mName + '님)과 ' + mb0.year + '년(' + yName + '님)이에요.') +
     (mo.common.length ? bkP('가장 가까운 겹침은 ' + mo.common[0].year + '년이에요. ' + mName + '님은 ' + mo.common[0].a.why[0] + ', ' + yName + '님은 ' + mo.common[0].b.why[0] + '예요.') : bkP('두 사람 모두 결혼을 서두르지 않아도 괜찮아요. 서로의 시기가 어긋나 있어도 관계가 단단하면 함께 시기를 맞춰 갈 수 있어요.')) +
     bkP('결혼 이야기는 두 사람이 같은 마음으로 같이 꺼내는 날이 가장 잘 풀려요.'));
 
@@ -2788,8 +2791,8 @@ function bkBuildCompat(me, you, st) {
   add('c25', '25', '그래서 둘은 서로의 결혼 상대일까', '필독', bkP('결론부터 말하면, 두 사람은 8가지 기준 중 ' + meetOutOf8 + '가지가 맞는 사이예요. ' + (meetOutOf8 >= 5 ? '결혼 상대로 충분히 손색없는 인연이에요.' : (meetOutOf8 >= 4 ? '서로 맞춰 가면 결혼 상대로 이어질 수 있는 인연이에요.' : '지금은 결혼 상대보다 서로를 알아 가는 단계로 보는 게 정확해요.'))) +
     bkUl([
       '<b>배우자 별</b> — ' + mName + '님은 ' + ELEMENTS[bkSpouseStarEl(a, me.gender)] + ', ' + yName + '님은 ' + ELEMENTS[bkSpouseStarEl(b, you.gender)] + ' 기운을 배우자 별로 봐요. ' + ((STEM_EL[b.dayStem] === bkSpouseStarEl(a, me.gender) || STEM_EL[a.dayStem] === bkSpouseStarEl(b, you.gender)) ? '한 사람의 일간이 상대의 배우자 별과 같아 서로 잘 맞는 신호예요.' : '배우자 별과 상대의 일간이 정확히 같지는 않지만 다른 축에서 보완돼요.'),
-      '<b>일지</b> — ' + mName + '님 ' + BRANCHES[a.dayBranch] + '와 ' + yName + '님 ' + BRANCHES[b.dayBranch] + '는 ' + (cr.dayRel.length ? cr.dayRel.join('·') : '중립') + '이에요.',
-      '<b>모자란 기운</b> — ' + (a.lacking.length ? mName + '님은 ' + bkElNames(a.lacking) + '이 모자라고, ' + (fillA.length ? yName + '님 사주에는 ' + bkElNames(fillA) + '이 있어 채워 줘요.' : yName + '님 사주에도 그 기운이 많지 않아 함께 노력해 채워야 해요.') : mName + '님은 모자란 기운이 없어요.') + ' ' + (b.lacking.length ? yName + '님은 ' + bkElNames(b.lacking) + '이 모자라고, ' + (fillB.length ? mName + '님 사주에는 ' + bkElNames(fillB) + '이 있어 채워 줘요.' : mName + '님 사주에도 그 기운이 많지 않아 함께 노력해 채워야 해요.') : yName + '님은 모자란 기운이 없어요.'),
+      '<b>일지</b> — ' + mName + '님 ' + BRANCHES_KR[a.dayBranch] + bkJ(BRANCHES_KR[a.dayBranch], '과', '와') + ' ' + yName + '님 ' + BRANCHES_KR[b.dayBranch] + bkJ(BRANCHES_KR[b.dayBranch], '은', '는') + ' ' + (cr.dayRel.length ? cr.dayRel.join('·') + '의 관계' : '중립인 사이') + '예요.',
+      '<b>모자란 기운</b> — ' + (a.lacking.length ? mName + '님은 ' + bkJ(bkElNames(a.lacking), '이', '가') + ' 모자라고, ' + (fillA.length ? yName + '님 사주에는 ' + bkJ(bkElNames(fillA), '이', '가') + ' 있어 채워 줘요.' : yName + '님 사주에도 그 기운이 많지 않아 함께 노력해 채워야 해요.') : mName + '님은 모자란 기운이 없어요.') + ' ' + (b.lacking.length ? yName + '님은 ' + bkJ(bkElNames(b.lacking), '이', '가') + ' 모자라고, ' + (fillB.length ? mName + '님 사주에는 ' + bkJ(bkElNames(fillB), '이', '가') + ' 있어 채워 줘요.' : mName + '님 사주에도 그 기운이 많지 않아 함께 노력해 채워야 해요.') : yName + '님은 모자란 기운이 없어요.'),
       '<b>결혼 점수</b> — ' + axes.결혼 + '점. ' + (axes.결혼 >= 70 ? '결혼 상대로 손색없는 결이에요.' : (axes.결혼 >= 50 ? '서로 맞춰 가면 결혼까지 이어질 수 있어요.' : '결혼을 서두르기보다 서로를 더 알아 가는 시간이 필요해요.'))
     ]) +
     bkP('완벽하게 맞는 결혼 상대보다, 서로의 모자란 곳을 채워 줄 수 있는 사람이 오래 가는 배우자예요.'));
@@ -2821,7 +2824,7 @@ function bkBuildCompat(me, you, st) {
   add('c30', '30', '두 사람 궁합, 다들 꼭 묻는 것', '', bkUl([
     ['우리는 몇 살 차이가 좋아요?', mName + '님 사주에는 ' + bkSpouseSketch(me).ageWord + ' 인연이 잘 맞고, ' + yName + '님 사주에는 ' + bkSpouseSketch(you).ageWord + ' 인연이 잘 맞아요.'],
     ['우린 어디서 만나요?', mName + '님은 ' + bkSpouseSketch(me).meetPlace + ', ' + yName + '님은 ' + bkSpouseSketch(you).meetPlace + '에서 인연을 만나요.'],
-    ['우리 결혼은 언제쯤?', mo.common.length ? '두 사람 결혼운이 함께 열리는 ' + mo.common[0].year + '년이 가장 유력해요.' : mName + '님은 ' + mo.a[0].year + '년, ' + yName + '님은 ' + mo.b[0].year + '년 무렵이에요.'],
+    ['우리 결혼은 언제쯤?', mo.common.length ? '두 사람 결혼운이 함께 열리는 ' + mo.common[0].year + '년이 가장 유력해요.' : mName + '님은 ' + ma0.year + '년, ' + yName + '님은 ' + mb0.year + '년 무렵이에요.'],
     ['우리 사이에 위기가 오면?', crisis[0].year + '년이 가장 조심할 해예요. 그 전에 서로의 기대를 솔직하게 적어 보세요.'],
     ['점수가 낮은 칸은 왜 그래요?', '가장 낮은 칸은 ' + lowestAxis(axes) + '이에요. 점수는 노력으로 올릴 수 있는 부분을 알려 주는 나침반이에요.']
   ].map(function (x) { return '<b>' + x[0] + '</b> ' + x[1]; })));
@@ -2841,7 +2844,7 @@ function bkBuildCompat(me, you, st) {
   }
   function bkSpousePara(person, pname) {
     var sp = bkSpouseSketch(person);
-    return bkP(pname + '님 결혼운에 들어오는 사람은 ' + pname + '님보다 ' + sp.ageWord + '로 잡히고, ' + sp.look + ' 인상이에요.') +
+    return bkP(pname + '님 결혼운에 들어오는 사람은 ' + pname + '님보다 ' + sp.ageWord + '로 잡히고, ' + sp.look + '이에요.') +
       bkP(sp.desc) + bkP('직업은 ' + sp.job + ' 쪽이 제일 가까워요. ' + sp.first + ' 만나는 자리는 ' + sp.meetPlace + ' 쪽이에요.');
   }
 
@@ -2857,7 +2860,7 @@ function bkBuildCompat(me, you, st) {
   };
 }
 function bkPeraPair(me, you) {
-  return '<div class="pairwrap"><div class="pairbox"><h4>' + bkName(me) + '님</h4>' + bkPillars(me) + '</div><div class="pairbox"><h4>' + bkName(you) + '님</h4>' + bkPillars(you) + '</div></div>';
+  return '<div class="pairwrap"><div class="pairbox"><h4>' + bkName(me) + '님</h4>' + bkPillars(me, '나') + '</div><div class="pairbox"><h4>' + bkName(you) + '님</h4>' + bkPillars(you, '상대') + '</div></div>';
 }
 
 /* =====================================================================
@@ -2928,7 +2931,7 @@ function bkBuildReunion(me, you, st) {
     bkP('합은 ' + (cr.yukhap + cr.samhap + cr.banghap) + '곳, 충·형·해·원진·파는 ' + (cr.chung + cr.hyeong + cr.hae + cr.wongjin + cr.pa) + '곳이에요. ' + (cr.yukhap > 0 || cr.samhap > 0 ? '남은 육합·삼합이 두 사람을 다시 잇는 실이에요.' : '이어 주는 합이 적어 다시 만나더라도 스스로 노력해서 실을 이어야 해요.')) +
     bkP('일간 ' + STEMS[a.dayStem] + '과 ' + STEMS[b.dayStem] + '은 ' + cr.dayStemKind + '의 사이예요. ' + compat.chem.text));
 
-  add('r09', '09', '헤어진 달이 남긴 흔적', '', bkP(breakDate ? mName + '님이 말씀하신 이별 시기는 ' + breakDate.y + '년 ' + breakDate.m + '월이에요. 그 무렵의 월운은 ' + monthHan(breakDate.y, breakDate.m) + '이었어요.' : '헤어진 달을 알려주지 않으셨어요. 헤어진 달을 넣으면 그 무렵의 기운까지 맞춰 풀어 드릴 수 있어요.') +
+  add('r09', '09', '헤어진 달이 남긴 흔적', '', bkP(breakDate ? mName + '님이 말씀하신 이별 시기는 ' + breakDate.y + '년 ' + breakDate.m + '월이에요. 그 무렵의 월운은 ' + monthHan(breakDate.y, breakDate.m) + '의 달이었어요.' : '헤어진 달을 알려주지 않으셨어요. 헤어진 달을 넣으면 그 무렵의 기운까지 맞춰 풀어 드릴 수 있어요.') +
     bkP((core.months != null ? '헤어진 지 ' + core.months + '개월이 지났어요. ' + core.timeNote + '.' : '이별의 시간은 마음의 실을 뜨겁게도, 차갑게도 만들어요.') ) +
     bkP('그 무렵 두 사람 사이에서 ' + (cr.chung > 0 ? '충의 기운이 겉으로 드러났을 가능성이 커요. 서로의 말이 날카로워진 시점이었을 거예요.' : '쌓였던 서운함이 버티지 못하고 흘러나온 때였을 거예요.') ));
 
@@ -2938,7 +2941,7 @@ function bkBuildReunion(me, you, st) {
     bkP(second.month + '월(' + second.han + ' · ' + second.god + ') — ' + second.text) +
     bkP('가장 중요한 달은 2027년 ' + best.month + '월이에요.'));
 
-  add('r11', '11', '연락하기 좋은 날', '', bkP('2027년 ' + best.month + '월 안에서 ' + mName + '님의 일지 ' + BRANCHES[a.dayBranch] + '와 육합·삼합이 되는 날을 골랐어요.') +
+  add('r11', '11', '연락하기 좋은 날', '', bkP('2027년 ' + best.month + '월 안에서 ' + mName + '님의 일지 ' + BRANCHES_KR[a.dayBranch] + bkJ(BRANCHES_KR[a.dayBranch], '과', '와') + ' 육합·삼합이 되는 날을 골랐어요.') +
     bkUl(goodDays.concat(goodDays2).slice(0, 5).map(function (d) { return '<b>2027년 ' + d.m + '월 ' + d.d + '일(' + d.wd + ' · ' + d.han + '일)</b> — 먼저 가벼운 안부를 건네기 좋은 날'; })) +
     bkP('이 날짜는 절기·일진을 기준으로 계산한 것이에요. 하루 중에서는 오전보다 해 질 무렵이 마음의 문이 부드러워져요.'));
 
@@ -3169,7 +3172,7 @@ function bkBuildMarriage(me, st) {
 
   add('m07', '07', '지금까지 결혼이 안 된 이유', '', bkP('사주로 보면 결혼이 늦어지는 이유가 보여요.') +
     bkP((ch.group.관성 >= 3 ? '관성이 많아 결혼을 ‘책임’으로 먼저 느껴요. 조건과 자격을 따지다 보면 마음이 가벼워지지 못해요.' : (ch.group.비겁 >= 2 ? '비겁이 많아 내 삶의 주도권을 놓기 싫어해요. 혼자가 편하다는 마음이 결혼을 미루게 했을 거예요.' : (ch.group.식상 >= 3 ? '식상이 많아 상대의 작은 흠이 눈에 밟혀 마음을 정하기 어려워요.' : (ch.group.인성 >= 3 ? '인성이 많아 마음의 문이 무겁고, 한 번 다치면 오래 열지 못해요.' : '기운이 고르게 자리해 결혼을 서두르지 않았을 뿐, 때가 되면 자연스레 이어지는 사주예요.'))))) +
-    bkP('또 ' + BK_ILJI[ch.dayBranch].key + '의 결이 ' + (ch.strength === '신강' ? '내가 주도권을 쥐어야 편한 쪽으로 흘러, 상대가 맞춰 오기를 기다리다 시간이 흘렀을 수 있어요.' : (ch.strength === '신약' ? '상대의 기분에 맞추다 내 마음을 뒤로 미뤄, 결혼을 결정할 용기가 늦게 났을 수 있어요.' : '조건과 마음 사이에서 갈등하다 결정을 미뤄 왔을 수 있어요.'))) +
+    bkP('또 일지의 결(‘' + BK_ILJI[ch.dayBranch].key + '’)이 ' + (ch.strength === '신강' ? '내가 주도권을 쥐어야 편한 쪽으로 흘러, 상대가 맞춰 오기를 기다리다 시간이 흘렀을 수 있어요.' : (ch.strength === '신약' ? '상대의 기분에 맞추다 내 마음을 뒤로 미뤄, 결혼을 결정할 용기가 늦게 났을 수 있어요.' : '조건과 마음 사이에서 갈등하다 결정을 미뤄 왔을 수 있어요.'))) +
     bkP(stem.advice));
 
   add('m08', '08', '앞으로 15년 결혼 해', '', bkP('2027년부터 2041년까지 결혼 인연이 드는 해를 모아 봤어요.') +
@@ -3208,7 +3211,7 @@ function bkBuildMarriage(me, st) {
     bkP(stem.advice));
 
   add('m16', '16', '마지막으로, 결혼에게', '', bkP(mName + '님의 결혼운을 마쳤어요. ' + stem.title + '.') +
-    bkP('가장 유력한 결혼 시기는 ' + best.year + '년, 배우자는 ' + sp.ageWord + '·' + sp.look + ' 인상이에요.') +
+    bkP('가장 유력한 결혼 시기는 ' + best.year + '년, 배우자는 ' + sp.ageWord + '·' + sp.look + '이에요.') +
     bkP('결혼은 사주가 정해 주는 것보다 두 사람이 함께 만들어 가는 것이에요. ' + stem.advice));
 
   return {
@@ -3237,7 +3240,7 @@ function bkBuildWealth(me, st) {
   var moneyCount = ch.counts[moneyEl];
   var jeong = ch.godCount.정재 || 0, pyeon = ch.godCount.편재 || 0;
   var geol = ch.godCount.겁재 || 0, sang = ch.godCount.상관 || 0;
-  var salaried = jeong >= pyeon;
+  var salaried = (jeong === pyeon) ? (ch.group.관성 >= ch.group.식상) : (jeong > pyeon);
   var ys26 = stYearScore(ch, 2026, 'wealth'), ys27 = stYearScore(ch, 2027, 'wealth'), ys28 = stYearScore(ch, 2028, 'wealth');
   ys26.year = 2026; ys27.year = 2027; ys28.year = 2028;
   var ms27 = bkMonthList(ch, 2027, 'wealth');
@@ -3260,7 +3263,7 @@ function bkBuildWealth(me, st) {
     bkP(stem.money) + bkOhaeng(me));
 
   add('w02', '02', '수입 경로 — 급여형 vs 사업형', '', bkP('사주에서 정재(꾸준한 월급)는 ' + jeong + '개, 편재(큰 수입·사업)는 ' + pyeon + '개예요.') +
-    bkP(salaried ? '정재가 더 많아 급여형 쪽이 잘 맞아요. 안정된 수입을 바탕으로 자격·전문성을 쌓으면 수입이 단단하게 올라가요.' : '편재가 더 많아 사업·영업·프로젝트형 수입이 잘 맞아요. 큰돈이 한 번에 들어오고 나가는 물결이 있어요.') +
+    bkP(jeong === pyeon ? (salaried ? '정재와 편재가 뚜렷하게 갈리지 않아, 안정된 급여를 바탕으로 재주를 더해 버는 쪽이 잘 맞아요.' : '정재와 편재가 뚜렷하게 갈리지 않아, 급여에 기대기보다 프로젝트와 재주로 버는 쪽이 잘 맞아요.') : (salaried ? '정재가 더 많아 급여형 쪽이 잘 맞아요. 안정된 수입을 바탕으로 자격·전문성을 쌓으면 수입이 단단하게 올라가요.' : '편재가 더 많아 사업·영업·프로젝트형 수입이 잘 맞아요. 큰돈이 한 번에 들어오고 나가는 물결이 있어요.')) +
     bkP('수입이 잘 붙는 분야는 ' + BK_EL_DETAIL[moneyEl].job + ' 쪽이에요. ' + BK_EL_DETAIL[moneyEl].trait + '을 살리는 자리예요.') +
     bkP('수입 경로는 ' + (ch.group.식상 >= 2 ? '내 재주와 표현을 팔아 버는 쪽이 강해요.' : (ch.group.관성 >= 2 ? '조직과 직급을 통해 오르는 쪽이 강해요.' : (ch.group.인성 >= 2 ? '자격·문서·전문지식으로 들어오는 쪽이 강해요.' : '내 이름과 인맥을 통해 들어오는 쪽이 강해요.')))));
 
@@ -3288,7 +3291,7 @@ function bkBuildWealth(me, st) {
     bkP(BK_GODS[ys26.seun.god].desc + ' ' + (BK_GODS[ys26.seun.god].group === '재성' ? '재물 기운이 직접 들어온 해라 벌이와 지출이 함께 컸을 거예요.' : (BK_GODS[ys26.seun.god].group === '비겁' ? '주변과의 돈 거래나 동업에서 지출이 늘었을 수 있어요.' : '재물보다 일·관계·배움에 에너지가 쏠린 해였어요.'))) +
     bkP('2026년 흐름 점수는 ' + ys26.score + '점이에요.'));
 
-  add('w07', '07', '2027년 벌이와 비용', '', bkP('2027년 정미년은 ' + ys27.seun.kr + '(' + ys27.seun.han + ')로, ' + ys27.seun.god + ' · ' + bkRelWord(ys27.seun) + '의 해예요. 재물 흐름 점수는 ' + ys27.score + '점이에요.') +
+  add('w07', '07', '2027년 벌이와 비용', '', bkP('2027년 정미년은 ' + ys27.seun.kr + '(' + ys27.seun.han + ')년으로, ' + ys27.seun.god + ' · ' + bkRelWord(ys27.seun) + '의 해예요. 재물 흐름 점수는 ' + ys27.score + '점이에요.') +
     bkP(BK_GODS[ys27.seun.god].desc + ' ' + (BK_GODS[ys27.seun.god].group === '재성' ? '벌이가 크게 오르는 해예요. 미뤄 둔 정산과 협상, 새 수입원을 꺼내기 좋아요.' : (BK_GODS[ys27.seun.god].group === '비겁' ? '벌이는 있지만 함께 나누거나 지출이 늘기 쉬운 해예요. 큰 지출은 한 박자 미루세요.' : '재물은 크게 늘지 않아도 일과 자리가 단단해지며 내년의 벌이를 준비하는 해예요.'))) +
     bkP('벌이와 비용의 비율은 대략 ' + (ys27.score >= 60 ? '벌이 우세 — 수입이 비용을 앞서요.' : (ys27.score >= 47 ? '벌이와 비용이 비슷해 균형을 잡는 해예요.' : '비용 우세 — 지출 관리가 우선이에요.'))));
 
@@ -3296,7 +3299,7 @@ function bkBuildWealth(me, st) {
     bkP('돈이 들어오는 달은 ' + moneyMs.slice(0, 3).map(function (m) { return m.month + '월(' + m.han + ')'; }).join(', ') + '이에요. ' + moneyMs[0].month + '월 — ' + moneyMs[0].text) +
     bkP('돈이 새는 달은 ' + ex.worst.month + '월과 ' + ex.secondWorst.month + '월이에요. ' + ex.worst.month + '월 — ' + ex.worst.text));
 
-  add('w09', '09', '2028년 벌이와 비용', '', bkP('2028년 무신년은 ' + ys28.seun.kr + '(' + ys28.seun.han + ')로, ' + ys28.seun.god + ' · ' + bkRelWord(ys28.seun) + '의 해예요. 재물 점수는 ' + ys28.score + '점이에요.') +
+  add('w09', '09', '2028년 벌이와 비용', '', bkP('2028년 무신년은 ' + ys28.seun.kr + '(' + ys28.seun.han + ')년으로, ' + ys28.seun.god + ' · ' + bkRelWord(ys28.seun) + '의 해예요. 재물 점수는 ' + ys28.score + '점이에요.') +
     bkP(BK_GODS[ys28.seun.god].desc + ' ' + (ys28.band === 'high' ? '2028년에는 벌이의 문이 더 크게 열려요. 2027년에 다진 것을 내년에 거두세요.' : (ys28.band === 'mid' ? '잔잔하게 흐르는 해라 지출 규칙을 지키면 안정돼요.' : '지출과 손실을 조심할 해예요. 큰 투자와 보증은 피하세요.'))) +
     bkP('2026·2027·2028년을 비교하면 ' + bestOfThree(ys26, ys27, ys28) + ' 가장 재물운이 좋아요.'));
 
